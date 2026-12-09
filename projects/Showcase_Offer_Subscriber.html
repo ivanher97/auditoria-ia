@@ -288,6 +288,22 @@
         font-size: 0.88rem; color: var(--ink);
     }
     .author b { color: var(--accent); font-weight: 650; }
+    /* ── ROI destacado (primero en la vista general) ─────────── */
+    main.wrap { display: flex; flex-direction: column; }
+    body[data-view="hr"] section.roi { order: -1; }
+    .roi-hero {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem;
+        margin: 0.4rem 0 1.2rem; padding: 1.3rem 1.6rem;
+        background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(112, 0, 255, 0.14));
+        border: 1px solid var(--accent-line); border-radius: var(--radius);
+    }
+    .roi-hero .big {
+        font-family: 'Outfit', sans-serif; font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; line-height: 1.1;
+        background: linear-gradient(135deg, var(--accent), var(--violet-ink));
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .roi-hero .cap { color: var(--ink); font-weight: 650; font-size: 1.05rem; }
+    .roi-hero .basis { flex-basis: 100%; color: var(--ink-2); font-size: 0.92rem; }
 </style>
 </head>
 <body data-view="hr">
@@ -395,9 +411,10 @@
         <p class="hint">💡 Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
     </section>
 
-    <!-- ══════════ ROI (compartido) ══════════ -->
-    <section>
+    <!-- ══════════ ROI (compartido: primero en la vista general) ══════════ -->
+    <section class="roi">
         <h2>Retorno de la inversión</h2>
+        <div class="roi-hero"><span class="big">170–355 h</span><span class="cap">liberadas al año para otras tareas</span><span class="basis">~100 ofertas al día: de 50–100 minutos a mano a unos 3 minutos con la herramienta.</span></div>
         <p class="legend"><b>Supuestos comunes a todos los casos:</b> 220 días laborables al año. Las horas son <b>capacidad liberada</b> para otras tareas, no un ahorro de caja. Origen de cada cifra: 📏 medido · 🗣️ dato del equipo usuario · 🧮 estimación propia.</p>
         <p class="sub">Antes de esta herramienta, la recogida la hacía un robot de <b>UiPath</b>. Cuando la plataforma dejó de ser gratuita, esa automatización se cayó: la alternativa era volver a hacerlo a mano o pagar licencias.</p>
         <div class="table-wrap">
