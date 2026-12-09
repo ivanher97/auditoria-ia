@@ -11,13 +11,23 @@ Landing page profesional y moderna para servicios de consultoría y auditoría e
 ## Estructura del Proyecto
 
 ```text
-├── index.html     # Estructura principal de la landing page
-├── styles.css     # Estilos CSS con temática oscura y efectos visuales modernos
-└── script.js      # Scripts para interactividad y efectos dinámicos
+├── index.html                  # Landing page (punto de entrada del sitio)
+├── assets/
+│   ├── css/styles.css          # Estilos de la landing: temática oscura y efectos visuales
+│   ├── js/script.js            # Interactividad y animaciones de la landing
+│   └── img/                    # Logo y favicon
+├── projects/                   # Showcases de cada proyecto (HTML autocontenido)
+│   ├── Showcase_CV_Auto.html
+│   ├── Showcase_Email_Auto.html
+│   ├── Showcase_Offer_Subscriber.html
+│   ├── Showcase_Licitaciones_Subscriber.html
+│   ├── Showcase_Licitaciones_Agents.html
+│   └── Showcase_Annotations_App.html
+└── content/showcases/          # Fuentes de los showcases (.md en es/ y en/, .pdf); no se versiona
 ```
 
 ## Desarrollado por
 
-**Iván Herrero Galván** - Especialista en IA y Big Data.
+**Iván Herrero Galván** - Applied AI Engineer.
 - GitHub: [@ivanher97](https://github.com/ivanher97)
 - Correo: ivan.herrero@proton.me

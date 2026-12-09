@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../logo_small.png">
+<link rel="icon" type="image/png" href="../assets/img/logo_small.png">
 <title>ETHIC AI | Offer Subscriber</title>
-<meta name="description" content="Offer Subscriber: ETL de ofertas de empleo con arquitectura hexagonal, deduplicación en capas y enriquecimiento con IA. Presentación para RRHH y visión técnica para PM.">
+<meta name="description" content="Offer Subscriber: ETL de ofertas de empleo con arquitectura hexagonal, deduplicación en tres capas y enriquecimiento con IA.">
 <style>
     :root {
         --bg: #0a0a0f;
@@ -70,7 +70,7 @@
         gap: 1rem; padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: wrap;
     }
     .brand { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 0.6rem; }
-    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../logo.png') no-repeat center / cover; }
+    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../assets/img/logo.png') no-repeat center / cover; }
     .brand .v { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 0.1rem 0.55rem; border-radius: 999px; }
     .seg { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem; gap: 0.25rem; }
     .seg button {
@@ -199,6 +199,95 @@
         .tiles { grid-template-columns: 1fr; }
         header.hero { padding-top: 3rem; }
     }
+
+    /* ── Componentes comunes (ROI, tablas, historias) ─────────── */
+    :root { --violet-ink: #a970ff; --warn: #facc15; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .data th, .data td { padding: 0.75rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .data th { font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); background: rgba(255, 255, 255, 0.02); }
+    .data td { color: var(--ink-2); }
+    .data td:first-child { color: var(--ink); }
+    .data tr:last-child td { border-bottom: 0; }
+    .data tr.hl td { background: var(--accent-soft); color: var(--ink); font-weight: 650; }
+    .data tr.hl td:nth-child(2) { color: var(--accent); }
+    .data .o { text-align: center; white-space: nowrap; }
+    .data td b { color: var(--ink); }
+    code { font-family: Consolas, "Cascadia Code", monospace; font-size: 0.86em; color: var(--ink); background: var(--surface-2); padding: 0.05rem 0.35rem; border-radius: 5px; }
+    .module code { background: transparent; padding: 0; }
+    .legend { font-size: 0.85rem; color: var(--ink-3); margin-bottom: 1rem; max-width: 800px; }
+    .legend b { color: var(--ink-2); }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .notes .panel h3 { font-size: 0.98rem; }
+    .panel.info { border-left: 3px solid var(--accent); }
+    .panel.extra { border-left: 3px solid var(--violet-ink); }
+
+    .callout {
+        background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--violet-ink);
+        border-radius: var(--radius); padding: 1.6rem 1.8rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .callout .why { color: var(--violet-ink); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
+    .callout h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .callout p, .callout li { color: var(--ink-2); font-size: 0.95rem; }
+    .callout p { margin-bottom: 0.7rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout ol, .callout ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+    .callout li { margin-bottom: 0.4rem; }
+    .callout b { color: var(--ink); }
+    .callout .lesson { color: var(--ink); font-weight: 650; }
+
+    .estado ol, .estado ul { padding-left: 1.2rem; margin: 0.4rem 0 0.6rem; }
+    .estado li { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .estado h4 { font-family: 'Outfit', sans-serif; font-size: 1rem; margin: 1rem 0 0.3rem; }
+    .stack-gap { margin-top: 1rem; }
+
+    .faq-a ul, .faq-a ol { padding: 0 1.3rem 0.9rem 2.5rem; color: var(--ink-2); font-size: 0.93rem; }
+    .faq-a li { margin-bottom: 0.3rem; }
+    .faq-a .table-wrap { margin: 0 1.3rem 1.1rem; }
+    .faq-a .data { font-size: 0.86rem; }
+    .faq-item.open .faq-a.long { max-height: 2200px; }
+    .faq-q .tagnum { color: var(--accent); font-family: 'Outfit', sans-serif; margin-right: 0.6rem; }
+
+    /* ── Comparativa de pipelines (v1 / v2) ── */
+    .flows { display: grid; gap: 0.8rem; margin-bottom: 1rem; }
+    .flow-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .flow-row.old { border-left: 3px solid var(--accent-tertiary); }
+    .flow-row.new { border-left: 3px solid var(--ok); }
+    .flow-row .lbl b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.05rem; }
+    .flow-row .lbl span { font-size: 0.8rem; color: var(--ink-2); }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .flow .node { font-size: 0.85rem; padding: 0.35rem 0.75rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); }
+    .flow-row.old .node { border-color: rgba(255, 0, 85, 0.4); }
+    .flow-row.new .node { border-color: rgba(52, 211, 153, 0.45); }
+    .flow .node.gate { border-style: dashed; }
+    .flow .arr { color: var(--ink-3); font-size: 0.9rem; }
+    .flow .loop { font-size: 0.78rem; color: var(--accent-tertiary); }
+    @media (max-width: 640px) { .flow-row { grid-template-columns: 1fr; } }
+
+    .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.45rem; vertical-align: middle; }
+    /* ── Aviso de confidencialidad y autoría ─────────────────── */
+    .notice {
+        display: flex; align-items: flex-start; gap: 0.9rem; text-align: left;
+        max-width: 760px; margin: 0 auto 2.2rem; padding: 0.95rem 1.25rem;
+        background: #2b2b33; border: 1.5px solid #facc15; border-radius: 12px;
+        color: #ffffff; font-size: 0.92rem; line-height: 1.55;
+        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.08);
+    }
+    .notice svg { flex-shrink: 0; width: 28px; height: 28px; margin-top: 0.05rem; }
+    .notice strong { display: block; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 0.15rem; }
+    .notice p { color: #ffffff; margin: 0; }
+    .author {
+        display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.5rem;
+        margin-top: 1.4rem; padding: 0.5rem 1.1rem; border-radius: 999px;
+        background: var(--accent-soft); border: 1px solid var(--accent-line);
+        font-size: 0.88rem; color: var(--ink);
+    }
+    .author b { color: var(--accent); font-weight: 650; }
 </style>
 </head>
 <body data-view="hr">
@@ -215,15 +304,20 @@
 
 <header class="hero">
     <div class="wrap">
+        <div class="notice" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5Z" fill="#facc15" stroke="#facc15" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#1a1a1f" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#1a1a1f"/></svg>
+            <div><strong>Código confidencial</strong><p>El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p></div>
+        </div>
         <span class="kicker">ETL de ofertas de empleo · arquitectura hexagonal</span>
         <h1><span class="grad">Todas las ofertas de empleo,<br>en un Excel limpio cada mañana</span></h1>
-        <p class="pitch">Cada día a las 08:00, sin que nadie la ejecute, esta aplicación recoge las ofertas de las alertas de correo y de los portales web, elimina las duplicadas y las consolida en un único Excel. Una capa de IA clasifica cada oferta por tipo de puesto, deduce la empresa y detecta duplicados entre portales.</p>
+        <p class="pitch">Cada mañana la aplicación se abre sola y, con un clic, consolida todas las ofertas relevantes en un único Excel. Recoge las alertas de correo de Indeed e InfoJobs y los listados web de otros tres portales, elimina los duplicados y añade una capa de IA que clasifica cada oferta, deduce la empresa y detecta la misma oferta publicada en portales distintos.</p>
+        <div class="author"><b>👤 Diseño, arquitectura y desarrollo:</b> Iván Herrero Galván</div>
 
         <div class="tiles">
             <div class="tile"><div class="label">Tests automatizados</div><div class="value">161</div><div class="note">Unitarios + integración</div></div>
             <div class="tile"><div class="label">Errores de tipado (mypy --strict)</div><div class="value">0</div><div class="note">En el código de producción</div></div>
             <div class="tile"><div class="label">Capas de deduplicación</div><div class="value">3</div><div class="note">Exacta, difusa y cross-portal con IA</div></div>
-            <div class="tile"><div class="label">Cita diaria automática</div><div class="value">08:00</div><div class="note">Programador de tareas de Windows</div></div>
+            <div class="tile"><div class="label">Lista cada mañana</div><div class="value">08:00</div><div class="note">La GUI se abre sola; un clic lanza la recogida</div></div>
         </div>
     </div>
 </header>
@@ -233,24 +327,24 @@
     <!-- ══════════ VISIÓN GENERAL (RRHH) ══════════ -->
     <section class="only-hr">
         <h2>El problema y la solución</h2>
-        <p class="sub">Seguir el mercado laboral significa revisar cada día decenas de alertas de Indeed e InfoJobs en el correo, más los portales — con las mismas ofertas repetidas por todas partes.</p>
+        <p class="sub">Seguir el mercado laboral significa revisar cada día decenas de alertas de correo, más los portales web, con las mismas ofertas repetidas por todas partes.</p>
         <div class="duo">
             <div class="panel trouble">
                 <h3>😓 Antes</h3>
                 <ul>
                     <li>Abrir una a una las alertas de correo de cada portal.</li>
                     <li>Repasar además los listados web por si algo no llegó por correo.</li>
-                    <li>La misma oferta aparece tres veces con títulos ligeramente distintos.</li>
-                    <li>Apuntarlo todo a mano en algún sitio… si hay tiempo.</li>
+                    <li>La misma oferta aparece varias veces con títulos ligeramente distintos.</li>
+                    <li>Copiar a mano puesto, empresa, ubicación, enlace, fecha y fuente.</li>
                 </ul>
             </div>
             <div class="panel fix">
                 <h3>✨ Ahora</h3>
                 <ul>
-                    <li>La aplicación se ejecuta sola cada mañana a las 08:00.</li>
-                    <li>Lee las alertas del buzón y los portales, todo junto.</li>
-                    <li>Detecta y descarta las ofertas repetidas automáticamente.</li>
-                    <li>Deja un único Excel ordenado, listo para trabajar sobre él.</li>
+                    <li>A las 08:00 la aplicación se abre sola; un clic lanza la recogida.</li>
+                    <li>Unas 100 ofertas en un par de minutos, más unos 30 segundos de IA.</li>
+                    <li>Las ofertas repetidas se detectan y descartan automáticamente.</li>
+                    <li>Un único Excel ordenado, con tipo de puesto, empresa y posibles duplicados.</li>
                 </ul>
             </div>
         </div>
@@ -259,10 +353,10 @@
     <section class="only-hr">
         <h2>Lo que aporta</h2>
         <div class="cards">
-            <div class="card"><span class="ico">🤖</span><h3>Trabaja sola</h3><p>No hay que acordarse de nada: se programa sola en Windows y cada mañana el Excel está actualizado. También puede lanzarse a mano cuando se quiera.</p></div>
+            <div class="card"><span class="ico">⏰</span><h3>Lista cada mañana</h3><p>No hay que acordarse de nada: la propia aplicación se programa en Windows para abrirse cada día a las 08:00. Un clic, y en unos minutos el Excel está al día.</p></div>
             <div class="card"><span class="ico">🧹</span><h3>Sin duplicados</h3><p>Reconoce la misma oferta aunque llegue por dos vías o se republique con pequeños cambios, y solo guarda una.</p></div>
             <div class="card"><span class="ico">🔐</span><h3>Acceso seguro al correo</h3><p>Se conecta al buzón con la autorización oficial de Microsoft, con permiso de solo lectura. Nunca pide tu contraseña y el acceso se puede revocar cuando quieras.</p></div>
-            <div class="card"><span class="ico">✨</span><h3>Enriquecimiento con IA</h3><p>Clasifica cada oferta por tipo de puesto, deduce la empresa y avisa cuando la misma oferta aparece en dos portales. La IA sugiere; la persona decide.</p></div>
+            <div class="card"><span class="ico">✨</span><h3>Enriquecimiento con IA</h3><p>Clasifica cada oferta por tipo de puesto, deduce la empresa y avisa cuando la misma oferta aparece en dos portales. <b>La IA sugiere; la persona decide.</b></p></div>
         </div>
     </section>
 
@@ -279,11 +373,15 @@
             </div>
             <div class="faq-item">
                 <button type="button" class="faq-q" aria-expanded="false">¿Y si la misma oferta llega por dos sitios?</button>
-                <div class="faq-a"><p>Hay dos filtros: uno exacto (misma dirección web de la oferta) y otro "difuso" que detecta republicaciones con cambios menores en el título. Además, la capa de IA detecta la misma oferta publicada en portales distintos y la marca con un porcentaje de confianza — sin borrar nada: la decisión final es siempre humana.</p></div>
+                <div class="faq-a"><p>Hay tres filtros. Uno exacto, que reconoce la misma dirección web y el mismo contenido. Otro «difuso», que distingue si un portal solo ha corregido detalles de la oferta o la ha reescrito. Y la capa de IA, que detecta la misma oferta publicada en portales distintos y la marca con un porcentaje de confianza, sin borrar nada: la decisión final es siempre humana.</p></div>
             </div>
             <div class="faq-item">
                 <button type="button" class="faq-q" aria-expanded="false">¿Tengo que acordarme de ejecutarla?</button>
-                <div class="faq-a"><p>No. Al instalarse, la propia aplicación se programa en Windows para ejecutarse cada día a las 08:00. Si un día quieres recuperar ofertas de fechas anteriores, tiene una pantalla sencilla para pedir "los últimos N días" con un clic.</p></div>
+                <div class="faq-a"><p>No. En el primer arranque, la propia aplicación se programa en Windows para abrirse cada día a las 08:00. Solo hay que pulsar el botón para lanzar la recogida.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Puede la IA inventarse una empresa?</button>
+                <div class="faq-a"><p>No. Si la empresa no se puede deducir de la oferta, el campo queda vacío, y el tipo de puesto solo puede ser uno de la lista que define el usuario. Además, una regla fija impide que se confunda el nombre de una ETT (Adecco, Randstad…) con el de la empresa que contrata.</p></div>
             </div>
         </div>
     </section>
@@ -297,6 +395,30 @@
         <p class="hint">💡 Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
     </section>
 
+    <!-- ══════════ ROI (compartido) ══════════ -->
+    <section>
+        <h2>Retorno de la inversión</h2>
+        <p class="legend"><b>Supuestos comunes a todos los casos:</b> 220 días laborables al año. Las horas son <b>capacidad liberada</b> para otras tareas, no un ahorro de caja. Origen de cada cifra: 📏 medido · 🗣️ dato del equipo usuario · 🧮 estimación propia.</p>
+        <p class="sub">Antes de esta herramienta, la recogida la hacía un robot de <b>UiPath</b>. Cuando la plataforma dejó de ser gratuita, esa automatización se cayó: la alternativa era volver a hacerlo a mano o pagar licencias.</p>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Concepto</th><th>Valor</th><th class="o">Origen</th></tr></thead>
+                <tbody>
+                    <tr><td>Volumen</td><td>~100 ofertas/día, 1 ejecución diaria</td><td class="o">🗣️</td></tr>
+                    <tr><td>Fuentes</td><td>alertas de correo de 2 portales + sitemaps de otros 3</td><td class="o">📏</td></tr>
+                    <tr><td>Tiempo con la herramienta</td><td>~3 min/día (2 min de recogida + 30 s de IA + un clic)</td><td class="o">🗣️</td></tr>
+                    <tr><td>Tiempo manual equivalente</td><td>30–60 s por oferta → 50–100 min/día</td><td class="o">🧮</td></tr>
+                    <tr class="hl"><td>Horas liberadas al año</td><td>170–355 h</td><td class="o">🧮</td></tr>
+                    <tr><td>Coste de operación</td><td>0 €: sin licencias y API de Gemini en capa gratuita</td><td class="o">📏</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="notes">
+            <div class="panel info"><h3>Cómo se estima el tiempo manual</h3><p>Abrir la alerta o el listado, copiar unos seis campos (puesto, empresa, ubicación, enlace, fecha y fuente), comprobar que la oferta no esté ya en el Excel y asignarle un tipo de puesto. Medio minuto es el mínimo realista; un minuto, lo habitual cuando hay que deducir la empresa o detectar un duplicado entre portales.</p></div>
+            <div class="panel extra"><h3>Lo que no entra en la cifra</h3><p>El coste de las licencias de UiPath que no se han tenido que pagar, y la calidad del dato (deduplicación en tres capas y clasificación homogénea), que a mano dependería de quién y cuándo haga la tarea.</p></div>
+        </div>
+    </section>
+
     <!-- ══════════ VISIÓN TÉCNICA (PM) ══════════ -->
     <section class="only-pm">
         <h2>Arquitectura hexagonal (ports &amp; adapters)</h2>
@@ -306,7 +428,7 @@
             <svg viewBox="0 0 760 470" role="img" aria-label="Diagrama de arquitectura hexagonal de Offer Subscriber">
                 <!-- Líneas de conexión -->
                 <line class="arch-line" x1="200" y1="155" x2="252" y2="190"/>
-                <line class="arch-line" x1="200" y1="315" x2="252" y2="280"/>
+                <line class="arch-line" x1="110" y1="285" x2="110" y2="185"/>
                 <line class="arch-line" x1="558" y1="84"  x2="510" y2="172"/>
                 <line class="arch-line" x1="558" y1="184" x2="510" y2="214"/>
                 <line class="arch-line" x1="558" y1="284" x2="510" y2="256"/>
@@ -315,6 +437,7 @@
                 <!-- Etiquetas laterales -->
                 <text class="t-side" x="110" y="100" text-anchor="middle">CONDUCEN LA APP</text>
                 <text class="t-side" x="650" y="38" text-anchor="middle">CONDUCIDOS POR EL CORE</text>
+                <text class="t-sub" x="118" y="240">abre la GUI</text>
 
                 <!-- Hexágono exterior: core/application -->
                 <g class="arch-hex" data-arch="application" tabindex="0" role="button" aria-label="Capa de aplicación">
@@ -332,7 +455,6 @@
 
                 <!-- Puertos (puntos en el borde del hexágono) -->
                 <circle class="arch-port" cx="252" cy="190" r="5"/>
-                <circle class="arch-port" cx="252" cy="280" r="5"/>
                 <circle class="arch-port" cx="510" cy="172" r="5"/>
                 <circle class="arch-port" cx="510" cy="214" r="5"/>
                 <circle class="arch-port" cx="510" cy="256" r="5"/>
@@ -342,7 +464,7 @@
                 <g class="arch-node" data-arch="gui" tabindex="0" role="button" aria-label="Interfaz gráfica">
                     <rect x="20" y="125" width="180" height="60" rx="12"/>
                     <text class="t-name" x="110" y="151" text-anchor="middle">🖥️ GUI de escritorio</text>
-                    <text class="t-sub" x="110" y="168" text-anchor="middle">CustomTkinter · bajo demanda</text>
+                    <text class="t-sub" x="110" y="168" text-anchor="middle">CustomTkinter · un clic</text>
                 </g>
                 <g class="arch-node" data-arch="scheduler" tabindex="0" role="button" aria-label="Programador de tareas">
                     <rect x="20" y="285" width="180" height="60" rx="12"/>
@@ -369,7 +491,7 @@
                 <g class="arch-node" data-arch="gemini" tabindex="0" role="button" aria-label="Adaptador de IA Gemini">
                     <rect x="560" y="355" width="180" height="58" rx="12"/>
                     <text class="t-name" x="650" y="380" text-anchor="middle">✨ Gemini (IA)</text>
-                    <text class="t-sub" x="650" y="397" text-anchor="middle">google-genai · gemini-3.1-flash-lite</text>
+                    <text class="t-sub" x="650" y="397" text-anchor="middle">google-genai · lotes configurables</text>
                 </g>
             </svg>
         </div>
@@ -383,12 +505,12 @@
             <div class="layer">
                 <span class="num">1</span>
                 <h3>Determinista</h3>
-                <p>URL canónica + hash del contenido. La misma oferta llegada dos veces por la misma vía se descarta a coste computacional cero, antes de tocar nada más.</p>
+                <p>El identificador de cada oferta es el hash de su URL canónica (normalizada y validada con Pydantic), y cada una guarda además un hash de su contenido. Mismo ID y mismo hash: se descarta a coste computacional cero.</p>
             </div>
             <div class="layer">
                 <span class="num">2</span>
                 <h3>Difusa</h3>
-                <p>Similitud de cadenas con <b>RapidFuzz</b> (distancia tipo Levenshtein): caza republicaciones con cambios menores en el título que la capa exacta no puede ver.</p>
+                <p>Si el ID ya existe pero el hash ha cambiado (el portal editó la oferta), <b>RapidFuzz</b> compara la descripción nueva con la guardada. Por encima de un umbral configurable (90 % por defecto) el cambio es menor y se ignora; por debajo, se registra. Una coma corregida no genera ruido; una oferta reescrita, sí aparece.</p>
             </div>
             <div class="layer">
                 <span class="num">3</span>
@@ -401,23 +523,23 @@
     <section class="only-pm">
         <h2>Decisiones técnicas y su porqué</h2>
         <div class="cards">
-            <div class="card decision"><span class="why">Independencia</span><h3>Hexagonal de verdad, no de nombre</h3><p>El core define puertos (extracción, almacenamiento, deduplicación, enriquecimiento) y no conoce ninguna implementación. Cambiar Gemini por otro proveedor, o Excel por SQLite, es escribir un adaptador nuevo — el núcleo y sus 120 tests no se tocan.</p></div>
-            <div class="card decision"><span class="why">Seguridad</span><h3>OAuth2 con scope mínimo</h3><p>Acceso al buzón vía Microsoft Graph con consentimiento OAuth2 y permiso de solo lectura (<code>Mail.Read</code>), token cacheado localmente. Ni contraseñas compartidas ni protocolos legacy: acceso auditable y revocable por el usuario.</p></div>
+            <div class="card decision"><span class="why">Independencia</span><h3>Hexagonal de verdad, no de nombre</h3><p>El core define puertos (extracción, almacenamiento, deduplicación, enriquecimiento) y no conoce ninguna implementación. Cambiar Gemini por otro proveedor, o Excel por SQLite, es escribir un adaptador nuevo: el núcleo y sus tests no se tocan.</p></div>
+            <div class="card decision"><span class="why">Seguridad</span><h3>OAuth2 con scope mínimo</h3><p>Acceso al buzón vía Microsoft Graph con consentimiento del usuario y permiso de solo lectura (<code>Mail.Read</code>), token cacheado localmente. Ni contraseñas compartidas ni protocolos legacy: acceso auditable y revocable.</p></div>
+            <div class="card decision"><span class="why">Robustez</span><h3>La IA nunca invalida el ETL</h3><p>ETL y enriquecimiento son módulos independientes: cuando arranca la IA, el Excel ya está guardado. Un fallo o un coste inesperado de la API jamás compromete los datos recogidos. Además, el enriquecimiento es idempotente: no vuelve a pagar tokens por filas ya procesadas.</p></div>
+            <div class="card decision"><span class="why">Confianza cero en el LLM</span><h3>Validación de toda salida de IA</h3><p>La clasificación de puesto se valida contra una lista cerrada definida por el usuario (o cae a «Sin clasificar»); si la empresa no es deducible, el campo queda vacío. <b>La IA nunca inventa</b>: nada de lo que diga el modelo se escribe sin pasar un filtro determinista.</p></div>
+            <div class="card decision"><span class="why">Defensa en profundidad</span><h3>Denylist determinista sobre la IA</h3><p>Con datos reales, el modelo confundía el nombre del portal (Adecco, Randstad) con el de la empresa cuando la oferta venía de una ETT. En vez de perseguir el caso a base de prompt, añadí una validación fuera del LLM: ninguna IA decide sola sobre un dato sensible para el negocio.</p></div>
+            <div class="card decision"><span class="why">Resiliencia</span><h3>Procesamiento en lotes configurable</h3><p>Con el backlog real de producción, una sola llamada agotaba el timeout de la API (errores 504). El adaptador trocea la clasificación en lotes de tamaño configurable, sin tocar código si el volumen vuelve a cambiar.</p></div>
+            <div class="card decision"><span class="why">Producto completo</span><h3>La app instala su propia automatización</h3><p>En el primer arranque del <code>.exe</code> se autoregistra en el Programador de tareas de Windows para abrirse cada mañana a las 08:00, sin privilegios de administrador. La automatización es parte del producto, no un paso manual de un documento de instalación que alguien olvidará.</p></div>
             <div class="card decision"><span class="why">Adopción</span><h3>Excel como almacenamiento</h3><p>El usuario final vive en Excel; entregarle su herramienta de siempre elimina la fricción de adopción. El puerto de storage deja abierta la migración a base de datos sin reescribir el core.</p></div>
-            <div class="card decision"><span class="why">Robustez</span><h3>La IA nunca invalida el ETL</h3><p>ETL y enriquecimiento son módulos independientes: cuando arranca la IA, el Excel ya está guardado. Un fallo o un coste inesperado de la API jamás compromete los datos recogidos. Además el enriquecimiento es idempotente: no re-paga tokens por filas ya procesadas.</p></div>
-            <div class="card decision"><span class="why">Confianza cero en el LLM</span><h3>Validación de toda salida de IA</h3><p>La clasificación de puesto se valida contra una lista cerrada definida por el usuario (o cae a "Sin clasificar"); si la empresa no es deducible, el campo queda vacío — <b>la IA nunca inventa</b>. Nada de lo que diga el modelo se escribe sin pasar un filtro determinista.</p></div>
-            <div class="card decision"><span class="why">Defensa en profundidad</span><h3>Denylist determinista sobre la IA</h3><p>Con datos reales, el modelo confundía el nombre del portal (Adecco, Randstad) con el de la empresa cuando la oferta venía de una ETT. En vez de perseguir el caso a base de prompt, se añadió una validación fuera del LLM: ninguna IA decide sola sobre un dato sensible para el negocio.</p></div>
-            <div class="card decision"><span class="why">Resiliencia</span><h3>Procesamiento en lotes configurable</h3><p>Con el backlog real de producción, una sola llamada agotaba el timeout de la API (504). El adaptador trocea la clasificación y la extracción de empresa en lotes de tamaño configurable, sin tocar código si el volumen vuelve a cambiar.</p></div>
-            <div class="card decision"><span class="why">Producto completo</span><h3>La app instala su propia automatización</h3><p>Al ejecutarse se autoregistra en el Programador de tareas de Windows (diaria, 08:00). La automatización es parte del producto, no un paso manual de un documento de instalación que alguien olvidará.</p></div>
         </div>
     </section>
 
     <section class="only-pm">
         <h2>Calidad de ingeniería</h2>
         <div class="cards">
-            <div class="card"><span class="ico">🧪</span><h3>161 tests, dos niveles</h3><p>Suite de pytest con tests unitarios (dominio, casos de uso, GUI) e integración (adaptadores de Outlook, sitemaps, Excel, Gemini y flujo E2E), con fixtures dedicadas. El núcleo se desarrolló con cobertura cercana al total.</p></div>
-            <div class="card"><span class="ico">🛡️</span><h3>Tipado estático estricto</h3><p><code>mypy --strict</code> con el plugin de Pydantic: 0 errores en el código de producción. Una categoría entera de bugs (tipos, nulos, firmas) se detecta antes de ejecutar nada.</p></div>
-            <div class="card"><span class="ico">📐</span><h3>Modelado con Pydantic v2</h3><p>Entidades y configuración validadas en tiempo de ejecución (pydantic-settings para el <code>.env</code>): los datos malformados fallan en la frontera del sistema, no en mitad del pipeline.</p></div>
+            <div class="card"><span class="ico">🧪</span><h3>161 tests, dos niveles</h3><p>Suite de pytest con tests unitarios e integración (adaptadores de Outlook, sitemaps, Excel, Gemini y flujo de extremo a extremo), con fixtures dedicadas.</p></div>
+            <div class="card"><span class="ico">🛡️</span><h3>Tipado estático estricto</h3><p><code>mypy --strict</code> a 0 errores en el código de producción. Una categoría entera de bugs (tipos, nulos, firmas) se detecta antes de ejecutar nada.</p></div>
+            <div class="card"><span class="ico">📐</span><h3>Modelado con Pydantic v2</h3><p>Entidades y configuración validadas en tiempo de ejecución: los datos malformados fallan en la frontera del sistema, no en mitad del pipeline.</p></div>
         </div>
     </section>
 
@@ -429,7 +551,7 @@
             <span class="chip"><b>requests + lxml</b> · sitemaps y parseo HTML</span>
             <span class="chip"><b>RapidFuzz</b> · deduplicación difusa</span>
             <span class="chip"><b>openpyxl</b> · storage Excel</span>
-            <span class="chip"><b>google-genai</b> · Gemini 3.1 Flash-Lite</span>
+            <span class="chip"><b>google-genai</b> · Gemini</span>
             <span class="chip"><b>Pydantic v2</b> · entidades y settings</span>
             <span class="chip"><b>CustomTkinter</b> · GUI</span>
             <span class="chip"><b>pytest</b> · 161 tests</span>
@@ -441,9 +563,9 @@
     <section class="only-pm">
         <h2>Estado del proyecto</h2>
         <div class="estado">
-            <h3>En producción — roadmap de IA completado (7/7 fases)</h3>
-            <p>El ETL y la capa de enriquecimiento con IA están completos y validados con datos reales en el <code>.exe</code> empaquetado. Es el proyecto técnicamente más ambicioso del portfolio y el que marca el estándar de calidad: arquitectura hexagonal real, 161 tests y tipado estricto.</p>
-            <p><b>Enriquecimiento con Gemini (<code>gemini-3.1-flash-lite</code>):</b> clasificación de <code>job_group</code> contra lista cerrada, deducción de <code>company</code> (con denylist determinista para bloquear falsos positivos de ETTs) y deduplicación cross-portal con porcentaje de confianza. Las llamadas se procesan en lotes configurables para evitar timeouts con backlogs grandes. Disponible como acción manual desde la GUI y encadenada automáticamente tras cada ETL mediante configuración.</p>
+            <h3>En producción · roadmap de IA completado (7/7 fases)</h3>
+            <p>Validado con datos reales en el <code>.exe</code> empaquetado. Es el proyecto técnicamente más ambicioso del portfolio y el que marca el estándar de calidad: arquitectura hexagonal real, suite amplia de tests y tipado estricto.</p>
+            <p>El enriquecimiento está disponible como acción manual desde la GUI y encadenado automáticamente tras cada ETL mediante configuración. Su diseño sirvió después de base a <a href="Showcase_Licitaciones_Subscriber.html" style="color: var(--accent);">Licitaciones Subscriber</a>, que nació por copia y poda de este proyecto.</p>
         </div>
     </section>
 
@@ -452,8 +574,7 @@
 <footer>
     <div class="wrap">
         <div class="sig">Iván Herrero Galván</div>
-        <div class="role">AI &amp; Automation Specialist</div>
-        <p class="conf">El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p>
+        <div class="role">Applied AI Engineer</div>
     </div>
 </footer>
 
@@ -476,29 +597,29 @@
     /* ── Pipeline ── */
     var STEPS = [
         {
-            t: 'Se despierta sola',
-            hr: 'Cada mañana a las 08:00, Windows ejecuta la aplicación sin que nadie tenga que acordarse: ella misma se programó al instalarse. Y si un día hace falta recuperar ofertas de fechas pasadas, hay una pantalla sencilla para pedir "los últimos N días".',
-            pm: 'La app se autoregistra en el Task Scheduler de Windows (ejecución diaria a las 08:00, sin ventana). El mismo pipeline es invocable bajo demanda desde la GUI CustomTkinter con rango de días configurable. Un único punto de composición (composition_root) cablea puertos y adaptadores en ambos modos.'
+            t: 'Se abre sola, un clic',
+            hr: 'Cada mañana a las 08:00 la aplicación se abre sola, sin que nadie tenga que acordarse: ella misma se programó en Windows en su primer arranque. La persona responsable pulsa un botón y empieza la recogida.',
+            pm: 'En el primer arranque del .exe la app se autoregistra en el Task Scheduler de Windows (diaria, 08:00, sin privilegios de administrador), que abre la GUI CustomTkinter. Un clic lanza el pipeline. Un único punto de composición (composition_root) cablea puertos y adaptadores.'
         },
         {
             t: 'Recoge las ofertas',
-            hr: 'Lee las alertas de empleo que llegan al buzón (Indeed, InfoJobs) y además consulta directamente los listados de los portales. El acceso al correo usa la autorización oficial de Microsoft, con permiso de solo lectura y sin conocer tu contraseña.',
-            pm: 'Dos adaptadores tras el mismo puerto de extracción: Outlook vía Microsoft Graph (O365, OAuth2 con scope Mail.Read, token cacheado) con parsers específicos por remitente que comparten contrato de llamada, y sitemaps XML de portales (requests + lxml) con filtros por palabras clave configurables.'
+            hr: 'Lee las alertas de empleo que llegan al buzón (Indeed, InfoJobs) y consulta además los listados web de otros tres portales: unas 100 ofertas en un par de minutos. El acceso al correo usa la autorización oficial de Microsoft, con permiso de solo lectura.',
+            pm: 'Dos adaptadores tras el mismo puerto de extracción: Outlook vía Microsoft Graph (O365, OAuth2 con scope Mail.Read, token cacheado) con parsers por remitente que comparten contrato, y sitemaps XML de portales (requests + lxml) con filtros por palabras clave configurables.'
         },
         {
             t: 'Limpia y deduplica',
-            hr: 'Antes de guardar nada, comprueba si cada oferta ya existe: la detecta aunque haya llegado por otra vía o se haya republicado con pequeños cambios en el título. Solo pasa lo nuevo de verdad.',
-            pm: 'Normalización a entidades tipadas (Pydantic) con URL canónica, offer_id y hash como value objects. Dedup en tres capas: exacta (URL canónica + hash, coste cero), difusa (RapidFuzz sobre títulos) e IA cross-portal (marca, nunca borra).'
+            hr: 'Antes de guardar nada, comprueba si cada oferta ya existe: la reconoce aunque haya llegado por otra vía, y distingue si un portal solo ha corregido un detalle o ha reescrito la oferta. Solo pasa lo nuevo de verdad.',
+            pm: 'Normalización a entidades Pydantic con URL canónica, offer_id (hash de la URL) y hash de contenido como value objects. Capa 1: ID + hash idénticos → descarte a coste cero. Capa 2: ID igual y hash distinto → RapidFuzz sobre la descripción con umbral configurable (90 % por defecto). Capa 3: IA cross-portal (marca, nunca borra).'
         },
         {
             t: 'Consolida en Excel',
             hr: 'Todo lo nuevo se añade al Excel de siempre, ordenado y con el mismo formato: portal de origen, título, enlace, fecha de detección… Un único sitio donde mirar.',
-            pm: 'El adaptador de storage (openpyxl) persiste con esquema de columnas estable (título, portal, URL, fecha de detección, y columnas reservadas para company y job_group). El puerto de storage aísla esta decisión: migrar a SQLite mañana no toca el core.'
+            pm: 'El adaptador de storage (openpyxl) persiste con un esquema de columnas estable, con columnas para company y job_group. El puerto de storage aísla esta decisión: migrar a SQLite mañana no toca el core.'
         },
         {
             t: 'Enriquece con IA',
-            hr: 'La IA revisa cada oferta nueva: clasifica el tipo de puesto, deduce la empresa (sin inventar nunca un nombre) y avisa cuando la misma oferta está publicada en dos portales distintos — siempre proponiendo, nunca borrando. La última palabra es de la persona.',
-            pm: 'EnrichOffersUseCase tras un puerto de enriquecimiento (el core no importa google-genai). Clasificación validada contra lista cerrada del usuario, company vacía si no es deducible (la IA no inventa) más una denylist determinista para ETTs, dedup cross-portal con duplicate_trust/duplicate_of. Modelo gemini-3.1-flash-lite, llamadas en lotes configurables para evitar timeouts con backlogs grandes. Idempotente y desacoplado: un fallo de la API nunca invalida el ETL ya persistido.'
+            hr: 'En unos 30 segundos, la IA revisa cada oferta nueva: clasifica el tipo de puesto, deduce la empresa (sin inventar nunca un nombre) y avisa cuando la misma oferta está en dos portales. Siempre propone, nunca borra: la última palabra es de la persona.',
+            pm: 'Caso de uso de enriquecimiento tras su propio puerto (el core no importa google-genai). Clasificación contra lista cerrada, company vacía si no es deducible más denylist determinista para ETTs, dedup cross-portal con duplicate_trust / duplicate_of. Llamadas en lotes configurables contra los timeouts 504. Idempotente y desacoplado: un fallo de la API nunca invalida el ETL ya persistido.'
         }
     ];
 
@@ -529,14 +650,14 @@
 
     /* ── Diagrama de arquitectura ── */
     var ARCH = {
-        domain: { t: 'core/domain — el corazón del sistema', d: 'Entidades del negocio (la oferta de empleo, la configuración de filtros), value objects (URL canónica, identificador de oferta, hash de contenido), enums y excepciones propias. Python puro, sin una sola dependencia externa: aquí viven las reglas, no la fontanería.' },
-        application: { t: 'core/application — casos de uso y puertos', d: 'Los tres casos de uso (procesar ofertas, deduplicar, enriquecer con IA) orquestan el dominio a través de puertos: interfaces abstractas de extracción, almacenamiento, deduplicación y enriquecimiento. El core declara QUÉ necesita; nunca sabe CÓMO se implementa. No importa O365, ni openpyxl, ni google-genai.' },
-        gui: { t: 'GUI de escritorio — adaptador conductor', d: 'Interfaz CustomTkinter para el uso bajo demanda: recuperar los últimos N días con un clic y, en la fase actual del roadmap, lanzar el enriquecimiento IA con botón propio para validar resultados controlando el gasto de API.' },
-        scheduler: { t: 'Task Scheduler — adaptador conductor', d: 'La aplicación registra por sí misma su tarea diaria (08:00) en el Programador de tareas de Windows. La ejecución desatendida es parte del producto: no depende de que alguien configure nada a mano.' },
-        outlook: { t: 'Outlook / Microsoft Graph — adaptador de extracción', d: 'Autenticación OAuth2 con consentimiento del usuario y scope mínimo de solo lectura (Mail.Read), token cacheado localmente. Parsers dedicados por remitente (Indeed, InfoJobs) que comparten el mismo contrato, de modo que añadir un portal nuevo es añadir un parser, no tocar el flujo.' },
-        sitemap: { t: 'Sitemaps XML — adaptador de extracción', d: 'Segunda fuente tras el mismo puerto: descarga de sitemaps de portales con requests, parseo con lxml y filtrado por palabras clave configurables. El caso de uso ni distingue ni necesita distinguir de qué fuente vino cada oferta.' },
-        excel: { t: 'Excel — adaptador de almacenamiento', d: 'Persistencia con openpyxl en el formato en el que el usuario final ya trabaja a diario: adopción inmediata, cero curva de aprendizaje. Al estar detrás del puerto de storage, migrar a SQLite o a una base de datos real es un adaptador nuevo, no una reescritura.' },
-        gemini: { t: 'Gemini — adaptador de IA', d: 'Enriquecimiento vía google-genai (modelo gemini-3.1-flash-lite) detrás del puerto correspondiente: clasificación de job_group contra lista cerrada, deducción de company (vacía si no es deducible — la IA nunca inventa, más una denylist determinista que bloquea nombres de ETTs como Adecco/Randstad si el modelo los confunde con el empleador real) y deduplicación cross-portal con porcentaje de confianza. Las llamadas se trocean en lotes configurables para evitar timeouts con backlogs grandes. Cambiar de proveedor de IA mañana significa reescribir solo esta caja.' }
+        domain: { t: 'core/domain — el corazón del sistema', d: 'Las entidades del negocio (la oferta, la configuración de filtros), value objects (URL canónica, identificador, hash de contenido) y reglas. Python puro, sin una sola dependencia externa: aquí viven las reglas, no la fontanería.' },
+        application: { t: 'core/application — casos de uso y puertos', d: 'Los casos de uso (procesar ofertas, deduplicar, enriquecer con IA) orquestan el dominio a través de puertos: interfaces abstractas de extracción, almacenamiento, deduplicación y enriquecimiento. El core declara QUÉ necesita; nunca sabe CÓMO se implementa. No importa O365, ni openpyxl, ni google-genai.' },
+        gui: { t: 'GUI de escritorio — adaptador conductor', d: 'Interfaz CustomTkinter desde la que la persona responsable lanza la recogida con un clic. El enriquecimiento con IA está disponible además como acción manual propia, y encadenado tras cada ETL mediante configuración.' },
+        scheduler: { t: 'Task Scheduler — abre la GUI cada mañana', d: 'En el primer arranque del .exe, la aplicación registra por sí misma una tarea diaria (08:00) en el Programador de tareas de Windows, sin privilegios de administrador, que abre la GUI. La automatización es parte del producto: no depende de que alguien configure nada a mano.' },
+        outlook: { t: 'Outlook / Microsoft Graph — adaptador de extracción', d: 'Autenticación OAuth2 con consentimiento del usuario y scope mínimo de solo lectura (Mail.Read), token cacheado localmente. Parsers dedicados por remitente (Indeed, InfoJobs) que comparten el mismo contrato: añadir un portal nuevo es añadir un parser, no tocar el flujo.' },
+        sitemap: { t: 'Sitemaps XML — adaptador de extracción', d: 'Segunda fuente tras el mismo puerto: sitemaps de otros tres portales descargados con requests, parseados con lxml y filtrados por palabras clave configurables. El caso de uso no distingue ni necesita distinguir de qué fuente vino cada oferta.' },
+        excel: { t: 'Excel — adaptador de almacenamiento', d: 'Persistencia con openpyxl en el formato en el que el usuario final ya trabaja a diario: adopción inmediata, sin curva de aprendizaje. Al estar detrás del puerto de storage, migrar a SQLite o a una base de datos real es un adaptador nuevo, no una reescritura.' },
+        gemini: { t: 'Gemini — adaptador de IA', d: 'Enriquecimiento vía google-genai detrás de su puerto: clasificación del tipo de puesto contra lista cerrada, deducción de la empresa (vacía si no es deducible, más una denylist determinista que bloquea nombres de ETTs) y deduplicación cross-portal con porcentaje de confianza. Las llamadas se trocean en lotes configurables para evitar timeouts. Cambiar de proveedor de IA es reescribir solo esta caja.' }
     };
 
     var archDetailEl = document.getElementById('archDetail');
@@ -562,7 +683,10 @@
         q.addEventListener('click', function () {
             var item = q.parentElement;
             var wasOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item.open').forEach(function (o) { o.classList.remove('open'); });
+            document.querySelectorAll('.faq-item.open').forEach(function (o) {
+                o.classList.remove('open');
+                o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            });
             if (!wasOpen) item.classList.add('open');
             q.setAttribute('aria-expanded', String(!wasOpen));
         });

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/img/logo_small.png">
+<title>ETHIC AI | Analizador de Licitaciones con IA</title>
+<meta name="description" content="Analizador de Licitaciones con IA: agentes Gemini que extraen los requisitos de los pliegos con cita y página verificadas, con decisión humana y benchmarks por agente.">
+<style>
+    :root {
+        --bg: #0a0a0f;
+        --surface: rgba(25, 25, 35, 0.6);
+        --surface-2: rgba(35, 35, 48, 0.75);
+        --ink: #f0f0f5;
+        --ink-2: #a0a0b0;
+        --ink-3: rgba(160, 160, 176, 0.65);
+        --accent: #00f0ff;
+        --accent-secondary: #7000ff;
+        --accent-tertiary: #ff0055;
+        --accent-soft: rgba(0, 240, 255, 0.12);
+        --accent-line: rgba(0, 240, 255, 0.4);
+        --border: rgba(255, 255, 255, 0.08);
+        --radius: 16px;
+        --ok: #34d399;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'Inter', "Segoe UI", -apple-system, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        position: relative;
+        overflow-x: hidden;
+    }
+    body::before, body::after {
+        content: ''; position: fixed; border-radius: 50%;
+        filter: blur(100px); z-index: -1; pointer-events: none;
+        animation: floatOrb 20s infinite ease-in-out alternate;
+    }
+    body::before {
+        width: 42vw; height: 42vw; top: -14%; left: -12%;
+        background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
+        opacity: 0.32;
+    }
+    body::after {
+        width: 34vw; height: 34vw; bottom: 4%; right: -10%;
+        background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+        opacity: 0.2; animation-delay: -5s;
+    }
+    @keyframes floatOrb {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(4%, 8%) scale(1.1); }
+    }
+    h1, h2, h3, .brand, .tile .value, .kicker, .step .t { font-family: 'Outfit', sans-serif; }
+    .tile, .card, .panel, .step, .step-detail, .faq-item, .estado, .key-row, .seg { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(10, 10, 15, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+    }
+    .topbar .wrap {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../assets/img/logo.png') no-repeat center / cover; }
+    .brand .v { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 0.1rem 0.55rem; border-radius: 999px; }
+    .seg { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem; gap: 0.25rem; }
+    .seg button {
+        font: inherit; font-size: 0.88rem; font-weight: 600;
+        color: var(--ink-2); background: transparent; border: 0;
+        padding: 0.45rem 1.1rem; border-radius: 999px; cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+    }
+    .seg button:hover { color: var(--ink); }
+    .seg button.active { background: var(--accent); color: var(--bg); }
+
+    header.hero { text-align: center; padding: 4.5rem 0 3rem; }
+    .kicker { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
+    h1 .grad { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .pitch { font-size: 1.15rem; color: var(--ink); max-width: 680px; margin: 0 auto; }
+
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2.6rem 0 0; }
+    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.25rem; text-align: left; }
+    .tile .label { font-size: 0.8rem; color: var(--ink-3); margin-bottom: 0.25rem; }
+    .tile .value { font-size: 1.9rem; font-weight: 650; color: var(--ink); line-height: 1.15; }
+    .tile .note { font-size: 0.8rem; color: var(--ink-2); margin-top: 0.2rem; }
+
+    section { padding: 2.4rem 0; }
+    h2 { font-size: 1.6rem; font-weight: 750; margin-bottom: 0.4rem; letter-spacing: -0.3px; }
+    .sub { color: var(--ink-2); margin-bottom: 1.6rem; max-width: 720px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; transition: border-color 0.25s, transform 0.25s; }
+    .card:hover { border-color: var(--accent-line); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0, 240, 255, 0.1); }
+    .card .ico { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+    .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .card p { font-size: 0.92rem; color: var(--ink-2); }
+
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
+    .panel.trouble { border-left: 3px solid var(--accent-tertiary); }
+    .panel.fix { border-left: 3px solid var(--ok); }
+    .panel h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .panel p, .panel li { color: var(--ink-2); font-size: 0.95rem; }
+    .panel ul { padding-left: 1.1rem; margin-top: 0.5rem; }
+    .panel li { margin-bottom: 0.35rem; }
+
+    .steps { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .step {
+        flex: 1 1 150px; font: inherit; text-align: left; cursor: pointer;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+        padding: 0.9rem 1rem; color: var(--ink-2); transition: all 0.2s;
+    }
+    .step .n {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: 0.8rem; font-weight: 700;
+        background: var(--surface-2); color: var(--ink-2); margin-bottom: 0.45rem;
+    }
+    .step .t { display: block; font-weight: 650; font-size: 0.92rem; color: var(--ink); }
+    .step:hover { border-color: var(--accent-line); }
+    .step.active { border-color: var(--accent); background: var(--accent-soft); }
+    .step.active .n { background: var(--accent); color: var(--bg); }
+    .step-detail { background: var(--surface); border: 1px solid var(--accent-line); border-radius: var(--radius); padding: 1.5rem 1.7rem; min-height: 7.5rem; }
+    .step-detail h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--accent); }
+    .step-detail p { color: var(--ink-2); font-size: 0.97rem; }
+    .hint { font-size: 0.8rem; color: var(--ink-3); margin-top: 0.6rem; }
+
+    .faq { display: grid; gap: 0.6rem; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-q {
+        width: 100%; font: inherit; font-weight: 650; font-size: 0.97rem; color: var(--ink);
+        background: transparent; border: 0; text-align: left; cursor: pointer;
+        padding: 1rem 1.3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--accent); transition: transform 0.25s; flex-shrink: 0; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-item.open .faq-a { max-height: 240px; }
+    .faq-a p { padding: 0 1.3rem 1.1rem; color: var(--ink-2); font-size: 0.93rem; }
+
+    /* ── Diagrama hexagonal ───────────────────────────────────── */
+    .arch-wrap { overflow-x: auto; margin-bottom: 1rem; border-radius: var(--radius); }
+    .arch-wrap svg { display: block; min-width: 700px; width: 100%; height: auto; }
+    .arch-hex, .arch-node { cursor: pointer; }
+    .arch-hex polygon { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: all 0.2s; }
+    .arch-hex:hover polygon { stroke: var(--accent-line); }
+    .arch-hex.on polygon { stroke: var(--accent); fill: var(--accent-soft); }
+    .arch-node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: all 0.2s; }
+    .arch-node:hover rect { stroke: var(--accent-line); }
+    .arch-node.on rect { stroke: var(--accent); fill: var(--accent-soft); }
+    .arch-line { stroke: var(--border); stroke-width: 1.5; }
+    .arch-port { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+    svg text { font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif; }
+    .t-name { fill: var(--ink); font-size: 13px; font-weight: 600; }
+    .t-sub { fill: var(--ink-2); font-size: 10.5px; }
+    .t-side { fill: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+
+    /* Capas de dedup */
+    .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .layer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; position: relative; }
+    .layer .num { position: absolute; top: 1.1rem; right: 1.3rem; font-size: 1.6rem; font-weight: 800; color: var(--surface-2); }
+    .layer h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+    .layer p { font-size: 0.9rem; color: var(--ink-2); }
+    .layer.future { border-style: dashed; }
+    .layer .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 0.1rem 0.5rem; margin-bottom: 0.5rem; }
+
+    .decision { border-left: 3px solid var(--accent); }
+    .decision .why { color: var(--accent); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .chip { font-size: 0.85rem; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.85rem; }
+    .chip b { color: var(--ink); font-weight: 600; }
+
+    .estado { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
+    .estado h3 { margin-bottom: 0.6rem; }
+    .estado p { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.5rem; }
+
+    body[data-view="hr"] .only-pm { display: none; }
+    body[data-view="pm"] .only-hr { display: none; }
+
+    footer { border-top: 1px solid var(--border); margin-top: 3rem; padding: 2.2rem 0 2.6rem; text-align: center; }
+    footer .sig { font-weight: 700; font-size: 1.05rem; }
+    footer .role { color: var(--ink-2); font-size: 0.9rem; }
+    footer .conf { color: var(--ink-3); font-size: 0.8rem; margin-top: 0.9rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+    @media (max-width: 860px) {
+        .tiles { grid-template-columns: repeat(2, 1fr); }
+        .duo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+        .tiles { grid-template-columns: 1fr; }
+        header.hero { padding-top: 3rem; }
+    }
+
+    /* ── Componentes comunes (ROI, tablas, historias) ─────────── */
+    :root { --violet-ink: #a970ff; --warn: #facc15; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .data th, .data td { padding: 0.75rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .data th { font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); background: rgba(255, 255, 255, 0.02); }
+    .data td { color: var(--ink-2); }
+    .data td:first-child { color: var(--ink); }
+    .data tr:last-child td { border-bottom: 0; }
+    .data tr.hl td { background: var(--accent-soft); color: var(--ink); font-weight: 650; }
+    .data tr.hl td:nth-child(2) { color: var(--accent); }
+    .data .o { text-align: center; white-space: nowrap; }
+    .data td b { color: var(--ink); }
+    code { font-family: Consolas, "Cascadia Code", monospace; font-size: 0.86em; color: var(--ink); background: var(--surface-2); padding: 0.05rem 0.35rem; border-radius: 5px; }
+    .module code { background: transparent; padding: 0; }
+    .legend { font-size: 0.85rem; color: var(--ink-3); margin-bottom: 1rem; max-width: 800px; }
+    .legend b { color: var(--ink-2); }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .notes .panel h3 { font-size: 0.98rem; }
+    .panel.info { border-left: 3px solid var(--accent); }
+    .panel.extra { border-left: 3px solid var(--violet-ink); }
+
+    .callout {
+        background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--violet-ink);
+        border-radius: var(--radius); padding: 1.6rem 1.8rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .callout .why { color: var(--violet-ink); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
+    .callout h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .callout p, .callout li { color: var(--ink-2); font-size: 0.95rem; }
+    .callout p { margin-bottom: 0.7rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout ol, .callout ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+    .callout li { margin-bottom: 0.4rem; }
+    .callout b { color: var(--ink); }
+    .callout .lesson { color: var(--ink); font-weight: 650; }
+
+    .estado ol, .estado ul { padding-left: 1.2rem; margin: 0.4rem 0 0.6rem; }
+    .estado li { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .estado h4 { font-family: 'Outfit', sans-serif; font-size: 1rem; margin: 1rem 0 0.3rem; }
+    .stack-gap { margin-top: 1rem; }
+
+    .faq-a ul, .faq-a ol { padding: 0 1.3rem 0.9rem 2.5rem; color: var(--ink-2); font-size: 0.93rem; }
+    .faq-a li { margin-bottom: 0.3rem; }
+    .faq-a .table-wrap { margin: 0 1.3rem 1.1rem; }
+    .faq-a .data { font-size: 0.86rem; }
+    .faq-item.open .faq-a.long { max-height: 2200px; }
+    .faq-q .tagnum { color: var(--accent); font-family: 'Outfit', sans-serif; margin-right: 0.6rem; }
+
+    /* ── Comparativa de pipelines (v1 / v2) ── */
+    .flows { display: grid; gap: 0.8rem; margin-bottom: 1rem; }
+    .flow-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .flow-row.old { border-left: 3px solid var(--accent-tertiary); }
+    .flow-row.new { border-left: 3px solid var(--ok); }
+    .flow-row .lbl b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.05rem; }
+    .flow-row .lbl span { font-size: 0.8rem; color: var(--ink-2); }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .flow .node { font-size: 0.85rem; padding: 0.35rem 0.75rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); }
+    .flow-row.old .node { border-color: rgba(255, 0, 85, 0.4); }
+    .flow-row.new .node { border-color: rgba(52, 211, 153, 0.45); }
+    .flow .node.gate { border-style: dashed; }
+    .flow .arr { color: var(--ink-3); font-size: 0.9rem; }
+    .flow .loop { font-size: 0.78rem; color: var(--accent-tertiary); }
+    @media (max-width: 640px) { .flow-row { grid-template-columns: 1fr; } }
+
+    .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.45rem; vertical-align: middle; }
+    /* ── Aviso de confidencialidad y autoría ─────────────────── */
+    .notice {
+        display: flex; align-items: flex-start; gap: 0.9rem; text-align: left;
+        max-width: 760px; margin: 0 auto 2.2rem; padding: 0.95rem 1.25rem;
+        background: #2b2b33; border: 1.5px solid #facc15; border-radius: 12px;
+        color: #ffffff; font-size: 0.92rem; line-height: 1.55;
+        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.08);
+    }
+    .notice svg { flex-shrink: 0; width: 28px; height: 28px; margin-top: 0.05rem; }
+    .notice strong { display: block; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 0.15rem; }
+    .notice p { color: #ffffff; margin: 0; }
+    .author {
+        display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.5rem;
+        margin-top: 1.4rem; padding: 0.5rem 1.1rem; border-radius: 999px;
+        background: var(--accent-soft); border: 1px solid var(--accent-line);
+        font-size: 0.88rem; color: var(--ink);
+    }
+    .author b { color: var(--accent); font-weight: 650; }
+</style>
+</head>
+<body data-view="hr">
+
+<nav class="topbar">
+    <div class="wrap">
+        <div class="brand">Analizador de Licitaciones <span class="v">v2</span><span class="brand-logo" role="img" aria-label="Logo IA &amp; Automatizaciones"></span></div>
+        <div class="seg" role="tablist" aria-label="Nivel de detalle">
+            <button type="button" data-view-btn="hr" class="active" role="tab" aria-selected="true">👥 Visión general</button>
+            <button type="button" data-view-btn="pm" role="tab" aria-selected="false">⚙️ Visión técnica</button>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="wrap">
+        <div class="notice" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5Z" fill="#facc15" stroke="#facc15" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#1a1a1f" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#1a1a1f"/></svg>
+            <div><strong>Código confidencial</strong><p>El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p></div>
+        </div>
+        <span class="kicker">Agentes de IA sobre pliegos públicos</span>
+        <h1><span class="grad">Los requisitos de un pliego,<br>cada uno con su cita y su página</span></h1>
+        <p class="pitch">Un equipo de agentes de IA (Google Gemini) lee los pliegos de una licitación pública (PCAP, PPT), busca las condiciones que la empresa debe cumplir para presentarse y genera un informe en Word con los resultados verificados. Cada requisito se apoya en una cita textual del documento que se comprueba sin IA: lo que no se encuentra en el PDF, no llega al informe.</p>
+        <div class="author"><b>👤 Diseño, arquitectura y desarrollo:</b> Iván Herrero Galván</div>
+
+        <div class="tiles">
+            <div class="tile"><div class="label">Requisitos excluyentes</div><div class="value">&lt; 1 min</div><div class="note">Informe completo en 3–5 min</div></div>
+            <div class="tile"><div class="label">Llamadas de IA por análisis</div><div class="value">5</div><div class="note">Fijas (antes de 10 a 18, variables)</div></div>
+            <div class="tile"><div class="label">Análisis en producción</div><div class="value">388</div><div class="note">Registrados a 16/11/2026</div></div>
+            <div class="tile"><div class="label">Tests en verde</div><div class="value">231</div><div class="note">Frente a 94 al empezar la v2</div></div>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <!-- ══════════ VISIÓN GENERAL ══════════ -->
+    <section class="only-hr">
+        <h2>El problema y la solución</h2>
+        <p class="sub">Para saber si una empresa puede presentarse a un concurso hay que leer pliegos de decenas de páginas buscando certificaciones, perfiles de personal y normativas exigidas. Y el mayor riesgo de usar IA para eso es que se invente información.</p>
+        <div class="duo">
+            <div class="panel trouble">
+                <h3>😓 Antes</h3>
+                <ul>
+                    <li>Unos 50 minutos de lectura por pliego, a menudo escaneado.</li>
+                    <li>Buscar a mano ISO 27001, ENS, personal obligatorio, protección de datos…</li>
+                    <li>Preparar ofertas que nacen excluidas por un requisito que se pasó por alto.</li>
+                    <li>Dejarse fuera un requisito excluyente puede costar la licitación entera.</li>
+                </ul>
+            </div>
+            <div class="panel fix">
+                <h3>✨ Ahora</h3>
+                <ul>
+                    <li>En menos de un minuto, las certificaciones y el personal exigido.</li>
+                    <li>Con ese resumen, la persona decide si merece la pena continuar.</li>
+                    <li>Si continúa, informe completo en Word en 10–15 minutos.</li>
+                    <li>Cada requisito con su documento y su página, para comprobarlo en segundos.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="only-hr">
+        <h2>Lo que aporta</h2>
+        <div class="cards">
+            <div class="card"><span class="ico">🎯</span><h3>Cada dato con su cita</h3><p>La IA está obligada a devolver la cita textual exacta del documento y su número de página. Un verificador sin IA comprueba que ese texto existe de verdad en el PDF.</p></div>
+            <div class="card"><span class="ico">🚦</span><h3>Decides tú si seguir</h3><p>Tras el primer resumen, la persona decide. Si para ahí, no se gasta ni una llamada más. El sistema informa; no opina sobre si presentarse.</p></div>
+            <div class="card"><span class="ico">📄</span><h3>Escaneos también</h3><p>Muchos pliegos reales son escaneos sin texto seleccionable. Para esos, la aplicación usa reconocimiento óptico de caracteres (OCR).</p></div>
+            <div class="card"><span class="ico">🖱️</span><h3>Sin instalar nada</h3><p>Un ejecutable abre la aplicación en el navegador: se suben los pliegos, se sigue el progreso en tiempo real y se descarga el informe Word.</p></div>
+        </div>
+    </section>
+
+    <section class="only-hr">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq">
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Puede la IA inventarse un requisito?</button>
+                <div class="faq-a"><p>Cada requisito debe venir con la cita textual del pliego y su página, y un verificador sin IA comprueba que esa cita existe en el PDF original. Lo que no se encuentra, no llega al informe.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Y si se deja un requisito fuera?</button>
+                <div class="faq-a"><p>Es el riesgo que más importa, y por eso se mide. Cada informe comprueba qué requisitos verificados no llegaron a citarse y los muestra en pantalla. Además, cada dato lleva su documento y su página: la revisión humana es parte del diseño, no un parche.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Decide la IA si nos presentamos?</button>
+                <div class="faq-a"><p>No. Quien conoce las certificaciones que tiene la empresa es la persona, no el modelo. La aplicación resume lo que exige el pliego y la decisión de continuar es siempre humana.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Qué pasa si la IA falla a mitad del análisis?</button>
+                <div class="faq-a"><p>El informe no dice «no hay datos» cuando en realidad no se pudo comprobar: avisa de que la ausencia no está verificada. Y si fallan todas las extracciones, no se genera un Word vacío con apariencia de válido: se conserva el primer resumen y se avisa en pantalla.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Cuánto cuesta cada análisis?</button>
+                <div class="faq-a"><p>Hoy, 0 €: funciona sobre la capa gratuita de la API de Gemini. Incluso con el modelo de pago más caro, un análisis completo costaría menos de 2 €.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ PIPELINE (compartido, con doble lectura) ══════════ -->
+    <section>
+        <h2>Cómo funciona, paso a paso</h2>
+        <p class="sub">El análisis se hace en dos tramos, con un punto de control humano en medio. Haz clic en cada paso; la explicación cambia según la vista elegida arriba.</p>
+        <div class="steps" id="steps"></div>
+        <div class="step-detail" id="stepDetail"></div>
+        <p class="hint">💡 Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
+    </section>
+
+    <!-- ══════════ ROI (compartido) ══════════ -->
+    <section>
+        <h2>Retorno de la inversión</h2>
+        <p class="legend"><b>Supuestos comunes a todos los casos:</b> 220 días laborables al año. Las horas son <b>capacidad liberada</b> para otras tareas, no un ahorro de caja. Origen de cada cifra: 📏 medido · 🗣️ dato del equipo usuario · 🧮 estimación propia.</p>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Concepto</th><th>Valor</th><th class="o">Origen</th></tr></thead>
+                <tbody>
+                    <tr><td>Análisis manual completo de un pliego</td><td>~50 min</td><td class="o">🗣️</td></tr>
+                    <tr><td>Con la herramienta</td><td>requisitos excluyentes en &lt; 1 min; informe completo en 10–15 min</td><td class="o">🗣️</td></tr>
+                    <tr><td>Ahorro por análisis</td><td>35–40 min</td><td class="o">🧮</td></tr>
+                    <tr><td>Uso real</td><td>42 análisis entre el 05/10 y el 16/11/2026 (~7 por semana)</td><td class="o">📏</td></tr>
+                    <tr><td>Análisis al año</td><td>~320 (46 semanas laborables)</td><td class="o">🧮</td></tr>
+                    <tr class="hl"><td>Horas liberadas al año</td><td>185–215 h</td><td class="o">🧮</td></tr>
+                    <tr><td>Coste de operación</td><td>0 € en la capa gratuita de Gemini; con el modelo de pago más caro, menos de 2 € por análisis</td><td class="o">📏 / 🧮</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="notes">
+            <div class="panel info"><h3>Por qué la cifra es conservadora</h3><p>Cada análisis se cuenta como completo, aunque los que se detienen tras la primera fase ahorran casi los 50 minutos enteros. El dato de uso sale del log de auditoría, que incluye los relanzamientos, y no descuenta el tiempo que la persona dedica a revisar el informe.</p></div>
+            <div class="panel extra"><h3>Lo que no entra en la cifra</h3><p>Saber en menos de un minuto si la empresa puede presentarse evita preparar ofertas que nacen excluidas, y cada requisito llega con su cita y su página. Dejarse fuera un requisito excluyente puede costar una licitación entera: ese riesgo no se puede expresar en horas.</p></div>
+        </div>
+    </section>
+
+    <!-- ══════════ VISIÓN TÉCNICA ══════════ -->
+    <section class="only-pm">
+        <h2>Rediseño v2: menos agentes, menos llamadas</h2>
+        <p class="sub">La primera versión tenía nueve roles de IA. Sobre el papel era una arquitectura defensiva; en la práctica, la maquinaria más cara no cubría el riesgo más grave y el coste crecía con el documento.</p>
+        <div class="flows">
+            <div class="flow-row old">
+                <div class="lbl"><b>v1</b><span>9 roles · llamadas variables</span></div>
+                <div class="flow">
+                    <span class="node">A</span><span class="arr">→</span>
+                    <span class="node">A prima</span><span class="arr">→</span>
+                    <span class="node">4 extractores</span><span class="arr">→</span>
+                    <span class="node">Juez de fidelidad · lotes de 20</span><span class="arr">→</span>
+                    <span class="node">Redactor</span><span class="arr">→</span>
+                    <span class="node">Validador</span>
+                    <span class="loop">↺ reintento al redactor</span>
+                </div>
+            </div>
+            <div class="flow-row new">
+                <div class="lbl"><b>v2</b><span>5 roles · 5 llamadas fijas</span></div>
+                <div class="flow">
+                    <span class="node">A</span><span class="arr">→</span>
+                    <span class="node gate">👤 decisión</span><span class="arr">→</span>
+                    <span class="node">3 extractores en paralelo</span><span class="arr">→</span>
+                    <span class="node">Matcher</span><span class="arr">→</span>
+                    <span class="node">Redactor + detector de omisiones</span>
+                </div>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th></th><th>v1</th><th>v2</th></tr></thead>
+                <tbody>
+                    <tr><td>Roles de IA</td><td>9</td><td><b>5</b> (A, 3 extractores, redactor)</td></tr>
+                    <tr><td>Llamadas por análisis</td><td>~10 a 18, <b>según densidad del pliego</b></td><td><b>5, fijas</b></td></tr>
+                    <tr><td>Generación del Word</td><td>Redactor LLM sin control</td><td>Redactor LLM + <b>detector determinista de hechos omitidos</b></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="notes">
+            <div class="panel trouble"><h3>Problema 1: protegía contra lo que no era el riesgo</h3><p>El juez de fidelidad y el validador comprobaban que lo afirmado tuviera una cita detrás: protegían contra la invención. Pero el riesgo real no es inventar un requisito, sino <b>dejarse uno fuera</b>, y una omisión no genera ninguna afirmación que juzgar. Además, la verificación de citas ya la hacía el Matcher, gratis.</p></div>
+            <div class="panel trouble"><h3>Problema 2: el coste crecía con el documento</h3><p>El juez procesaba los hechos en lotes de 20, así que un pliego denso disparaba las llamadas. Un caso real generó <b>74 hechos en un solo extractor</b>: cuatro llamadas más de juez solo para ese agente. El gasto era imposible de predecir antes de lanzarlo.</p></div>
+            <div class="panel fix"><h3>Por qué importa tanto: el tier gratuito</h3><p>En la capa gratuita de Gemini el recurso escaso no es el dinero, es la <b>cuota de llamadas</b>. Con 5 llamadas fijas el límite pasa de riesgo impredecible a cuenta trivial, y como los extractores corren en paralelo, el análisis son solo tres rondas de peticiones.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Lo que se eliminó, y por qué</h2>
+        <p class="sub">El recorte está aplicado en el código desde septiembre de 2026: los cuatro agentes retirados están <b>borrados del repositorio</b>, no desconectados.</p>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Pieza retirada</th><th>Motivo</th></tr></thead>
+                <tbody>
+                    <tr><td>Juez de fidelidad y validador (2 agentes LLM)</td><td>Protegen contra la invención, que el Matcher determinista ya cubre gratis. No detectan omisiones, que es el riesgo crítico declarado.</td></tr>
+                    <tr><td>«Abogado del diablo» (busca resquicios legales en un requisito incumplido)</td><td>Ese juicio lo hace mejor la persona, que conoce su propia empresa. Pasa a la pantalla de decisión.</td></tr>
+                    <tr><td>Extractor de SLA / KPI / penalizaciones</td><td>Esa información no se necesita en el informe por ahora.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <div class="callout">
+            <span class="why">Decisión revertida · 25/09</span>
+            <h3>El render determinista que no llegó a hacer falta</h3>
+            <p>Al ejecutar el pipeline completo sobre un pliego real, el redactor recibía todos los hechos y escribía un informe que dejaba fuera el certificado ENS y las cláusulas de RGPD. Nada lo detectaba: los validadores cazaban lo que el modelo <i>inventa</i>, no lo que <i>descarta en silencio</i>. El plan inicial de v2 fue sustituir al redactor por código.</p>
+            <p>Al preparar ese cambio apareció la causa real: no estaba en el modelo, sino en una instrucción del prompt que acotaba qué categorías debía tratar. Ajustado el prompt, <b>el redactor se queda</b>, porque el informe es el producto y la prosa se lee mejor que un listado.</p>
+            <p>La omisión no se da por resuelta: <b>se mide</b>. Cada informe calcula sin llamadas qué hechos verificados recibió el redactor y no citó, y los muestra en pantalla. El detector sigue activo en cada informe como red de seguridad.</p>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Lo que enseñaron los benchmarks</h2>
+        <p class="sub">Un arnés de <i>benchmarking</i> propio, con <i>ground truth</i> sacado de informes reales y comparación por página, para elegir el modelo de cada agente. Ninguna de estas conclusiones era obvia de antemano.</p>
+        <p class="legend">Las lecciones 1 a 7 salen de la primera versión del arnés (agosto y primera mitad de septiembre), medida sobre un <i>golden set</i> que después se sustituyó: siguen explicando decisiones vigentes, pero sus cifras <b>no son comparables</b> con las del set actual. Las 8 a 11 son de las mediciones del 18/09 y el 21/09 sobre el set nuevo; la 12 sale del uso en producción.</p>
+        <div class="faq">
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">01</span>No existe un «mejor modelo»: existe el mejor modelo para cada agente</span></button>
+                <div class="faq-a long">
+                    <p>El mismo modelo salió primero en un agente y descartado en otro:</p>
+                    <div class="table-wrap"><table class="data">
+                        <thead><tr><th>Modelo</th><th>B1 · objeto y ficha</th><th>B4 · requisitos de acceso</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>gemini-2.5-flash</code></td><td><b>4/4 (100 %)</b>, el mejor</td><td>❌ Descartado</td></tr>
+                            <tr><td><code>gemini-3.6-flash</code></td><td>3/4 (75 %)</td><td><b>10/11 (91 %)</b>, el mejor</td></tr>
+                            <tr><td><code>gemini-3-flash-preview</code></td><td>3/4 (75 %)</td><td>9/11 (82 %)</td></tr>
+                            <tr><td><code>gemini-3.5-flash-lite</code></td><td>3/4 (75 %)</td><td>4/11 (36 %)</td></tr>
+                        </tbody>
+                    </table></div>
+                    <p>El modelo más barato pasa de competitivo en una tarea a inservible en otra. Un único modelo «bueno» para todo habría sido la decisión equivocada, por calidad y por coste.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">02</span>Fiabilidad y precisión no son lo mismo, y la fiabilidad manda</span></button>
+                <div class="faq-a long">
+                    <p><code>gemini-2.5-flash</code> acertó 6 de 6 en las licitaciones que logró completar en B4, y aun así se descartó para ese agente: generaba hasta 6× más tokens de salida y agotaba el límite a mitad, devolviendo un JSON truncado. <b>Un agente que acierta el 100 % de las veces que termina, pero solo termina la mitad, es inutilizable.</b></p>
+                    <p>De paso destapó un fallo de configuración real: un pliego necesitaba 12.982 tokens de salida (74 hechos) frente al límite de 8.192 que compartían todos los extractores. Sin el benchmark, esos hechos se habrían perdido en silencio.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">03</span>Cuando varios modelos fallan lo mismo, el problema es tuyo</span></button>
+                <div class="faq-a long">
+                    <p>En B1, tres de cuatro modelos fallaron exactamente el mismo elemento. La instrucción del extractor decía «no extraigas datos operativos, eso es de otros agentes», y eso espantaba contenido legítimo que en muchos pliegos vive bajo epígrafes como «Descripción de los trabajos».</p>
+                    <p>No era un problema de modelo, sino una <b>frontera mal trazada entre agentes</b>. En v2 los extractores siguen la estructura real de los documentos, no categorías semánticas definidas a priori.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">04</span>El primer benchmark mide tu ground truth tanto como el modelo</span></button>
+                <div class="faq-a long">
+                    <p>Varias plantillas de la Junta de Castilla y León repiten objeto y presupuesto en una ficha-resumen en la página 1. El <i>ground truth</i> solo apuntaba a la prosa posterior, así que marcaba como fallo a modelos que citaban <b>correctamente</b> la página 1. Los primeros resultados de un banco de pruebas nuevo hay que leerlos como sospechosos del propio banco.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">05</span>Un modelo más nuevo no es un modelo mejor</span></button>
+                <div class="faq-a long">
+                    <p>Sobre el mismo pliego de 66 páginas, un modelo de generación posterior devolvió <b>209 tokens y 1 requisito</b>, frente a los <b>2.589 tokens y 8 requisitos</b> del anterior. Para el agente cuya métrica crítica es no dejarse nada fuera, el criterio es <i>recall</i> casi a cualquier precio.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">06</span>Medir antes de arreglar: la hipótesis era falsa</span></button>
+                <div class="faq-a long">
+                    <p>Un extractor emitió 32.754 tokens y se truncó; la sospecha era que duplicaba citas. Un volcado de 421 hechos lo desmintió: solo 2 citas idénticas. La causa real: <b>95 de 166 hechos eran una lista de leyes despiezada norma a norma</b>. Al recortarla se perdieron certificaciones como el ENS, el criterio de cierre («acotar no puede bajar el <i>recall</i>») no se cumplió, y las certificaciones pasaron al agente A con un filtro determinista.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">07</span>Prompt y modelo van acoplados</span></button>
+                <div class="faq-a long">
+                    <p>Con la misma instrucción («un hecho por bloque de servicio»), <code>gemini-2.5-flash</code> emitió 138 hechos y los modelos 3.x entre 6 y 15, pero estos perdieron presupuesto, duración y obligaciones de seguridad en otros extractores, y cuentan el mismo PDF al doble de tokens de entrada (~35.300 frente a ~17.500). Con cuota gratuita, el reparto de modelos también es cuestión de disponibilidad, y un prompt afinado para un modelo hay que volver a medirlo al cambiar de modelo.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">08</span>El mejor ground truth es el que el revisor ya produce</span></button>
+                <div class="faq-a long">
+                    <p>El <i>golden set</i> original eran textos transcritos a mano que no guardaban qué había tenido que corregir el revisor. Se sustituyó por los propios informes Word de la aplicación, anotados por el revisor con colores:</p>
+                    <div class="table-wrap"><table class="data">
+                        <thead><tr><th>Marca</th><th>Significado</th><th>Efecto en la métrica</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="dot" style="background:#ff0055"></span>Rojo</td><td>La IA lo afirmó y es incorrecto</td><td>Baja la precisión</td></tr>
+                            <tr><td><span class="dot" style="background:#00f0ff"></span>Cian</td><td>La IA lo omitió y estaba en el pliego</td><td>Baja el <i>recall</i></td></tr>
+                            <tr><td><span class="dot" style="background:#facc15"></span>Amarillo</td><td>Correcto en lo esencial, con un detalle corregido</td><td>Calidad, no fallo duro</td></tr>
+                            <tr><td><span class="dot" style="background:#f472b6"></span>Rosa</td><td>No estaba en el pliego: la IA no podía saberlo</td><td><b>Fuera del denominador</b></td></tr>
+                            <tr><td>Sin marca</td><td>Correcto</td><td>✓</td></tr>
+                        </tbody>
+                    </table></div>
+                    <p>Un script lee los Word en vivo y deriva el <i>ground truth</i> de cada extractor: <b>239 entradas en 9 pliegos</b>, sin transcribir nada. La marca rosa existe por un caso real: un pliego de 65 páginas sin ninguna cifra de importe. Límite conocido y escrito: el denominador es lo que un humano vio.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">09</span>Una cota superior sirve para descartar, no para dar una cifra</span></button>
+                <div class="faq-a long">
+                    <p>El arnés cuenta primero como candidato cualquier hecho en la página exacta, una cota superior que el veredicto humano pone en su sitio. Sobre 27 omisiones del extractor de alcance:</p>
+                    <div class="table-wrap"><table class="data">
+                        <thead><tr><th>Modelo</th><th>Cota superior</th><th>Veredicto humano</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>gemini-3.6-flash</code></td><td>24/27</td><td><b>18/27 (67 %)</b></td></tr>
+                            <tr><td><code>gemini-3-flash-preview</code></td><td>14/27</td><td><b>7/27 (26 %)</b></td></tr>
+                        </tbody>
+                    </table></div>
+                    <p>La cota ordena bien pero no mide; la ventaja de <code>3.6-flash</code> sobrevive al veredicto, y <code>gemini-3.1-flash-lite</code> (43 % de cota) queda descartado sin revisarlo a mano. <b>8 de las 27 omisiones no las recupera ningún modelo</b>: ahí el problema es el prompt. El veredicto humano se guarda en una hoja revisable, no solo como número.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">10</span>El razonamiento también consume salida</span></button>
+                <div class="faq-a long">
+                    <p>Los modelos con razonamiento reservan un presupuesto mínimo propio que se descuenta del techo de salida del agente: un extractor podía quedarse sin espacio para devolver sus hechos. Fijar un presupuesto explícito de 0 lo resolvió y desbloqueó el benchmark. El contador lo confirma: 0 tokens de razonamiento en 80 llamadas recientes.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">11</span>Con la calidad empatada, desempata lo que la métrica no ve</span></button>
+                <div class="faq-a long">
+                    <p>En requisitos de acceso, con veredicto humano, <code>gemini-3.6-flash</code> acertó 28 de 45 y <code>gemini-2.5-flash</code> 27 de 45: un empate. Desempató el volumen: <code>3.6-flash</code> genera entre 3 y 6 veces menos salida, y esa salida es la entrada del redactor, que se había truncado al recibir 17.469 tokens de hechos.</p>
+                    <p>Con el set antiguo, <code>2.5-flash</code> quedó descartado en ese agente; con el set nuevo y el límite corregido, empata. <b>Un descarte depende del set y de la configuración con que se midió; no es una propiedad fija del modelo.</b></p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false"><span><span class="tagnum">12</span>El ganador del benchmark no siempre es el de producción</span></button>
+                <div class="faq-a long">
+                    <p><code>gemini-3.6-flash</code> ganó en calidad en los tres extractores, pero el 24/09, ya en uso real, empezó a devolver errores 503. Con cuota gratuita y una persona esperando el informe, un modelo que acierta más pero no responde es peor que uno que acierta casi igual y siempre responde: los extractores volvieron a <code>gemini-2.5-flash</code>. Al revés en el redactor: la prosa granular de <code>2.5-flash</code> cortaba el informe por <code>MAX_TOKENS</code>, así que el redactor pasó a <code>3.6-flash</code>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Reparto de modelos actual</h2>
+        <p class="sub">Un efecto secundario útil: con modelos distintos, extractores y redactor no compiten por la misma cuota de peticiones.</p>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Fase</th><th>Modelo</th><th>Por qué</th></tr></thead>
+                <tbody>
+                    <tr><td>Agente A (puerta)</td><td><code>gemini-2.5-flash</code></td><td><i>Recall</i> en certificaciones; es la parte más sólida en uso real</td></tr>
+                    <tr><td>3 extractores</td><td><code>gemini-2.5-flash</code></td><td>Calidad casi empatada con <code>3.6-flash</code> y disponibilidad estable</td></tr>
+                    <tr><td>Redactor</td><td><code>gemini-3.6-flash</code></td><td>Muchos menos tokens de salida: el informe deja de cortarse</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Arquitectura hexagonal (ports &amp; adapters)</h2>
+        <p class="sub">Esta separación hizo posible el recorte de v2: <b>retirar cuatro agentes no obligó a tocar ni el lector de PDFs, ni el adaptador de Gemini, ni la interfaz</b>. Haz clic en cualquier pieza del diagrama.</p>
+
+        <div class="arch-wrap">
+            <svg viewBox="0 0 760 470" role="img" aria-label="Diagrama de arquitectura hexagonal del Analizador de Licitaciones">
+                <!-- Líneas de conexión -->
+                <line class="arch-line" x1="200" y1="155" x2="252" y2="190"/>
+                <line class="arch-line" x1="110" y1="285" x2="110" y2="185"/>
+                <line class="arch-line" x1="558" y1="124" x2="510" y2="190"/>
+                <line class="arch-line" x1="558" y1="234" x2="510" y2="235"/>
+                <line class="arch-line" x1="558" y1="344" x2="510" y2="285" style="stroke-dasharray: 5 5;"/>
+
+                <!-- Etiquetas laterales -->
+                <text class="t-side" x="110" y="100" text-anchor="middle">CONDUCEN LA APP</text>
+                <text class="t-side" x="650" y="70" text-anchor="middle">CONDUCIDOS POR EL CORE</text>
+                <text class="t-sub" x="118" y="240">arranca y abre</text>
+
+                <!-- Hexágono exterior: aplicación -->
+                <g class="arch-hex" data-arch="application" tabindex="0" role="button" aria-label="Capa de aplicación">
+                    <polygon points="380,85 250,160 250,310 380,385 510,310 510,160"/>
+                    <text class="t-name" x="380" y="122" text-anchor="middle">core/application</text>
+                    <text class="t-sub" x="380" y="138" text-anchor="middle">casos de uso · agentes · puertos</text>
+                </g>
+
+                <!-- Hexágono interior: dominio -->
+                <g class="arch-hex" data-arch="domain" tabindex="0" role="button" aria-label="Dominio">
+                    <polygon points="380,157 312,196 312,274 380,313 448,274 448,196"/>
+                    <text class="t-name" x="380" y="230" text-anchor="middle">core/domain</text>
+                    <text class="t-sub" x="380" y="246" text-anchor="middle">entidades · Matcher</text>
+                </g>
+
+                <!-- Puertos -->
+                <circle class="arch-port" cx="252" cy="190" r="5"/>
+                <circle class="arch-port" cx="510" cy="190" r="5"/>
+                <circle class="arch-port" cx="510" cy="235" r="5"/>
+
+                <!-- Adaptadores conductores (izquierda) -->
+                <g class="arch-node" data-arch="ui" tabindex="0" role="button" aria-label="Interfaz Streamlit">
+                    <rect x="20" y="125" width="180" height="60" rx="12"/>
+                    <text class="t-name" x="110" y="151" text-anchor="middle">🖥️ Interfaz Streamlit</text>
+                    <text class="t-sub" x="110" y="168" text-anchor="middle">progreso · decisión · Word</text>
+                </g>
+                <g class="arch-node" data-arch="exe" tabindex="0" role="button" aria-label="Ejecutable">
+                    <rect x="20" y="285" width="180" height="60" rx="12"/>
+                    <text class="t-name" x="110" y="311" text-anchor="middle">📦 Ejecutable .exe</text>
+                    <text class="t-sub" x="110" y="328" text-anchor="middle">servidor + navegador</text>
+                </g>
+
+                <!-- Adaptadores conducidos (derecha) -->
+                <g class="arch-node" data-arch="gemini" tabindex="0" role="button" aria-label="Adaptador Gemini">
+                    <rect x="560" y="95" width="180" height="58" rx="12"/>
+                    <text class="t-name" x="650" y="120" text-anchor="middle">✨ API de Gemini</text>
+                    <text class="t-sub" x="650" y="137" text-anchor="middle">reintentos · tokens · JSONL</text>
+                </g>
+                <g class="arch-node" data-arch="pdf" tabindex="0" role="button" aria-label="Lector de PDFs">
+                    <rect x="560" y="205" width="180" height="58" rx="12"/>
+                    <text class="t-name" x="650" y="230" text-anchor="middle">📄 Lector de PDFs</text>
+                    <text class="t-sub" x="650" y="247" text-anchor="middle">texto + OCR Tesseract</text>
+                </g>
+                <g class="arch-node" data-arch="word" tabindex="0" role="button" aria-label="Generador de informes Word">
+                    <rect x="560" y="315" width="180" height="58" rx="12"/>
+                    <text class="t-name" x="650" y="340" text-anchor="middle">📝 Generador Word</text>
+                    <text class="t-sub" x="650" y="357" text-anchor="middle">informe final · llamada directa</text>
+                </g>
+            </svg>
+        </div>
+        <div class="step-detail" id="archDetail"></div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Características técnicas destacadas</h2>
+        <div class="cards">
+            <div class="card decision"><span class="why">Anti-alucinación</span><h3>Verificación determinista de citas</h3><p>El Matcher comprueba contra el texto real del PDF que cada cita existe en la página declarada, con tolerancia difusa para el ruido del OCR. <b>No cuesta ni una llamada</b>, y precisamente por eso pudo sustituir a un agente LLM entero.</p></div>
+            <div class="card decision"><span class="why">Cuota gratuita</span><h3>Reintentos con criterio de cuota</h3><p>Patrón <b>Decorator</b>: una capa reintenta y otra mide tokens, sin tocar el adaptador. En la capa gratuita cada intento cuenta aunque falle, así que los 5xx ya no se reintentan a ciegas: solo extractores y redactor tienen un único reintento con espera fija.</p></div>
+            <div class="card decision"><span class="why">Dos capas</span><h3>El prompt busca, el código decide</h3><p>El agente A extrae de forma permisiva y una expresión regular sobre la <i>cita</i> (no sobre la paráfrasis del modelo) exige un esquema acreditable (ENS, ISO, UNE, CCN-STIC…). Sobre 4 pliegos: 17 de 21 páginas esperadas y <b>0 falsos descartes de 12</b>.</p></div>
+            <div class="card decision"><span class="why">Honestidad del informe</span><h3>«No hay» no es «no lo sé»</h3><p>Si un extractor falla, el Word no dice «sin datos en el pliego», sino que avisa de que la ausencia no está comprobada. Y si fallan todos, no hay informe: se conserva el resultado del agente A y se avisa en pantalla. Afirmar de más es peor que callar.</p></div>
+            <div class="card decision"><span class="why">Trazabilidad</span><h3>Auditoría completa en JSONL</h3><p>Cada llamada al modelo queda registrada con su consumo de tokens, su latencia y por qué terminó. Ese registro permitió diagnosticar los fallos de los benchmarks: sin él, «el informe salió incompleto» habría sido un callejón sin salida.</p></div>
+            <div class="card decision"><span class="why">Latencia</span><h3>Extracción en paralelo</h3><p>Los extractores se ejecutan de forma concurrente (<code>asyncio</code>): tras la decisión del usuario quedan solo dos rondas de espera, extractores y redactor. Y un JSON truncado a mitad ya no supone perder todos los hechos del agente.</p></div>
+            <div class="card decision"><span class="why">Datos reales</span><h3>Lectura híbrida y límites medidos</h3><p>OCR con Tesseract para pliegos escaneados. El tope inicial de 32 MB cayó con el primer pliego real de <b>56 MB</b>: en un escaneo lo caro es el OCR, que escala con <b>páginas</b>, no con megabytes. La guardia efectiva es el límite de páginas.</p></div>
+            <div class="card decision"><span class="why">Adopción</span><h3>Ejecutable para el día a día</h3><p>Un <code>.exe</code> (PyInstaller) arranca el servidor de Streamlit y abre el navegador. Quien lo usa no instala Python ni abre una terminal. Y antes de aceptar un modelo nuevo, un chequeo rápido descarta en segundos los que no tienen cuota o no responden.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Stack tecnológico</h2>
+        <div class="chips">
+            <span class="chip"><b>Python</b></span>
+            <span class="chip"><b>google-genai</b> · Gemini 2.5 Flash y 3.6 Flash</span>
+            <span class="chip"><b>Streamlit</b> · interfaz web local</span>
+            <span class="chip"><b>Tesseract OCR</b> · pliegos escaneados</span>
+            <span class="chip"><b>asyncio</b> · extractores en paralelo</span>
+            <span class="chip"><b>Arquitectura hexagonal</b> · puertos y adaptadores</span>
+            <span class="chip"><b>pytest</b> · 231 tests</span>
+            <span class="chip"><b>mypy --strict</b> · núcleo, infraestructura e interfaz</span>
+            <span class="chip"><b>PyInstaller</b> · empaquetado .exe</span>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Estado del proyecto</h2>
+        <div class="estado">
+            <h3>En producción y en uso diario · rediseño v2 cerrado</h3>
+            <p>El log de auditoría lo confirma: <b>388 análisis registrados a 16/11/2026</b>, 42 de ellos en las últimas seis semanas. Desde noviembre se distribuye como ejecutable que abre la interfaz en el navegador.</p>
+            <p>El rediseño v2 está cerrado: pipeline recortado, módulos y esquemas huérfanos borrados, benchmark por agente con <i>ground truth</i> nuevo y veredicto humano, reparto de modelos decidido y pantalla de decisión del agente A en producción. La suite tiene <b>231 tests en verde</b> (más 3 marcados como fallo esperado), frente a 94 al empezar la v2.</p>
+            <p>Desde la puesta en producción, la regla de trabajo es <b>«nada de interfaz nueva, primero datos»</b>: la hoja de ruta solo admite lo que se hará en las próximas dos o tres semanas, y cada tarea lleva su criterio de cierre.</p>
+            <h4>Próximos pasos</h4>
+            <ol>
+                <li><b>Auditar los descartes de la fase A:</b> el código ya registra cada hecho que el Matcher rechaza; falta acumular unos diez análisis reales y revisar a mano los rechazos por baja similitud.</li>
+                <li><b>Auditar las llamadas fallidas:</b> registrar también cada intento fallido (agente, modelo, código de error y número de intento).</li>
+                <li><b>Distinguir el límite diario del límite por minuto:</b> un 429 por minuto merece reintento; uno diario no se recupera hasta el día siguiente.</li>
+                <li><b>Medir la calidad del código antes de refactorizar:</b> complejidad ciclomática, mantenibilidad y vulnerabilidades, con el mismo procedimiento antes y después.</li>
+                <li><b>Aparcado:</b> el segundo proveedor de IA (la razón de ser de la capa de puertos) y el benchmark del agente A, que requiere pliegos administrativos (PCAP) en el set.</li>
+            </ol>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="sig">Iván Herrero Galván</div>
+        <div class="role">Applied AI Engineer</div>
+    </div>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    var viewBtns = document.querySelectorAll('[data-view-btn]');
+    viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.body.dataset.view = btn.dataset.viewBtn;
+            viewBtns.forEach(function (b) {
+                b.classList.toggle('active', b === btn);
+                b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+            });
+            renderStepDetail();
+        });
+    });
+
+    /* ── Pipeline ── */
+    var STEPS = [
+        {
+            t: 'Subir los pliegos',
+            hr: 'Se suben los PDFs de la licitación (pliegos administrativos y técnicos) desde la aplicación, que se abre en el navegador. Si un pliego es un escaneo sin texto, la aplicación lo lee igualmente con OCR.',
+            pm: 'Adaptador de lectura de PDFs con respaldo OCR (Tesseract) para documentos sin capa de texto. La guardia efectiva de tamaño es el límite de páginas, no los megabytes: el OCR escala con páginas.'
+        },
+        {
+            t: 'Agente A: la puerta',
+            hr: 'En menos de un minuto, la IA localiza las certificaciones y normas que pide el pliego (ISO, UNE, ENS…), tanto para presentarse como para puntuar o para la ejecución, y el personal que obliga a adscribir. Cada requisito con su cita y su página.',
+            pm: 'Agente A con gemini-2.5-flash, extracción permisiva. Un filtro determinista (regex sobre la cita, no sobre la paráfrasis) exige un esquema acreditable: ENS, ISO, UNE, CCN-STIC… Después, el Matcher verifica cada cita contra el texto real de la página.'
+        },
+        {
+            t: 'Tu decisión',
+            hr: 'Con ese resumen, la persona decide si merece la pena continuar. Si para ahí, no se gasta ni una llamada más. El sistema informa, no opina: quien sabe qué certificaciones tiene la empresa es la persona.',
+            pm: 'Gate humano en la interfaz Streamlit. No es un control de calidad del agente, es una decisión de negocio. El juicio del antiguo «abogado del diablo» (resquicios legales) se trasladó aquí, a la persona.'
+        },
+        {
+            t: 'Tres extractores',
+            hr: 'Si se continúa, tres agentes trabajan a la vez: uno extrae el objeto y la ficha administrativa, otro el alcance de los trabajos y otro los requisitos de acceso.',
+            pm: 'Tres extractores concurrentes con asyncio (gemini-2.5-flash), definidos según la estructura real de los documentos. Un único reintento con espera fija; recuperación de JSON truncados. Si fallan todos, no hay informe: se conserva el resultado de A.'
+        },
+        {
+            t: 'Verificación de citas',
+            hr: 'Antes de escribir el informe, un verificador sin IA comprueba que cada cita existe de verdad en la página indicada del pliego. Lo que no se encuentra, se descarta.',
+            pm: 'Matcher en el dominio: comparación contra el texto de la página declarada con tolerancia difusa para el ruido del OCR. Coste cero en llamadas. Los rechazos se registran (motivo, puntuación, página y cita) para auditarlos.'
+        },
+        {
+            t: 'Informe en Word',
+            hr: 'La IA redacta el informe final en prosa, con cada requisito acompañado de su documento y su página. Si algún requisito verificado no aparece en el texto, se avisa en pantalla.',
+            pm: 'Redactor con gemini-3.6-flash (menos tokens de salida: el informe no se corta por MAX_TOKENS). Detector determinista de omisiones: calcula sin llamadas qué hechos verificados recibió el redactor y no citó. El caso de uso llama directamente al generador Word.'
+        }
+    ];
+
+    var stepsEl = document.getElementById('steps');
+    var stepDetailEl = document.getElementById('stepDetail');
+    var currentStep = 0;
+
+    STEPS.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'step' + (i === 0 ? ' active' : '');
+        b.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t">' + s.t + '</span>';
+        b.addEventListener('click', function () {
+            currentStep = i;
+            stepsEl.querySelectorAll('.step').forEach(function (el, j) {
+                el.classList.toggle('active', j === i);
+            });
+            renderStepDetail();
+        });
+        stepsEl.appendChild(b);
+    });
+
+    function renderStepDetail() {
+        var s = STEPS[currentStep];
+        var mode = document.body.dataset.view === 'pm' ? 'pm' : 'hr';
+        stepDetailEl.innerHTML = '<h3>Paso ' + (currentStep + 1) + ' — ' + s.t + '</h3><p>' + s[mode] + '</p>';
+    }
+
+    /* ── Diagrama de arquitectura ── */
+    var ARCH = {
+        domain: { t: 'core/domain — entidades, Matcher y reglas', d: 'Las entidades básicas (Documento, Hecho) y la lógica pura de verificación de textos: el Matcher vive aquí. Esta capa no sabe nada de APIs externas ni de formatos de fichero.' },
+        application: { t: 'core/application — casos de uso, agentes y puertos', d: 'Coordina los flujos de trabajo y aloja los agentes que orquestan cada fase. Define los puertos (interfaces) que debe cumplir cualquier modelo de lenguaje o sistema de lectura que se quiera usar. Retirar cuatro agentes en v2 cambió el caso de uso que los orquesta, y poco más.' },
+        ui: { t: 'Interfaz Streamlit — adaptador conductor', d: 'Desde aquí se suben los pliegos, se sigue el progreso en tiempo real, se decide si continuar tras la fase A y se descarga el informe Word. También muestra los hechos verificados que el redactor no llegó a citar.' },
+        exe: { t: 'Ejecutable .exe — lanzador', d: 'Empaquetado con PyInstaller: arranca el servidor de Streamlit y abre el navegador. En distribución desde noviembre de 2026; quien lo usa no instala Python ni abre una terminal.' },
+        gemini: { t: 'API de Gemini — adaptador de IA', d: 'Implementa el puerto del modelo de lenguaje. Envuelto con el patrón Decorator en capas independientes: una reintenta con criterio de cuota y otra mide tokens. Cada llamada se audita en un log JSONL (tokens, latencia, motivo de fin). El segundo proveedor está aparcado: es la razón de ser de esta capa de puertos.' },
+        pdf: { t: 'Lector de PDFs / OCR — adaptador de lectura', d: 'Implementa el puerto de lectura: extrae el texto por página y, si el PDF es un escaneo sin texto seleccionable, recurre a Tesseract OCR. El texto por página es lo que el Matcher usa para verificar las citas.' },
+        word: { t: 'Generador de informes Word', d: 'Produce el informe final con los requisitos verificados, cada uno con su documento y su página. Es la única pieza que el caso de uso llama directamente, sin pasar por un puerto.' }
+    };
+
+    var archDetailEl = document.getElementById('archDetail');
+    var archNodes = document.querySelectorAll('[data-arch]');
+
+    function selectArch(key) {
+        archNodes.forEach(function (n) {
+            n.classList.toggle('on', n.dataset.arch === key);
+        });
+        var a = ARCH[key];
+        archDetailEl.innerHTML = '<h3>' + a.t + '</h3><p>' + a.d + '</p>';
+    }
+
+    archNodes.forEach(function (n) {
+        n.addEventListener('click', function () { selectArch(n.dataset.arch); });
+        n.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectArch(n.dataset.arch); }
+        });
+    });
+
+    /* ── Acordeones (FAQ y lecciones) ── */
+    document.querySelectorAll('.faq-q').forEach(function (q) {
+        q.addEventListener('click', function () {
+            var item = q.parentElement;
+            var wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(function (o) {
+                o.classList.remove('open');
+                o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            });
+            if (!wasOpen) item.classList.add('open');
+            q.setAttribute('aria-expanded', String(!wasOpen));
+        });
+    });
+
+    renderStepDetail();
+    selectArch('domain');
+})();
+</script>
+
+</body>
+</html>

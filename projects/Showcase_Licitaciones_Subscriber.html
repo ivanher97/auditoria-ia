@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/img/logo_small.png">
+<title>ETHIC AI | Licitaciones Subscriber</title>
+<meta name="description" content="Licitaciones Subscriber: ETL de licitaciones públicas con arquitectura hexagonal, upsert sin duplicados, cribado por palabras clave y un Excel compartido entre programa y persona.">
+<style>
+    :root {
+        --bg: #0a0a0f;
+        --surface: rgba(25, 25, 35, 0.6);
+        --surface-2: rgba(35, 35, 48, 0.75);
+        --ink: #f0f0f5;
+        --ink-2: #a0a0b0;
+        --ink-3: rgba(160, 160, 176, 0.65);
+        --accent: #00f0ff;
+        --accent-secondary: #7000ff;
+        --accent-tertiary: #ff0055;
+        --accent-soft: rgba(0, 240, 255, 0.12);
+        --accent-line: rgba(0, 240, 255, 0.4);
+        --border: rgba(255, 255, 255, 0.08);
+        --radius: 16px;
+        --ok: #34d399;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'Inter', "Segoe UI", -apple-system, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        position: relative;
+        overflow-x: hidden;
+    }
+    body::before, body::after {
+        content: ''; position: fixed; border-radius: 50%;
+        filter: blur(100px); z-index: -1; pointer-events: none;
+        animation: floatOrb 20s infinite ease-in-out alternate;
+    }
+    body::before {
+        width: 42vw; height: 42vw; top: -14%; left: -12%;
+        background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
+        opacity: 0.32;
+    }
+    body::after {
+        width: 34vw; height: 34vw; bottom: 4%; right: -10%;
+        background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+        opacity: 0.2; animation-delay: -5s;
+    }
+    @keyframes floatOrb {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(4%, 8%) scale(1.1); }
+    }
+    h1, h2, h3, .brand, .tile .value, .kicker, .step .t { font-family: 'Outfit', sans-serif; }
+    .tile, .card, .panel, .step, .step-detail, .faq-item, .estado, .key-row, .seg { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(10, 10, 15, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+    }
+    .topbar .wrap {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../assets/img/logo.png') no-repeat center / cover; }
+    .brand .v { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 0.1rem 0.55rem; border-radius: 999px; }
+    .seg { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem; gap: 0.25rem; }
+    .seg button {
+        font: inherit; font-size: 0.88rem; font-weight: 600;
+        color: var(--ink-2); background: transparent; border: 0;
+        padding: 0.45rem 1.1rem; border-radius: 999px; cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+    }
+    .seg button:hover { color: var(--ink); }
+    .seg button.active { background: var(--accent); color: var(--bg); }
+
+    header.hero { text-align: center; padding: 4.5rem 0 3rem; }
+    .kicker { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
+    h1 .grad { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .pitch { font-size: 1.15rem; color: var(--ink); max-width: 680px; margin: 0 auto; }
+
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2.6rem 0 0; }
+    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.25rem; text-align: left; }
+    .tile .label { font-size: 0.8rem; color: var(--ink-3); margin-bottom: 0.25rem; }
+    .tile .value { font-size: 1.9rem; font-weight: 650; color: var(--ink); line-height: 1.15; }
+    .tile .note { font-size: 0.8rem; color: var(--ink-2); margin-top: 0.2rem; }
+
+    section { padding: 2.4rem 0; }
+    h2 { font-size: 1.6rem; font-weight: 750; margin-bottom: 0.4rem; letter-spacing: -0.3px; }
+    .sub { color: var(--ink-2); margin-bottom: 1.6rem; max-width: 720px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; transition: border-color 0.25s, transform 0.25s; }
+    .card:hover { border-color: var(--accent-line); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0, 240, 255, 0.1); }
+    .card .ico { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+    .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .card p { font-size: 0.92rem; color: var(--ink-2); }
+
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
+    .panel.trouble { border-left: 3px solid var(--accent-tertiary); }
+    .panel.fix { border-left: 3px solid var(--ok); }
+    .panel h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .panel p, .panel li { color: var(--ink-2); font-size: 0.95rem; }
+    .panel ul { padding-left: 1.1rem; margin-top: 0.5rem; }
+    .panel li { margin-bottom: 0.35rem; }
+
+    .steps { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .step {
+        flex: 1 1 150px; font: inherit; text-align: left; cursor: pointer;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+        padding: 0.9rem 1rem; color: var(--ink-2); transition: all 0.2s;
+    }
+    .step .n {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: 0.8rem; font-weight: 700;
+        background: var(--surface-2); color: var(--ink-2); margin-bottom: 0.45rem;
+    }
+    .step .t { display: block; font-weight: 650; font-size: 0.92rem; color: var(--ink); }
+    .step:hover { border-color: var(--accent-line); }
+    .step.active { border-color: var(--accent); background: var(--accent-soft); }
+    .step.active .n { background: var(--accent); color: var(--bg); }
+    .step-detail { background: var(--surface); border: 1px solid var(--accent-line); border-radius: var(--radius); padding: 1.5rem 1.7rem; min-height: 7.5rem; }
+    .step-detail h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--accent); }
+    .step-detail p { color: var(--ink-2); font-size: 0.97rem; }
+    .hint { font-size: 0.8rem; color: var(--ink-3); margin-top: 0.6rem; }
+
+    .faq { display: grid; gap: 0.6rem; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-q {
+        width: 100%; font: inherit; font-weight: 650; font-size: 0.97rem; color: var(--ink);
+        background: transparent; border: 0; text-align: left; cursor: pointer;
+        padding: 1rem 1.3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--accent); transition: transform 0.25s; flex-shrink: 0; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-item.open .faq-a { max-height: 240px; }
+    .faq-a p { padding: 0 1.3rem 1.1rem; color: var(--ink-2); font-size: 0.93rem; }
+
+    /* ── Diagrama hexagonal ───────────────────────────────────── */
+    .arch-wrap { overflow-x: auto; margin-bottom: 1rem; border-radius: var(--radius); }
+    .arch-wrap svg { display: block; min-width: 700px; width: 100%; height: auto; }
+    .arch-hex, .arch-node { cursor: pointer; }
+    .arch-hex polygon { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: all 0.2s; }
+    .arch-hex:hover polygon { stroke: var(--accent-line); }
+    .arch-hex.on polygon { stroke: var(--accent); fill: var(--accent-soft); }
+    .arch-node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: all 0.2s; }
+    .arch-node:hover rect { stroke: var(--accent-line); }
+    .arch-node.on rect { stroke: var(--accent); fill: var(--accent-soft); }
+    .arch-line { stroke: var(--border); stroke-width: 1.5; }
+    .arch-port { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+    svg text { font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif; }
+    .t-name { fill: var(--ink); font-size: 13px; font-weight: 600; }
+    .t-sub { fill: var(--ink-2); font-size: 10.5px; }
+    .t-side { fill: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+
+    /* Capas de dedup */
+    .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .layer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; position: relative; }
+    .layer .num { position: absolute; top: 1.1rem; right: 1.3rem; font-size: 1.6rem; font-weight: 800; color: var(--surface-2); }
+    .layer h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+    .layer p { font-size: 0.9rem; color: var(--ink-2); }
+    .layer.future { border-style: dashed; }
+    .layer .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 0.1rem 0.5rem; margin-bottom: 0.5rem; }
+
+    .decision { border-left: 3px solid var(--accent); }
+    .decision .why { color: var(--accent); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .chip { font-size: 0.85rem; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.85rem; }
+    .chip b { color: var(--ink); font-weight: 600; }
+
+    .estado { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
+    .estado h3 { margin-bottom: 0.6rem; }
+    .estado p { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.5rem; }
+
+    body[data-view="hr"] .only-pm { display: none; }
+    body[data-view="pm"] .only-hr { display: none; }
+
+    footer { border-top: 1px solid var(--border); margin-top: 3rem; padding: 2.2rem 0 2.6rem; text-align: center; }
+    footer .sig { font-weight: 700; font-size: 1.05rem; }
+    footer .role { color: var(--ink-2); font-size: 0.9rem; }
+    footer .conf { color: var(--ink-3); font-size: 0.8rem; margin-top: 0.9rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+    @media (max-width: 860px) {
+        .tiles { grid-template-columns: repeat(2, 1fr); }
+        .duo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+        .tiles { grid-template-columns: 1fr; }
+        header.hero { padding-top: 3rem; }
+    }
+
+    /* ── Componentes comunes (ROI, tablas, historias) ─────────── */
+    :root { --violet-ink: #a970ff; --warn: #facc15; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .data th, .data td { padding: 0.75rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .data th { font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); background: rgba(255, 255, 255, 0.02); }
+    .data td { color: var(--ink-2); }
+    .data td:first-child { color: var(--ink); }
+    .data tr:last-child td { border-bottom: 0; }
+    .data tr.hl td { background: var(--accent-soft); color: var(--ink); font-weight: 650; }
+    .data tr.hl td:nth-child(2) { color: var(--accent); }
+    .data .o { text-align: center; white-space: nowrap; }
+    .data td b { color: var(--ink); }
+    code { font-family: Consolas, "Cascadia Code", monospace; font-size: 0.86em; color: var(--ink); background: var(--surface-2); padding: 0.05rem 0.35rem; border-radius: 5px; }
+    .module code { background: transparent; padding: 0; }
+    .legend { font-size: 0.85rem; color: var(--ink-3); margin-bottom: 1rem; max-width: 800px; }
+    .legend b { color: var(--ink-2); }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .notes .panel h3 { font-size: 0.98rem; }
+    .panel.info { border-left: 3px solid var(--accent); }
+    .panel.extra { border-left: 3px solid var(--violet-ink); }
+
+    .callout {
+        background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--violet-ink);
+        border-radius: var(--radius); padding: 1.6rem 1.8rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .callout .why { color: var(--violet-ink); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
+    .callout h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .callout p, .callout li { color: var(--ink-2); font-size: 0.95rem; }
+    .callout p { margin-bottom: 0.7rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout ol, .callout ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+    .callout li { margin-bottom: 0.4rem; }
+    .callout b { color: var(--ink); }
+    .callout .lesson { color: var(--ink); font-weight: 650; }
+
+    .estado ol, .estado ul { padding-left: 1.2rem; margin: 0.4rem 0 0.6rem; }
+    .estado li { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .estado h4 { font-family: 'Outfit', sans-serif; font-size: 1rem; margin: 1rem 0 0.3rem; }
+    .stack-gap { margin-top: 1rem; }
+
+    .faq-a ul, .faq-a ol { padding: 0 1.3rem 0.9rem 2.5rem; color: var(--ink-2); font-size: 0.93rem; }
+    .faq-a li { margin-bottom: 0.3rem; }
+    .faq-a .table-wrap { margin: 0 1.3rem 1.1rem; }
+    .faq-a .data { font-size: 0.86rem; }
+    .faq-item.open .faq-a.long { max-height: 2200px; }
+    .faq-q .tagnum { color: var(--accent); font-family: 'Outfit', sans-serif; margin-right: 0.6rem; }
+
+    /* ── Comparativa de pipelines (v1 / v2) ── */
+    .flows { display: grid; gap: 0.8rem; margin-bottom: 1rem; }
+    .flow-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .flow-row.old { border-left: 3px solid var(--accent-tertiary); }
+    .flow-row.new { border-left: 3px solid var(--ok); }
+    .flow-row .lbl b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.05rem; }
+    .flow-row .lbl span { font-size: 0.8rem; color: var(--ink-2); }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .flow .node { font-size: 0.85rem; padding: 0.35rem 0.75rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); }
+    .flow-row.old .node { border-color: rgba(255, 0, 85, 0.4); }
+    .flow-row.new .node { border-color: rgba(52, 211, 153, 0.45); }
+    .flow .node.gate { border-style: dashed; }
+    .flow .arr { color: var(--ink-3); font-size: 0.9rem; }
+    .flow .loop { font-size: 0.78rem; color: var(--accent-tertiary); }
+    @media (max-width: 640px) { .flow-row { grid-template-columns: 1fr; } }
+
+    .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.45rem; vertical-align: middle; }
+    /* ── Aviso de confidencialidad y autoría ─────────────────── */
+    .notice {
+        display: flex; align-items: flex-start; gap: 0.9rem; text-align: left;
+        max-width: 760px; margin: 0 auto 2.2rem; padding: 0.95rem 1.25rem;
+        background: #2b2b33; border: 1.5px solid #facc15; border-radius: 12px;
+        color: #ffffff; font-size: 0.92rem; line-height: 1.55;
+        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.08);
+    }
+    .notice svg { flex-shrink: 0; width: 28px; height: 28px; margin-top: 0.05rem; }
+    .notice strong { display: block; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 0.15rem; }
+    .notice p { color: #ffffff; margin: 0; }
+    .author {
+        display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.5rem;
+        margin-top: 1.4rem; padding: 0.5rem 1.1rem; border-radius: 999px;
+        background: var(--accent-soft); border: 1px solid var(--accent-line);
+        font-size: 0.88rem; color: var(--ink);
+    }
+    .author b { color: var(--accent); font-weight: 650; }
+</style>
+</head>
+<body data-view="hr">
+
+<nav class="topbar">
+    <div class="wrap">
+        <div class="brand">Licitaciones Subscriber <span class="v">En producción</span><span class="brand-logo" role="img" aria-label="Logo IA &amp; Automatizaciones"></span></div>
+        <div class="seg" role="tablist" aria-label="Nivel de detalle">
+            <button type="button" data-view-btn="hr" class="active" role="tab" aria-selected="true">👥 Visión general</button>
+            <button type="button" data-view-btn="pm" role="tab" aria-selected="false">⚙️ Visión técnica</button>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="wrap">
+        <div class="notice" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5Z" fill="#facc15" stroke="#facc15" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#1a1a1f" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#1a1a1f"/></svg>
+            <div><strong>Código confidencial</strong><p>El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p></div>
+        </div>
+        <span class="kicker">ETL de licitaciones públicas · arquitectura hexagonal</span>
+        <h1><span class="grad">Licitaciones públicas al día,<br>en un único Excel sin duplicados</span></h1>
+        <p class="pitch">Con un solo clic, recoge las alertas de la Plataforma de Contratación del Sector Público desde el correo, descarta las licitaciones sin margen de plazo, las consolida en un único Excel sin duplicados y hace un primer cribado contra las palabras clave que mantiene el propio usuario. El Excel deja de ser un destino de solo escritura y pasa a ser una herramienta compartida entre el programa y la persona.</p>
+        <div class="author"><b>👤 Diseño, arquitectura y desarrollo:</b> Iván Herrero Galván</div>
+
+        <div class="tiles">
+            <div class="tile"><div class="label">Tiempo por ejecución</div><div class="value">&lt; 30 s</div><div class="note">Más de 200 licitaciones leídas y guardadas</div></div>
+            <div class="tile"><div class="label">Tests automatizados</div><div class="value">180</div><div class="note">Con avisos reales como fixtures</div></div>
+            <div class="tile"><div class="label">Errores de tipado (mypy --strict)</div><div class="value">0</div><div class="note">En 46 ficheros</div></div>
+            <div class="tile"><div class="label">Filas por licitación</div><div class="value">1</div><div class="note">Se actualiza, nunca se duplica</div></div>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <!-- ══════════ VISIÓN GENERAL ══════════ -->
+    <section class="only-hr">
+        <h2>El problema y la solución</h2>
+        <p class="sub">Hacer seguimiento de licitaciones públicas a mano significa leer correos diarios densos y poco estructurados, y recibir varios correos de la misma licitación por cambios minúsculos.</p>
+        <div class="duo">
+            <div class="panel trouble">
+                <h3>😓 Antes</h3>
+                <ul>
+                    <li>Leer cada aviso diario de la Plataforma, largo y poco estructurado.</li>
+                    <li>Extraer a mano expediente, órgano, presupuesto, CPV y fecha límite.</li>
+                    <li>Distinguir cada día las licitaciones nuevas de las ya registradas.</li>
+                    <li>Dedicar tiempo a licitaciones que vencen antes de poder preparar una oferta.</li>
+                </ul>
+            </div>
+            <div class="panel fix">
+                <h3>✨ Ahora</h3>
+                <ul>
+                    <li>Un clic, eligiendo cuántos días atrás recuperar (de 0 a 30).</li>
+                    <li>Una fila por licitación, que se actualiza cuando la licitación avanza.</li>
+                    <li>Las que vencen en menos de una semana se descartan solas.</li>
+                    <li>Un primer cribado por palabras clave deja resaltado lo que hay que mirar.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="only-hr">
+        <h2>Lo que aporta</h2>
+        <div class="cards">
+            <div class="card"><span class="ico">⚡</span><h3>Segundos, no horas</h3><p>Más de 200 licitaciones leídas y guardadas en menos de 30 segundos, cuando la persona que las gestiona lo necesita.</p></div>
+            <div class="card"><span class="ico">♻️</span><h3>Sin duplicados</h3><p>El aviso diario repite las licitaciones activas, pero el Excel tiene una sola fila por licitación, actualizada cuando cambia de estado.</p></div>
+            <div class="card"><span class="ico">🏷️</span><h3>Primer cribado automático</h3><p>Compara cada licitación con dos listas de palabras clave (descarte y preselección) que el propio usuario edita en el Excel.</p></div>
+            <div class="card"><span class="ico">🤝</span><h3>Tus decisiones, intactas</h3><p>El programa rellena huecos, nunca decisiones: lo que la persona escribe o colorea en el Excel no se toca.</p></div>
+            <div class="card"><span class="ico">🔐</span><h3>Acceso seguro al correo</h3><p>Autorización oficial de Microsoft con permiso de solo lectura. La aplicación nunca ve la contraseña del buzón.</p></div>
+            <div class="card"><span class="ico">⏳</span><h3>Solo lo que da tiempo</h3><p>Descarta lo que vence en menos de una semana, pero registra los anuncios previos que aún no tienen plazo.</p></div>
+        </div>
+    </section>
+
+    <section class="only-hr">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq">
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Puede el programa pisar lo que yo escribo en el Excel?</button>
+                <div class="faq-a"><p>No. Las columnas de seguimiento (<code>proceso</code> y <code>comentarios</code>) solo se rellenan si están vacías, y el clasificador solo marca filas que nadie ha tocado: si ya pusiste un estado o un color, esa fila no se modifica.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Cómo decide qué licitaciones descarta?</button>
+                <div class="faq-a"><p>Con dos listas de palabras clave que mantienes tú en una hoja del mismo Excel. Lo que coincide con la lista de descarte queda marcado como <code>AUTO NO GO</code>; lo que coincide con la de preselección se resalta en color. Si coincide con las dos, no decide: lo marca para revisar.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Usa inteligencia artificial?</button>
+                <div class="faq-a"><p>No, a propósito. El cribado compara textos normalizados de forma determinista, para que puedas predecir el resultado y corregirlo editando tus propias listas. Un clasificador con IA está en fase de diseño, y partirá del histórico de decisiones humanas.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Tengo que darle la contraseña del correo?</button>
+                <div class="faq-a"><p>No. El acceso se autoriza en la pantalla oficial de Microsoft, con permiso de solo lectura, y se renueva solo. La aplicación no puede enviar, borrar ni mover correos.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Cuándo se ejecuta?</button>
+                <div class="faq-a"><p>Cuando lo necesites: se abre una pequeña ventana en la que eliges cuántos días atrás recuperar, de 0 a 30, y se lanza con un clic. Las primeras versiones se ejecutaban solas cada día; desde noviembre de 2026 funciona bajo demanda.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ PIPELINE (compartido, con doble lectura) ══════════ -->
+    <section>
+        <h2>Cómo funciona, paso a paso</h2>
+        <p class="sub">Haz clic en cada paso para ver el detalle. La explicación cambia según la vista elegida arriba (general o técnica).</p>
+        <div class="steps" id="steps"></div>
+        <div class="step-detail" id="stepDetail"></div>
+        <p class="hint">💡 Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
+    </section>
+
+    <!-- ══════════ ROI (compartido) ══════════ -->
+    <section>
+        <h2>Retorno de la inversión</h2>
+        <p class="legend"><b>Supuestos comunes a todos los casos:</b> 220 días laborables al año. Las horas son <b>capacidad liberada</b> para otras tareas, no un ahorro de caja. Origen de cada cifra: 📏 medido · 🗣️ dato del equipo usuario · 🧮 estimación propia.</p>
+        <p class="sub">Como en <a href="Showcase_Offer_Subscriber.html" style="color: var(--accent);">Offer Subscriber</a>, este trabajo lo hacía antes un robot de <b>UiPath</b> que se cayó cuando la plataforma dejó de ser gratuita.</p>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Concepto</th><th>Valor</th><th class="o">Origen</th></tr></thead>
+                <tbody>
+                    <tr><td>Volumen</td><td>100–200 licitaciones/día (media de 150), 1 ejecución diaria</td><td class="o">🗣️</td></tr>
+                    <tr><td>Tiempo con la herramienta</td><td>&lt; 30 s por ejecución</td><td class="o">🗣️</td></tr>
+                    <tr><td>Tiempo manual equivalente</td><td>30–60 s por licitación → 75–150 min/día</td><td class="o">🧮</td></tr>
+                    <tr class="hl"><td>Horas liberadas al año</td><td>270–550 h</td><td class="o">🧮</td></tr>
+                    <tr><td>Coste de operación</td><td>0 €: sin IA, sin licencias</td><td class="o">📏</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="notes">
+            <div class="panel info"><h3>Cómo se estima el tiempo manual</h3><p>El aviso diario repite las licitaciones activas: a mano hay que distinguir cada día las nuevas de las ya registradas (rápido) y, en las nuevas o actualizadas, copiar expediente, órgano, objeto, presupuesto, CPV, plazo y estado (lento). De ahí la horquilla de 30 a 60 segundos de media.</p></div>
+            <div class="panel extra"><h3>Lo que no entra en la cifra</h3><p>Las licencias de UiPath no pagadas; el cribado por palabras clave, que ahorra leer lo que no encaja; el filtro de plazo, que evita dedicar tiempo a lo que ya no da tiempo a preparar; y un Excel único sin duplicados en el que trabajan programa y persona.</p></div>
+        </div>
+    </section>
+
+    <!-- ══════════ VISIÓN TÉCNICA ══════════ -->
+    <section class="only-pm">
+        <h2>Arquitectura hexagonal (ports &amp; adapters)</h2>
+        <p class="sub">Todo el pipeline de limpieza y deduplicación ignora de dónde vienen los datos y a dónde van: el core no importa O365, lxml ni openpyxl. Haz clic en cualquier pieza del diagrama.</p>
+
+        <div class="arch-wrap">
+            <svg viewBox="0 0 760 470" role="img" aria-label="Diagrama de arquitectura hexagonal de Licitaciones Subscriber">
+                <!-- Líneas de conexión -->
+                <line class="arch-line" x1="200" y1="155" x2="252" y2="190"/>
+                <line class="arch-line" x1="200" y1="315" x2="252" y2="280"/>
+                <line class="arch-line" x1="558" y1="124" x2="510" y2="190"/>
+                <line class="arch-line" x1="558" y1="234" x2="510" y2="235"/>
+                <line class="arch-line" x1="558" y1="344" x2="510" y2="280"/>
+
+                <!-- Etiquetas laterales -->
+                <text class="t-side" x="110" y="100" text-anchor="middle">CONDUCEN LA APP</text>
+                <text class="t-side" x="650" y="70" text-anchor="middle">CONDUCIDOS POR EL CORE</text>
+
+                <!-- Hexágono exterior: core/application -->
+                <g class="arch-hex" data-arch="application" tabindex="0" role="button" aria-label="Capa de aplicación">
+                    <polygon points="380,85 250,160 250,310 380,385 510,310 510,160"/>
+                    <text class="t-name" x="380" y="122" text-anchor="middle">core/application</text>
+                    <text class="t-sub" x="380" y="138" text-anchor="middle">casos de uso · puertos</text>
+                </g>
+
+                <!-- Hexágono interior: core/domain -->
+                <g class="arch-hex" data-arch="domain" tabindex="0" role="button" aria-label="Dominio">
+                    <polygon points="380,157 312,196 312,274 380,313 448,274 448,196"/>
+                    <text class="t-name" x="380" y="230" text-anchor="middle">core/domain</text>
+                    <text class="t-sub" x="380" y="246" text-anchor="middle">Licitacion · validación · hash</text>
+                </g>
+
+                <!-- Puertos -->
+                <circle class="arch-port" cx="252" cy="190" r="5"/>
+                <circle class="arch-port" cx="252" cy="280" r="5"/>
+                <circle class="arch-port" cx="510" cy="190" r="5"/>
+                <circle class="arch-port" cx="510" cy="235" r="5"/>
+                <circle class="arch-port" cx="510" cy="280" r="5"/>
+
+                <!-- Adaptadores conductores (izquierda) -->
+                <g class="arch-node" data-arch="gui" tabindex="0" role="button" aria-label="Interfaz gráfica">
+                    <rect x="20" y="125" width="180" height="60" rx="12"/>
+                    <text class="t-name" x="110" y="151" text-anchor="middle">🖥️ GUI de escritorio</text>
+                    <text class="t-sub" x="110" y="168" text-anchor="middle">lanzador · filtro de días</text>
+                </g>
+                <g class="arch-node" data-arch="cli" tabindex="0" role="button" aria-label="Ejecución sin interfaz">
+                    <rect x="20" y="285" width="180" height="60" rx="12"/>
+                    <text class="t-name" x="110" y="311" text-anchor="middle">⌨️ main.py</text>
+                    <text class="t-sub" x="110" y="328" text-anchor="middle">ejecución sin interfaz</text>
+                </g>
+
+                <!-- Adaptadores conducidos (derecha) -->
+                <g class="arch-node" data-arch="outlook" tabindex="0" role="button" aria-label="Adaptador Outlook">
+                    <rect x="560" y="95" width="180" height="58" rx="12"/>
+                    <text class="t-name" x="650" y="120" text-anchor="middle">📬 Outlook / Graph</text>
+                    <text class="t-sub" x="650" y="137" text-anchor="middle">OAuth2 · parsers lxml</text>
+                </g>
+                <g class="arch-node" data-arch="excel" tabindex="0" role="button" aria-label="Adaptador de almacenamiento Excel">
+                    <rect x="560" y="205" width="180" height="58" rx="12"/>
+                    <text class="t-name" x="650" y="230" text-anchor="middle">📊 Excel · storage</text>
+                    <text class="t-sub" x="650" y="247" text-anchor="middle">upsert · seguimiento</text>
+                </g>
+                <g class="arch-node" data-arch="keywords" tabindex="0" role="button" aria-label="Adaptador de clasificación">
+                    <rect x="560" y="315" width="180" height="58" rx="12"/>
+                    <text class="t-name" x="650" y="340" text-anchor="middle">🏷️ Excel · palabras clave</text>
+                    <text class="t-sub" x="650" y="357" text-anchor="middle">puerto propio · marcado</text>
+                </g>
+            </svg>
+        </div>
+        <div class="step-detail" id="archDetail"></div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Reglas de negocio: identidad y deduplicación</h2>
+        <p class="sub">El aviso diario repite las licitaciones activas, así que la <b>idempotencia no es opcional</b>: volver a ejecutar el ETL nunca puede duplicar filas.</p>
+        <div class="layers">
+            <div class="layer">
+                <span class="num">1</span>
+                <h3>Identidad: órgano + expediente</h3>
+                <p>El nº de expediente <b>no es único</b>: un «51/2026» existe a la vez en un ayuntamiento y en un ministerio. La identidad es un hash de <code>órgano | expediente</code>, ambos normalizados (sin tildes, minúsculas, espacios colapsados), para que una tilde de más no genere una licitación «nueva».</p>
+            </div>
+            <div class="layer">
+                <span class="num">2</span>
+                <h3>Hash de contenido</h3>
+                <p>Para licitaciones ya conocidas, un SHA-256 determinista sobre estado, objeto, presupuesto, fecha, lugar y CPV. Si el hash es idéntico, la licitación se ignora: no-op.</p>
+            </div>
+            <div class="layer">
+                <span class="num">3</span>
+                <h3>Upsert de actualizaciones</h3>
+                <p>Misma identidad pero hash distinto: hubo un avance real (p. ej. de «En Plazo» a «Adjudicada»). Se actualiza la fila existente, se conserva la Fecha de Registro original y se sella la Fecha de Última Actualización.</p>
+            </div>
+        </div>
+        <div class="notes">
+            <div class="panel info"><h3>La identidad, en datos del negocio</h3><p>La primera versión usaba el parámetro <code>idEvl</code> del enlace de la Plataforma. Funcionó hasta que la Plataforma cambió el formato de sus URLs y ese parámetro dejó de venir. La lección: la identidad debe apoyarse en datos del negocio, no en un detalle técnico de un tercero. El cambio incluyó un script de migración que recalculó los IDs del Excel en producción y comprobó que no hubiera colisiones.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Dos escritores sobre el mismo Excel</h2>
+        <p class="sub">El programa y la persona escriben en el mismo fichero, y ninguno puede pisar al otro. Tres decisiones lo resuelven sin bloqueos ni estado paralelo.</p>
+        <div class="cards">
+            <div class="card decision"><span class="why">Protección estructural</span><h3>El programa rellena huecos, nunca decisiones</h3><p>Las columnas de seguimiento se escriben con <code>_write_if_empty()</code>, y están deliberadamente <b>fuera</b> del diccionario que construye cada fila, que es el que sí se sobrescribe entero en cada actualización. La protección no depende de acordarse: depende de la estructura.</p></div>
+            <div class="card decision"><span class="why">Formato condicional</span><h3>El color lo pinta Excel, no Python</h3><p>La fila debía cambiar de color en cuanto el usuario elige un estado, con la aplicación cerrada. El programa escribe las reglas una vez y Excel las evalúa. Como el formato condicional <i>tapa</i> el color guardado en vez de sustituirlo, los colores puestos a mano siguen debajo y reaparecen si se vuelve atrás.</p></div>
+            <div class="card decision"><span class="why">Configuración declarativa</span><h3>Reconciliación, no reescritura</h3><p>Reglas de color y desplegable se regeneran desde el <code>Enum</code> del dominio, pero solo se escriben <b>si difieren</b> de lo que hay en el fichero. Cuando el usuario pidió sustituir los estados <code>STOP</code> por un <code>NO GO</code> general, el arranque migró solo las celdas antiguas, de forma idempotente.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Decisiones técnicas y su porqué</h2>
+        <div class="cards">
+            <div class="card decision"><span class="why">Antes de escribir código</span><h3>Nace por copia y poda</h3><p>El proyecto parte de Offer Subscriber, mi ETL de ofertas de empleo en producción. Valoré el monorepo y la librería compartida y los descarté: el dominio no es común, y una librería con solo dos aplicaciones no compensa su coste de versionado.</p></div>
+            <div class="card decision"><span class="why">Separación de contratos</span><h3>Un puerto nuevo para clasificar</h3><p>El clasificador entró como <code>ClassificationStorePort</code> en lugar de engordar el puerto de almacenamiento. Hoy comparten adaptador; el día que las palabras clave salgan del Excel, el cambio es una línea en el arranque. Se añadió sin tocar la extracción ni el empaquetado.</p></div>
+            <div class="card decision"><span class="why">Resiliencia</span><h3>Parser dual con lxml</h3><p>Un árbol DOM con XPath busca claves conocidas ignorando el ruido, en lugar de regex frágiles. Cuando la Plataforma cambió la plantilla de sus avisos, bastó añadir detección de formato: los dos parsers conviven. Un correo desconocido se registra y se omite; nunca aborta el lote.</p></div>
+            <div class="card decision"><span class="why">Seguridad</span><h3>OAuth2 y Microsoft Graph</h3><p>Nada de IMAP ni credenciales compartidas: OAuth2 con permiso de solo lectura (<code>Mail.Read</code>) y token cacheado que se renueva solo. La aplicación nunca ve la contraseña del buzón.</p></div>
+            <div class="card decision"><span class="why">Modelo fiel a los datos</span><h3>Pydantic v2 en la frontera</h3><p>La entidad <code>Licitacion</code> (frozen) valida URLs, fechas y presupuestos antes de entrar en el dominio. Un caso real, un «Anuncio Previo» sin plazo, forzó <code>fecha_limite: date | None</code>: el modelo refleja los datos reales, no los supuestos.</p></div>
+            <div class="card decision"><span class="why">Una sola fuente de verdad</span><h3>La interfaz del Excel, generada del dominio</h3><p>El desplegable de estados y las reglas de color se derivan del <code>Enum</code>: un estado nuevo es una línea del dominio. Un test vigila el límite de 255 caracteres de las listas de Excel, que al superarse descarta la validación <b>sin dar ningún error</b>.</p></div>
+            <div class="card decision"><span class="why">Prioridad humana</span><h3>Clasificador determinista</h3><p>Coincidencia desde el inicio de palabra sobre texto normalizado. Si una licitación coincide con las dos listas, no decide: la marca para <i>revisar</i> y lo registra. El descarte es un estado propio (<code>AUTO NO GO</code>, frente al <code>NO GO</code> humano), y su color se deriva del valor: revisar una fila la despinta sola.</p></div>
+            <div class="card decision"><span class="why">Medición</span><h3>Separar la autoría para poder medirse</h3><p>Cada vez que alguien rescata una licitación marcada por el filtro, queda un falso positivo contable sin anotar nada. Sobre el total el error es del 0,3 %; sobre las licitaciones que de verdad interesan, del 3–10 %. Es el mismo dato, y solo el segundo permite decidir.</p></div>
+            <div class="card decision"><span class="why">Robustez</span><h3>Lo secundario no pone en riesgo los datos</h3><p>La clasificación se ejecuta después de guardar. Si falla (Excel abierto, hoja de palabras clave vacía o mal escrita), se registra con la traza completa y el ETL termina bien: perder el color es una molestia, perder los datos no tiene arreglo.</p></div>
+            <div class="card decision"><span class="why">Arquitectura que paga</span><h3>De programado a bajo demanda</h3><p>Las primeras versiones del <code>.exe</code> registraban su propia tarea diaria en Windows. En noviembre de 2026 pasó a ejecutarse bajo demanda. Como el núcleo no sabe quién lo lanza, el cambio no tocó ni una línea del pipeline, y <code>main.py</code> sigue disponible.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <div class="callout">
+            <span class="why">Lección de método</span>
+            <h3>El día que la suite dijo que todo iba bien (y no)</h3>
+            <p>Los tests y <code>mypy</code> cazaron antes de producción un upsert que nunca se llegó a conectar, un widget eliminado que seguía referenciado y un default de rutas que habría mezclado datos con los de otro producto. Pero lo que más enseñó este proyecto fue lo contrario: <b>tres bugs que llegaron a producción con 30 tests de integración en verde</b>.</p>
+            <p>El síntoma: ciertas filas salían con letra blanca sobre un fondo sin pintar, es decir, invisibles. La causa estaba dos capas por debajo: <code>openpyxl</code> rellena con <code>00</code> el canal alfa que no le indicas, así que un negro <code>"000000"</code> acaba siendo <code>"00000000"</code>, <b>exactamente</b> su valor interno para «color sin definir». La librería lo omitía al guardar y el color nunca llegaba al fichero. Era el único color de la paleta que colisionaba.</p>
+            <p>Lo interesante es <b>por qué ningún test lo vio</b>: el helper de test comparaba los colores recortando el canal alfa, que es justo el único sitio donde el fichero correcto y el roto se diferencian. Normalizaba el mismo dato que normalizaba el código: estaba estructuralmente incapacitado para fallar. De ahí salieron dos reglas de método:</p>
+            <ol>
+                <li><span class="lesson">Un test no puede normalizar el mismo dato que normaliza el código que prueba.</span> Si lo hace, no es un test: es un espejo.</li>
+                <li><span class="lesson">Un test en verde no vale hasta que lo has visto en rojo.</span> Cada corrección lleva ahora su <i>mutante</i>: se revierte el fix a propósito y se comprueba que el test lo caza.</li>
+            </ol>
+            <p>El mismo patrón apareció otras dos veces ese día: un <code>AttributeError</code> en el arranque porque Excel elimina los elementos vacíos al volver a guardar, y una validación de datos que se duplicaba porque Excel reescribe por su cuenta el rango al que apunta. La lección es la misma: <b>cuidado con dar por estable un dato que un programa ajeno reescribe cuando le parece.</b></p>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Stack tecnológico</h2>
+        <div class="chips">
+            <span class="chip"><b>Python</b></span>
+            <span class="chip"><b>O365 / Microsoft Graph</b> · OAuth2, Mail.Read</span>
+            <span class="chip"><b>lxml</b> · parser dual con XPath</span>
+            <span class="chip"><b>Pydantic v2</b> · entidad Licitacion</span>
+            <span class="chip"><b>openpyxl</b> · upsert, formato condicional y validación de datos</span>
+            <span class="chip"><b>pytest</b> · 180 tests con fixtures reales</span>
+            <span class="chip"><b>mypy --strict</b> · 0 errores en 46 ficheros</span>
+            <span class="chip"><b>Ejecutable .exe</b> · uso bajo demanda</span>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Estado del proyecto</h2>
+        <div class="estado">
+            <h3>En producción · ETL, seguimiento y clasificador conectados</h3>
+            <p>La versión base del ETL está en producción y en uso real. La ampliación de seguimiento (columnas <code>proceso</code> y <code>comentarios</code>, desplegable y color por formato condicional) y el clasificador por palabras clave también están en producción. El clasificador es deliberadamente <b>determinista, sin IA</b>, para que el usuario pueda predecir y corregir el resultado. Cada fase del roadmap se cierra con un gate doble: suite en verde y <code>mypy --strict</code> limpio.</p>
+            <h4>Ajustes con uso real</h4>
+            <ul>
+                <li>Migración de la identidad de las licitaciones (de <code>idEvl</code> a órgano + expediente) cuando la Plataforma cambió sus URLs.</li>
+                <li>Simplificación de los estados de seguimiento a petición del usuario (<code>NO GO</code> en lugar de los <code>STOP</code> por área), con migración automática de lo ya registrado.</li>
+                <li>Paso de ejecución programada a ejecución bajo demanda (noviembre de 2026).</li>
+            </ul>
+            <h4>Líneas abiertas (en diseño, sin código)</h4>
+            <ul>
+                <li>Un <b>clasificador con IA</b> que parta del histórico etiquetado por humanos (alcance cerrado en septiembre).</li>
+                <li>Una <b>medición de calidad del código</b> (complejidad ciclomática, mantenibilidad y vulnerabilidades) para comparar el antes y el después de cualquier refactorización.</li>
+            </ul>
+            <h4>Backlog</h4>
+            <p>Registrar qué palabra clave disparó cada descarte; borrar automáticamente las licitaciones caducadas que una persona ha descartado (conservando siempre las que descartó el filtro, que construyen el histórico); un botón «Reclasificar todo»; filtrar también por código CPV y palabras clave distintas por suscripción.</p>
+            <p>El análisis de pliegos con IA se separó en un producto propio: el <a href="Showcase_Licitaciones_Agents.html" style="color: var(--accent);">Analizador de Licitaciones con IA</a>.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="sig">Iván Herrero Galván</div>
+        <div class="role">Applied AI Engineer</div>
+    </div>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    var viewBtns = document.querySelectorAll('[data-view-btn]');
+    viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.body.dataset.view = btn.dataset.viewBtn;
+            viewBtns.forEach(function (b) {
+                b.classList.toggle('active', b === btn);
+                b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+            });
+            renderStepDetail();
+        });
+    });
+
+    /* ── Pipeline ── */
+    var STEPS = [
+        {
+            t: 'Lanzar bajo demanda',
+            hr: 'Se abre una pequeña ventana de escritorio, se elige cuántos días atrás recuperar (de 0 a 30) y se pulsa un botón. Más de 200 licitaciones quedan leídas y guardadas en menos de 30 segundos.',
+            pm: 'La GUI es un adaptador conductor más: lanza el mismo caso de uso que main.py (ejecución sin interfaz). El paso de tarea programada a bajo demanda (nov. 2026) no tocó el pipeline, porque el núcleo no sabe quién lo lanza.'
+        },
+        {
+            t: 'Leer y entender los avisos',
+            hr: 'La aplicación lee los avisos de la Plataforma de Contratación que llegan al correo, con la autorización oficial de Microsoft y permiso de solo lectura, y entiende su estructura automáticamente.',
+            pm: 'Adaptador de Microsoft Graph (OAuth2, Mail.Read, token cacheado). Parser dual con lxml: árbol DOM y XPath sobre claves conocidas, con detección del formato del aviso. Un correo con formato desconocido se registra y se omite; nunca aborta el lote.'
+        },
+        {
+            t: 'Filtro de plazo',
+            hr: 'Las licitaciones que vencen en menos de una semana se descartan, porque no dan tiempo a preparar una oferta. Las que aún no tienen plazo (anuncios previos) sí se registran.',
+            pm: 'Regla de dominio: pasa si fecha_limite ≥ hoy + 7 días o si es None. La entidad Licitacion (Pydantic v2, frozen) admite fecha_limite: date | None desde que apareció un «Anuncio Previo» real sin plazo.'
+        },
+        {
+            t: 'Deduplicar y actualizar',
+            hr: 'Cada licitación tiene una sola fila. Si vuelve a llegar sin cambios, se ignora; si ha avanzado (por ejemplo, de «En plazo» a «Adjudicada»), se actualiza la fila existente en lugar de crear otra.',
+            pm: 'Identidad = hash de órgano | expediente normalizados. Hash SHA-256 de contenido: idéntico → no-op; distinto → upsert que conserva la Fecha de Registro y sella la Fecha de Última Actualización. Las filas nuevas se estampan como «SIN PROCESAR».'
+        },
+        {
+            t: 'Primer cribado',
+            hr: 'Cada licitación nueva se compara con las palabras clave que mantienes en una hoja del Excel: las descartadas quedan marcadas con un estado propio, y las preseleccionadas o ambiguas se resaltan en color.',
+            pm: 'ClassificationStorePort, puerto propio con adaptador Excel. Coincidencia desde el inicio de palabra sobre texto normalizado. Descarte → estado AUTO NO GO; preselección y «revisar» → resaltado (magenta, púrpura). Solo marca filas sin estado ni color. Se ejecuta después de guardar: si falla, se registra y el ETL termina bien.'
+        },
+        {
+            t: 'La persona decide',
+            hr: 'La persona trabaja sobre el mismo Excel: elige el estado en un desplegable, escribe comentarios, y la fila cambia de color al momento. El programa nunca pisa esas decisiones.',
+            pm: 'Columnas proceso/comentarios escritas con _write_if_empty() y fuera del diccionario que se sobrescribe en cada upsert. Desplegable y formato condicional derivados del Enum de estados y reconciliados solo si difieren del fichero.'
+        }
+    ];
+
+    var stepsEl = document.getElementById('steps');
+    var stepDetailEl = document.getElementById('stepDetail');
+    var currentStep = 0;
+
+    STEPS.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'step' + (i === 0 ? ' active' : '');
+        b.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t">' + s.t + '</span>';
+        b.addEventListener('click', function () {
+            currentStep = i;
+            stepsEl.querySelectorAll('.step').forEach(function (el, j) {
+                el.classList.toggle('active', j === i);
+            });
+            renderStepDetail();
+        });
+        stepsEl.appendChild(b);
+    });
+
+    function renderStepDetail() {
+        var s = STEPS[currentStep];
+        var mode = document.body.dataset.view === 'pm' ? 'pm' : 'hr';
+        stepDetailEl.innerHTML = '<h3>Paso ' + (currentStep + 1) + ' — ' + s.t + '</h3><p>' + s[mode] + '</p>';
+    }
+
+    /* ── Diagrama de arquitectura ── */
+    var ARCH = {
+        domain: { t: 'core/domain — la entidad Licitacion', d: 'La entidad Licitacion (Pydantic v2, frozen) con su validación de URLs, fechas y presupuestos, la identidad por órgano + expediente normalizados, el hash de contenido y el Enum de estados de seguimiento del que se derivan el desplegable y las reglas de color del Excel.' },
+        application: { t: 'core/application — casos de uso y puertos', d: 'Los casos de uso orquestan extracción, filtro de plazo, deduplicación con upsert y clasificación a través de puertos. El core declara QUÉ necesita y nunca CÓMO: no importa O365, lxml ni openpyxl.' },
+        gui: { t: 'GUI de escritorio — adaptador conductor', d: 'Una pequeña ventana para lanzar el ETL bajo demanda, eligiendo cuántos días atrás recuperar (de 0 a 30). Sustituyó en noviembre de 2026 a la tarea programada de Windows sin tocar el pipeline.' },
+        cli: { t: 'main.py — ejecución sin interfaz', d: 'Punto de entrada sin GUI que lanza el mismo caso de uso. Sigue disponible por si en el futuro se quiere volver a programar la ejecución.' },
+        outlook: { t: 'Outlook / Microsoft Graph — adaptador de extracción', d: 'OAuth2 con permiso de solo lectura (Mail.Read) y token cacheado que se renueva solo. Filtra los correos de la Plataforma y los parsea con lxml: dos parsers conviven desde que la Plataforma cambió la plantilla de sus avisos, y los fixtures antiguos siguen valiendo como tests de regresión.' },
+        excel: { t: 'Excel (storage) — adaptador de almacenamiento', d: 'Upsert con openpyxl: una fila por licitación. Prepara la hoja para el trabajo humano (columnas proceso y comentarios, desplegable de estados, formato condicional) y reconcilia esa configuración con el dominio solo si difiere de lo que ya hay en el fichero.' },
+        keywords: { t: 'Excel (palabras clave) — puerto propio', d: 'Implementa ClassificationStorePort: lee las dos listas de palabras clave (descarte y preselección) que el usuario mantiene en una hoja del mismo Excel y escribe el marcado. Comparte adaptador con el storage, pero es otro contrato: si las palabras clave salen del Excel, el cambio es una línea en el arranque.' }
+    };
+
+    var archDetailEl = document.getElementById('archDetail');
+    var archNodes = document.querySelectorAll('[data-arch]');
+
+    function selectArch(key) {
+        archNodes.forEach(function (n) {
+            n.classList.toggle('on', n.dataset.arch === key);
+        });
+        var a = ARCH[key];
+        archDetailEl.innerHTML = '<h3>' + a.t + '</h3><p>' + a.d + '</p>';
+    }
+
+    archNodes.forEach(function (n) {
+        n.addEventListener('click', function () { selectArch(n.dataset.arch); });
+        n.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectArch(n.dataset.arch); }
+        });
+    });
+
+    /* ── FAQ ── */
+    document.querySelectorAll('.faq-q').forEach(function (q) {
+        q.addEventListener('click', function () {
+            var item = q.parentElement;
+            var wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(function (o) {
+                o.classList.remove('open');
+                o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            });
+            if (!wasOpen) item.classList.add('open');
+            q.setAttribute('aria-expanded', String(!wasOpen));
+        });
+    });
+
+    renderStepDetail();
+    selectArch('domain');
+})();
+</script>
+
+</body>
+</html>

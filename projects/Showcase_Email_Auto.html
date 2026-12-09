@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../logo_small.png">
+<link rel="icon" type="image/png" href="../assets/img/logo_small.png">
 <title>ETHIC AI | Email Auto</title>
-<meta name="description" content="Email Auto: comunicaciones de RRHH personalizadas y trazables desde Outlook. Presentación para RRHH y visión técnica para PM.">
+<meta name="description" content="Email Auto: comunicaciones de RRHH personalizadas y sin duplicados desde Outlook, con vista previa, campañas configurables y registro en Excel.">
 <style>
     :root {
         --bg: #0a0a0f;
@@ -70,7 +70,7 @@
         gap: 1rem; padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: wrap;
     }
     .brand { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 0.6rem; }
-    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../logo.png') no-repeat center / cover; }
+    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../assets/img/logo.png') no-repeat center / cover; }
     .brand .v { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 0.1rem 0.55rem; border-radius: 999px; }
     .seg { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem; gap: 0.25rem; }
     .seg button {
@@ -199,13 +199,102 @@
         .tiles { grid-template-columns: 1fr; }
         header.hero { padding-top: 3rem; }
     }
+
+    /* ── Componentes comunes (ROI, tablas, historias) ─────────── */
+    :root { --violet-ink: #a970ff; --warn: #facc15; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .data th, .data td { padding: 0.75rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .data th { font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); background: rgba(255, 255, 255, 0.02); }
+    .data td { color: var(--ink-2); }
+    .data td:first-child { color: var(--ink); }
+    .data tr:last-child td { border-bottom: 0; }
+    .data tr.hl td { background: var(--accent-soft); color: var(--ink); font-weight: 650; }
+    .data tr.hl td:nth-child(2) { color: var(--accent); }
+    .data .o { text-align: center; white-space: nowrap; }
+    .data td b { color: var(--ink); }
+    code { font-family: Consolas, "Cascadia Code", monospace; font-size: 0.86em; color: var(--ink); background: var(--surface-2); padding: 0.05rem 0.35rem; border-radius: 5px; }
+    .module code { background: transparent; padding: 0; }
+    .legend { font-size: 0.85rem; color: var(--ink-3); margin-bottom: 1rem; max-width: 800px; }
+    .legend b { color: var(--ink-2); }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .notes .panel h3 { font-size: 0.98rem; }
+    .panel.info { border-left: 3px solid var(--accent); }
+    .panel.extra { border-left: 3px solid var(--violet-ink); }
+
+    .callout {
+        background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--violet-ink);
+        border-radius: var(--radius); padding: 1.6rem 1.8rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .callout .why { color: var(--violet-ink); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
+    .callout h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .callout p, .callout li { color: var(--ink-2); font-size: 0.95rem; }
+    .callout p { margin-bottom: 0.7rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout ol, .callout ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+    .callout li { margin-bottom: 0.4rem; }
+    .callout b { color: var(--ink); }
+    .callout .lesson { color: var(--ink); font-weight: 650; }
+
+    .estado ol, .estado ul { padding-left: 1.2rem; margin: 0.4rem 0 0.6rem; }
+    .estado li { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .estado h4 { font-family: 'Outfit', sans-serif; font-size: 1rem; margin: 1rem 0 0.3rem; }
+    .stack-gap { margin-top: 1rem; }
+
+    .faq-a ul, .faq-a ol { padding: 0 1.3rem 0.9rem 2.5rem; color: var(--ink-2); font-size: 0.93rem; }
+    .faq-a li { margin-bottom: 0.3rem; }
+    .faq-a .table-wrap { margin: 0 1.3rem 1.1rem; }
+    .faq-a .data { font-size: 0.86rem; }
+    .faq-item.open .faq-a.long { max-height: 2200px; }
+    .faq-q .tagnum { color: var(--accent); font-family: 'Outfit', sans-serif; margin-right: 0.6rem; }
+
+    /* ── Comparativa de pipelines (v1 / v2) ── */
+    .flows { display: grid; gap: 0.8rem; margin-bottom: 1rem; }
+    .flow-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .flow-row.old { border-left: 3px solid var(--accent-tertiary); }
+    .flow-row.new { border-left: 3px solid var(--ok); }
+    .flow-row .lbl b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.05rem; }
+    .flow-row .lbl span { font-size: 0.8rem; color: var(--ink-2); }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .flow .node { font-size: 0.85rem; padding: 0.35rem 0.75rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); }
+    .flow-row.old .node { border-color: rgba(255, 0, 85, 0.4); }
+    .flow-row.new .node { border-color: rgba(52, 211, 153, 0.45); }
+    .flow .node.gate { border-style: dashed; }
+    .flow .arr { color: var(--ink-3); font-size: 0.9rem; }
+    .flow .loop { font-size: 0.78rem; color: var(--accent-tertiary); }
+    @media (max-width: 640px) { .flow-row { grid-template-columns: 1fr; } }
+
+    .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.45rem; vertical-align: middle; }
+    /* ── Aviso de confidencialidad y autoría ─────────────────── */
+    .notice {
+        display: flex; align-items: flex-start; gap: 0.9rem; text-align: left;
+        max-width: 760px; margin: 0 auto 2.2rem; padding: 0.95rem 1.25rem;
+        background: #2b2b33; border: 1.5px solid #facc15; border-radius: 12px;
+        color: #ffffff; font-size: 0.92rem; line-height: 1.55;
+        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.08);
+    }
+    .notice svg { flex-shrink: 0; width: 28px; height: 28px; margin-top: 0.05rem; }
+    .notice strong { display: block; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 0.15rem; }
+    .notice p { color: #ffffff; margin: 0; }
+    .author {
+        display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.5rem;
+        margin-top: 1.4rem; padding: 0.5rem 1.1rem; border-radius: 999px;
+        background: var(--accent-soft); border: 1px solid var(--accent-line);
+        font-size: 0.88rem; color: var(--ink);
+    }
+    .author b { color: var(--accent); font-weight: 650; }
 </style>
 </head>
 <body data-view="hr">
 
 <nav class="topbar">
     <div class="wrap">
-        <div class="brand">Email Auto <span class="v">V2.0.3</span><span class="brand-logo" role="img" aria-label="Logo IA &amp; Automatizaciones"></span></div>
+        <div class="brand">Email Auto <span class="v">V2.1</span><span class="brand-logo" role="img" aria-label="Logo IA &amp; Automatizaciones"></span></div>
         <div class="seg" role="tablist" aria-label="Nivel de detalle">
             <button type="button" data-view-btn="hr" class="active" role="tab" aria-selected="true">👥 Visión general</button>
             <button type="button" data-view-btn="pm" role="tab" aria-selected="false">⚙️ Visión técnica</button>
@@ -215,14 +304,19 @@
 
 <header class="hero">
     <div class="wrap">
+        <div class="notice" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5Z" fill="#facc15" stroke="#facc15" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#1a1a1f" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#1a1a1f"/></svg>
+            <div><strong>Código confidencial</strong><p>El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p></div>
+        </div>
         <span class="kicker">Automatización de comunicaciones de RRHH</span>
-        <h1><span class="grad">Correos personalizados a escala,<br>desde tu propio Outlook</span></h1>
-        <p class="pitch">Aplicación de escritorio que envía las comunicaciones recurrentes de RRHH —bienvenidas, cumpleaños, formación, accesos, uniforme— personalizadas por destinatario, con vista previa antes de enviar y registro de cada envío.</p>
+        <h1><span class="grad">Comunicaciones de RRHH personalizadas<br>y sin duplicados</span></h1>
+        <p class="pitch">Aplicación de escritorio que envía las comunicaciones recurrentes de RRHH (bienvenidas, cumpleaños, formación, accesos, uniforme…) personalizadas por destinatario. Lee el Excel que RRHH ya mantiene, muestra una vista previa fiel y envía desde el propio Outlook, dejando registrado cada envío para que nadie reciba dos veces la misma comunicación.</p>
+        <div class="author"><b>👤 Diseño, arquitectura y desarrollo:</b> Iván Herrero Galván</div>
 
         <div class="tiles">
-            <div class="tile"><div class="label">Plantillas corporativas listas</div><div class="value">7</div><div class="note">Editables por RRHH en Word</div></div>
-            <div class="tile"><div class="label">Tests automatizados</div><div class="value">19</div><div class="note">Config, envío, seguridad, plantillas</div></div>
-            <div class="tile"><div class="label">Versiones publicadas</div><div class="value">10</div><div class="note">De la V0.2 a la V2.0.3</div></div>
+            <div class="tile"><div class="label">Tests automatizados</div><div class="value">126</div><div class="note">pytest + mypy sin errores</div></div>
+            <div class="tile"><div class="label">Bugs latentes corregidos</div><div class="value">9</div><div class="note">Cada uno con su test de regresión</div></div>
+            <div class="tile"><div class="label">Reenvíos sin confirmar</div><div class="value">0</div><div class="note">Control de duplicados por campaña</div></div>
             <div class="tile"><div class="label">Credenciales que gestionar</div><div class="value">0</div><div class="note">Usa la sesión de Outlook ya abierta</div></div>
         </div>
     </div>
@@ -233,49 +327,49 @@
     <!-- ══════════ VISIÓN GENERAL (RRHH) ══════════ -->
     <section class="only-hr">
         <h2>El problema y la solución</h2>
-        <p class="sub">Las comunicaciones recurrentes de RRHH se repiten cada semana: mismos textos, distinto nombre, distinta fecha. Hacerlo a mano consume horas y produce errores incómodos.</p>
+        <p class="sub">Las comunicaciones recurrentes de RRHH se repiten cada semana: mismos textos, distinto nombre, distinta fecha. Hacerlo a mano consume horas y produce errores incómodos, como el clásico «a María le llegó el correo de Juan».</p>
         <div class="duo">
             <div class="panel trouble">
                 <h3>😓 Antes</h3>
                 <ul>
-                    <li>Redactar (o copiar-pegar) el mismo correo una y otra vez.</li>
-                    <li>Cambiar a mano nombre, fecha y datos de cada persona — con riesgo de que a María le llegue el correo de Juan.</li>
+                    <li>Redactar (o copiar y pegar) el mismo correo una y otra vez.</li>
+                    <li>Cambiar a mano nombre, fecha y datos de cada persona, con riesgo de equivocarse de destinatario.</li>
                     <li>Adjuntar los documentos correctos uno a uno.</li>
-                    <li>Sin registro claro de a quién se envió qué y cuándo.</li>
+                    <li>Sin registro claro de quién recibió ya cada comunicación.</li>
                 </ul>
             </div>
             <div class="panel fix">
                 <h3>✨ Ahora</h3>
                 <ul>
-                    <li>Los datos se cargan desde el Excel que RRHH ya mantiene.</li>
-                    <li>Cada correo se rellena solo con los datos de su destinatario.</li>
-                    <li>Vista previa antes de enviar: lo que se ve es lo que llega.</li>
-                    <li>Todo sale desde tu Outlook y queda en Enviados, además del registro propio de la aplicación.</li>
+                    <li>Los datos se cargan desde el Excel de siempre y cada correo se rellena solo.</li>
+                    <li>Vista previa antes de enviar: lo que se ve es lo que llega, y los datos que faltan se señalan.</li>
+                    <li>Si alguien ya recibió esa comunicación, la aplicación avisa antes de reenviar.</li>
+                    <li>Cada envío queda marcado en el Excel y en la carpeta de Enviados.</li>
                 </ul>
             </div>
         </div>
     </section>
 
     <section class="only-hr">
-        <h2>Comunicaciones que cubre hoy</h2>
-        <p class="sub">Cada tipo tiene su plantilla corporativa en Word. Quien la mantiene es RRHH, sin tocar la aplicación.</p>
+        <h2>Campañas configurables</h2>
+        <p class="sub">Cada tipo de comunicación es una campaña con su plantilla Word, sus adjuntos fijos y su columna de seguimiento en el Excel. RRHH puede crear o borrar campañas desde la propia aplicación, sin tocar código.</p>
         <div class="types">
             <div class="type"><span class="ico">👋</span><b>Bienvenida</b></div>
             <div class="type"><span class="ico">🎂</span><b>Cumpleaños</b></div>
             <div class="type"><span class="ico">🎓</span><b>Formación</b></div>
             <div class="type"><span class="ico">🔑</span><b>Accesos</b></div>
             <div class="type"><span class="ico">👕</span><b>Uniforme</b></div>
-            <div class="type"><span class="ico">🤝</span><b>Incorporación individual</b></div>
+            <div class="type"><span class="ico">➕</span><b>Las que RRHH cree</b></div>
         </div>
     </section>
 
     <section class="only-hr">
         <h2>Lo que aporta</h2>
         <div class="cards">
-            <div class="card"><span class="ico">⏱️</span><h3>Minutos, no tardes</h3><p>Un envío que antes ocupaba una tarde de copiar, pegar y revisar se resuelve en unos minutos con los mismos datos de siempre.</p></div>
-            <div class="card"><span class="ico">🎯</span><h3>Cero errores de copia-pega</h3><p>Los datos de cada persona vienen directamente del Excel: el nombre, la fecha o el adjunto equivocado dejan de ser un riesgo.</p></div>
-            <div class="card"><span class="ico">📤</span><h3>Con tu identidad real</h3><p>Los correos salen desde tu cuenta corporativa de Outlook, como si los hubieras escrito tú. Los destinatarios no notan diferencia — porque no la hay.</p></div>
-            <div class="card"><span class="ico">📋</span><h3>Todo queda registrado</h3><p>La aplicación apunta qué se envió, a quién y con qué resultado; y además cada correo queda en tu carpeta de Enviados.</p></div>
+            <div class="card"><span class="ico">⏱️</span><h3>Diez minutos menos por correo</h3><p>Cada comunicación pasa de unos 15 minutos a unos 5: los datos de cada persona vienen directamente del Excel.</p></div>
+            <div class="card"><span class="ico">🔁</span><h3>Nadie la recibe dos veces</h3><p>Antes de enviar, la aplicación comprueba si esa persona ya recibió la campaña. Si es así, avisa y la opción por defecto es cancelar.</p></div>
+            <div class="card"><span class="ico">🧩</span><h3>Ningún correo con huecos</h3><p>Si a la plantilla le falta algún dato del Excel, la vista previa lo señala y la confirmación de envío lo repite.</p></div>
+            <div class="card"><span class="ico">📤</span><h3>Con tu identidad real</h3><p>Los correos salen desde tu Outlook (tu cuenta o un buzón compartido configurado), con CC por defecto, al email corporativo o al personal según el caso.</p></div>
         </div>
     </section>
 
@@ -287,16 +381,24 @@
                 <div class="faq-a"><p>No. La aplicación usa el Outlook que ya tienes abierto en el ordenador. No pide contraseñas, no guarda credenciales y no hay nada que configurar con IT.</p></div>
             </div>
             <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Y si envío dos veces la misma comunicación?</button>
+                <div class="faq-a"><p>La aplicación lo detecta: cada envío queda marcado en la columna de la campaña dentro del Excel. Si intentas repetirlo, muestra un aviso con «Cancelar» como opción por defecto y solo reenvía si lo confirmas explícitamente.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Qué pasa si falta un dato en el Excel?</button>
+                <div class="faq-a"><p>La vista previa señala el campo vacío y la confirmación de envío lo repite, así que ningún correo sale con huecos sin que alguien lo haya visto.</p></div>
+            </div>
+            <div class="faq-item">
                 <button type="button" class="faq-q" aria-expanded="false">¿Puedo cambiar el texto de una plantilla?</button>
                 <div class="faq-a"><p>Sí. Las plantillas son documentos de Word normales, y la aplicación incluye un editor con vista previa para ver exactamente cómo quedará el correo antes de enviarlo.</p></div>
             </div>
             <div class="faq-item">
-                <button type="button" class="faq-q" aria-expanded="false">¿Se bloquea el ordenador durante un envío grande?</button>
-                <div class="faq-a"><p>No. El envío se ejecuta en segundo plano: puedes seguir usando la aplicación (y el ordenador) mientras ves el progreso en pantalla.</p></div>
+                <button type="button" class="faq-q" aria-expanded="false">¿Hay que copiar los datos del Excel maestro de RRHH?</button>
+                <div class="faq-a"><p>No. La aplicación vigila el Excel maestro y, cuando cambia, actualiza el Excel de trabajo: refresca los registros existentes, añade las altas nuevas y te enseña en pantalla un resumen de los cambios.</p></div>
             </div>
             <div class="faq-item">
-                <button type="button" class="faq-q" aria-expanded="false">¿Cómo sé que un correo llegó a enviarse?</button>
-                <div class="faq-a"><p>Doble comprobación: el registro interno de la aplicación (por destinatario y resultado) y tu propia carpeta de Enviados de Outlook, donde queda cada correo real.</p></div>
+                <button type="button" class="faq-q" aria-expanded="false">¿Se bloquea el ordenador mientras se envía?</button>
+                <div class="faq-a"><p>No. El envío se ejecuta en segundo plano: puedes seguir usando la aplicación (y el ordenador) mientras Outlook trabaja.</p></div>
             </div>
         </div>
     </section>
@@ -310,10 +412,32 @@
         <p class="hint">💡 Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
     </section>
 
+    <!-- ══════════ ROI (compartido) ══════════ -->
+    <section>
+        <h2>Retorno de la inversión</h2>
+        <p class="legend"><b>Supuestos comunes a todos los casos:</b> 220 días laborables al año. Las horas son <b>capacidad liberada</b> para otras tareas, no un ahorro de caja. Origen de cada cifra: 📏 medido · 🗣️ dato del equipo usuario · 🧮 estimación propia.</p>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Concepto</th><th>Valor</th><th class="o">Origen</th></tr></thead>
+                <tbody>
+                    <tr><td>Tiempo por correo</td><td>de 15 a 5 min (−10 min)</td><td class="o">🗣️</td></tr>
+                    <tr><td>Correos por incorporación</td><td>5</td><td class="o">🗣️</td></tr>
+                    <tr><td>Incorporaciones al año</td><td>~30</td><td class="o">🗣️</td></tr>
+                    <tr><td>Ahorro por incorporación</td><td>50 min</td><td class="o">🧮</td></tr>
+                    <tr class="hl"><td>Horas liberadas al año</td><td>25 h</td><td class="o">🧮</td></tr>
+                    <tr><td>Coste de operación</td><td>0 €: usa el Outlook que ya existe, sin APIs de pago ni licencias</td><td class="o">📏</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="notes">
+            <div class="panel extra"><h3>Una cifra deliberadamente honesta</h3><p>Es la más modesta del portfolio: el valor principal de esta herramienta no es el tiempo, sino el <b>riesgo que elimina</b>. Ningún correo sale sin vista previa, ninguno se envía dos veces sin confirmación explícita, ninguno sale con datos vacíos sin que alguien lo haya visto, y cada envío queda registrado en el Excel y en el buzón. Nada de eso está en las 25 horas.</p></div>
+        </div>
+    </section>
+
     <!-- ══════════ VISIÓN TÉCNICA (PM) ══════════ -->
     <section class="only-pm">
         <h2>Arquitectura por capas</h2>
-        <p class="sub">Tras el refactor V0.2 → V2.0, el código pasó de script monolítico a una arquitectura en capas con responsabilidades separadas. Haz clic en cada capa.</p>
+        <p class="sub">La aplicación nació como una herramienta rápida y sobrevivió a su propio éxito: el uso real forzó (y justificó) un refactor completo de script monolítico a arquitectura por capas en la V2.0. Haz clic en cada capa.</p>
         <div class="modules" id="modules"></div>
         <div class="step-detail" id="moduleDetail"></div>
     </section>
@@ -321,22 +445,44 @@
     <section class="only-pm">
         <h2>Decisiones técnicas y su porqué</h2>
         <div class="cards">
-            <div class="card decision"><span class="why">Seguridad y adopción</span><h3>Outlook COM en lugar de SMTP</h3><p>El envío se hace a través del cliente Outlook de escritorio (automatización COM con <b>pywin32</b>). Consecuencias: cero credenciales que almacenar, identidad corporativa real del remitente, los envíos quedan en el buzón (auditoría nativa) y se respetan las políticas del tenant sin registrar aplicaciones en Azure.</p></div>
-            <div class="card decision"><span class="why">Experiencia de usuario</span><h3>Envío asíncrono con QThread</h3><p>Un worker dedicado (<b>MailSendingWorker</b>) ejecuta los envíos fuera del hilo de la interfaz, comunicando el progreso mediante señales de Qt. La GUI nunca se congela, ni con lotes grandes.</p></div>
+            <div class="card decision"><span class="why">Seguridad y adopción</span><h3>Outlook COM en lugar de SMTP</h3><p>El envío se hace a través del cliente Outlook de escritorio (automatización COM con <b>pywin32</b>): cero credenciales que almacenar, identidad real del remitente, envíos en el buzón (auditoría nativa) y políticas del tenant respetadas sin registrar aplicaciones en Azure.</p></div>
+            <div class="card decision"><span class="why">Idempotencia</span><h3>Control de envíos duplicados</h3><p>Antes de enviar se busca en el Excel si esa persona ya recibió la campaña; si es así, aviso con «Cancelar» por defecto. Tras un envío correcto se marca la celda, y si el Excel está bloqueado por otro usuario se detecta y se avisa en lugar de fallar en silencio.</p></div>
+            <div class="card decision"><span class="why">Experiencia de usuario</span><h3>Envío asíncrono con QThread</h3><p>Un worker dedicado ejecuta el envío fuera del hilo de la interfaz y comunica progreso y errores con señales de Qt, con el ciclo COM (<code>CoInitialize</code> / <code>CoUninitialize</code>) bien cerrado en su propio hilo. La GUI nunca se congela.</p></div>
             <div class="card decision"><span class="why">Autonomía de negocio</span><h3>Plantillas Word propiedad de RRHH</h3><p>Las plantillas son <code>.docx</code> con placeholders (<b>docxtpl</b>) que se convierten a HTML de correo con <b>mammoth</b>. Quien mantiene los textos es el usuario de negocio, en Word, sin ciclo de desarrollo por medio.</p></div>
-            <div class="card decision"><span class="why">Mantenibilidad</span><h3>Refactor a capas con tests</h3><p>La evolución V0.2 → V2.0.3 (10 builds) separó GUI, controladores, servicios y modelos. La suite de 19 tests (pytest) cubre configuración y su persistencia, el worker de envío, seguridad y el sistema de plantillas — la red que permitió refactorizar sin romper.</p></div>
+            <div class="card decision"><span class="why">Datos siempre al día</span><h3>Sincronización del Excel en caliente</h3><p>Un watcher (<b>watchdog</b>) vigila el Excel maestro y cruza sus datos con el de trabajo por claves primarias (email personal / corporativo): actualiza, inserta altas y detecta huérfanos. El watcher se pausa mientras la app escribe el tracking, para no reaccionar a sus propios cambios.</p></div>
+            <div class="card decision"><span class="why">Robustez</span><h3>Adjuntos por campaña con límites</h3><p>Cada campaña guarda sus adjuntos (PDF, Word, Excel o CSV) validados por tipo, con una única lista de formatos compartida por la validación y el selector, y límites configurables de número y tamaño total para que ningún correo se bloquee en Outlook.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <div class="callout">
+            <span class="why">Caso real · V2.1</span>
+            <h3>Las fechas que desaparecían sin patrón aparente</h3>
+            <p>Las fechas de formación (alta, alta + 7 días y alta + 30 días) eran fórmulas del Excel y desaparecían de los correos de forma intermitente. La causa: cada vez que la app guardaba el Excel (al sincronizar o al registrar un envío), <b>openpyxl descartaba los valores calculados de las fórmulas</b>, y solo volvían cuando alguien abría y guardaba el fichero en Excel. Por eso parecía arreglarse solo.</p>
+            <p>Ahora esas fechas se calculan en Python a partir de la fecha de alta, la sincronización no reescribe el Excel si no hay cambios, y cualquier campo vacío se avisa antes de enviar.</p>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Calidad verificada</h2>
+        <div class="cards">
+            <div class="card"><span class="ico">🧪</span><h3>126 tests tras el refactor</h3><p>La suite (pytest) se reescribió contra la nueva arquitectura: configuración, envío por Outlook (mockeado, nunca envía de verdad), destinatarios, carga y sincronización de Excel, tracking, adjuntos, controlador y componentes de la GUI.</p></div>
+            <div class="card"><span class="ico">🛡️</span><h3>Tipado estático con mypy</h3><p>0 errores. El <code>OutlookService</code> es Python puro, separado del worker de Qt, precisamente para poder mockearlo en los tests sin riesgo de enviar correos reales.</p></div>
+            <div class="card"><span class="ico">🐞</span><h3>9 bugs latentes cazados</h3><p>Entre ellos, uno que podía mandar un correo al destinatario equivocado si el Excel tenía una columna sin título. Todos corregidos y con su test de regresión, una práctica que se mantiene en las versiones posteriores.</p></div>
         </div>
     </section>
 
     <section class="only-pm">
         <h2>Evolución del producto</h2>
-        <p class="sub">Diez builds empaquetados con PyInstaller, con un refactor arquitectónico mayor entre medias.</p>
+        <p class="sub">Builds empaquetados con PyInstaller, con un refactor arquitectónico mayor y una auditoría de calidad entre medias.</p>
         <div class="timeline">
             <div class="tl-item hito"><b>V0.2</b><span>Primera versión útil en producción interna</span></div>
             <div class="tl-item"><b>V0.2.1 – V0.2.3</b><span>Estabilización y correcciones con uso real</span></div>
             <div class="tl-item hito"><b>V1.0</b><span>Producto consolidado</span></div>
             <div class="tl-item hito"><b>V2.0</b><span>Refactor completo a arquitectura por capas</span></div>
-            <div class="tl-item"><b>V2.0.1 – V2.0.3</b><span>Endurecimiento post-refactor (versión actual)</span></div>
+            <div class="tl-item"><b>V2.0.1 – V2.0.3</b><span>Endurecimiento post-refactor</span></div>
+            <div class="tl-item"><b>Sep 2026</b><span>Auditoría de calidad: suite reescrita, mypy sin errores y 9 bugs corregidos</span></div>
+            <div class="tl-item hito"><b>V2.1 · oct 2026</b><span>Adjuntos Word, fechas corregidas y aviso de campos vacíos (versión actual)</span></div>
         </div>
     </section>
 
@@ -346,11 +492,12 @@
             <span class="chip"><b>Python 3</b></span>
             <span class="chip"><b>PyQt6</b> · GUI y concurrencia (QThread)</span>
             <span class="chip"><b>pywin32</b> · automatización COM de Outlook</span>
-            <span class="chip"><b>openpyxl</b> · lectura del Excel de destinatarios</span>
+            <span class="chip"><b>openpyxl</b> · Excel de destinatarios y tracking</span>
             <span class="chip"><b>docxtpl</b> · placeholders en plantillas Word</span>
             <span class="chip"><b>mammoth</b> · conversión .docx → HTML de correo</span>
-            <span class="chip"><b>watchdog</b> · vigilancia de cambios en el Excel</span>
-            <span class="chip"><b>pytest</b> · 19 tests</span>
+            <span class="chip"><b>watchdog</b> · sincronización con el Excel maestro</span>
+            <span class="chip"><b>pytest</b> · 126 tests</span>
+            <span class="chip"><b>mypy</b> · 0 errores</span>
             <span class="chip"><b>PyInstaller</b> · empaquetado .exe</span>
         </div>
     </section>
@@ -358,9 +505,9 @@
     <section class="only-pm">
         <h2>Estado del proyecto</h2>
         <div class="estado">
-            <h3>Producto maduro en uso interno</h3>
-            <p>Es la aplicación con más recorrido del portfolio (~3.000 líneas): nació como herramienta rápida y sobrevivió a su propio éxito, lo que forzó —y financió— un refactor completo a capas en la V2.0. Hoy el envío, las plantillas y la configuración están cubiertos por tests.</p>
-            <p><b>Evolución natural:</b> ampliar cobertura de tests sobre los controladores, y valorar una cola de reintentos para envíos fallidos.</p>
+            <h3>Producto maduro en uso interno · V2.1</h3>
+            <p>Es la aplicación con más recorrido del portfolio (~3.000 líneas). Hoy todas las capas tienen tests, incluidos el controlador y la sincronización de Excel, y el código pasa el chequeo de tipos de mypy sin errores.</p>
+            <p><b>Siguientes pasos:</b> añadir el envío por lotes a varios destinatarios en una sola pasada (hoy el flujo es un correo por destinatario, con vista previa y control de duplicados en cada uno) y valorar una cola de reintentos para envíos fallidos.</p>
         </div>
     </section>
 
@@ -369,8 +516,7 @@
 <footer>
     <div class="wrap">
         <div class="sig">Iván Herrero Galván</div>
-        <div class="role">AI &amp; Automation Specialist</div>
-        <p class="conf">El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p>
+        <div class="role">Applied AI Engineer</div>
     </div>
 </footer>
 
@@ -393,29 +539,34 @@
 
     var STEPS = [
         {
-            t: 'Cargar el Excel',
-            hr: 'Se abre el Excel de siempre —el que RRHH ya mantiene con las personas y sus datos— y la aplicación lo lee y muestra los destinatarios. Si el archivo cambia, la aplicación se da cuenta sola.',
-            pm: 'Lectura y validación con openpyxl a través del servicio de Excel; un watcher (watchdog) detecta modificaciones del archivo en caliente para no trabajar con datos obsoletos. El parseo tolera las irregularidades típicas de un Excel mantenido a mano.'
+            t: 'Excel siempre al día',
+            hr: 'Se trabaja con el Excel de siempre. Si el Excel maestro de RRHH cambia, la aplicación lo detecta sola, actualiza los datos y te enseña un resumen de los cambios.',
+            pm: 'ExcelSyncService cruza el Excel maestro con el de trabajo por claves primarias (email personal / corporativo): actualiza, inserta altas y detecta huérfanos. El watcher (watchdog) se pausa mientras la app escribe el tracking. El parseo normaliza cabeceras y tolera las irregularidades de un Excel mantenido a mano.'
         },
         {
-            t: 'Elegir la plantilla',
-            hr: 'Se elige el tipo de comunicación (bienvenida, cumpleaños, formación…). Cada una tiene su plantilla corporativa en Word, que RRHH puede editar cuando quiera desde la propia aplicación.',
-            pm: 'Las plantillas .docx contienen placeholders docxtpl que se resuelven por destinatario. El editor integrado usa mammoth para convertir el Word a HTML limpio y renderizar una vista previa fiel del correo final.'
+            t: 'Elegir la campaña',
+            hr: 'Se elige la comunicación (bienvenida, cumpleaños, formación…). Cada campaña tiene su plantilla Word, sus adjuntos y su columna de seguimiento, y RRHH puede crear o borrar campañas desde la propia aplicación.',
+            pm: 'Cada campaña agrupa plantilla .docx (placeholders docxtpl), adjuntos validados por tipo, número y tamaño total, y su columna de tracking. La configuración se persiste en JSON. Las fechas derivadas (alta, +7 y +30 días) se calculan en Python, no dependen de fórmulas de Excel.'
         },
         {
             t: 'Previsualizar',
-            hr: 'Antes de enviar nada, se ve el correo exactamente como lo recibirá cada persona: su nombre, sus datos, sus adjuntos. Lo que apruebas es lo que llega.',
-            pm: 'La previsualización renderiza el HTML resultante de la fusión plantilla + fila del Excel, incluyendo la resolución de adjuntos por perfil. Es el control de calidad previo al disparo del worker.'
+            hr: 'Antes de enviar nada, ves el correo exactamente como lo recibirá la persona: su nombre, sus datos, sus adjuntos. Si falta algún dato, la vista previa lo señala.',
+            pm: 'La vista previa renderiza el HTML resultante de fusionar la plantilla (mammoth) con la fila del Excel, adjuntos incluidos. Los placeholders sin dato se señalan en la vista previa y se repiten en la confirmación de envío.'
+        },
+        {
+            t: '¿Ya la recibió?',
+            hr: 'La aplicación comprueba si esa persona ya recibió esta campaña. Si es así, te avisa y la opción por defecto es cancelar: solo se reenvía si lo confirmas.',
+            pm: 'Consulta de la columna de tracking de la campaña antes de disparar el worker. El diálogo de aviso tiene «Cancelar» como acción por defecto; forzar el reenvío exige una confirmación explícita.'
         },
         {
             t: 'Envío en segundo plano',
-            hr: 'Los correos salen uno a uno desde tu propio Outlook mientras la pantalla muestra el progreso. El ordenador sigue siendo usable durante todo el proceso.',
-            pm: 'MailSendingWorker (QThread) despacha cada mensaje vía COM contra la instancia local de Outlook (win32com), inicializando COM en el hilo del worker y reportando progreso y errores a la GUI mediante señales pyqtSignal.'
+            hr: 'El correo sale desde tu propio Outlook (o desde un buzón compartido configurado), con CC por defecto, mientras sigues usando el ordenador con normalidad.',
+            pm: 'Worker QThread que despacha vía COM (pywin32) contra la instancia local de Outlook, con CoInitialize/CoUninitialize en su propio hilo y progreso y errores comunicados a la GUI mediante señales de Qt. OutlookService es Python puro y se mockea en los tests.'
         },
         {
-            t: 'Registro del resultado',
-            hr: 'Al terminar, queda constancia de qué se envió, a quién y si hubo algún problema. Y como salió por tu Outlook, cada correo está también en tu carpeta de Enviados.',
-            pm: 'El módulo de tracking persiste el estado por destinatario (enviado / fallido) para su consulta posterior, con logging de la sesión para diagnóstico. La copia en Enviados aporta auditoría nativa del lado del buzón.'
+            t: 'Registro del envío',
+            hr: 'Al terminar, el envío queda marcado en el Excel, en la columna de esa campaña. Y como salió por tu Outlook, el correo está también en tu carpeta de Enviados.',
+            pm: 'TrackingManager marca la celda de la campaña tras un envío correcto; si el Excel está abierto y bloqueado por otro usuario, lo detecta y avisa en lugar de fallar en silencio. La copia en Enviados aporta auditoría nativa del lado del buzón.'
         }
     ];
 
@@ -445,12 +596,11 @@
     }
 
     var MODULES = [
-        { c: 'gui/', s: 'Interfaz PyQt6', d: 'Ventana principal y componentes reutilizables, entre ellos el editor de plantillas con vista previa (mammoth). Solo presentación: delega toda acción en los controladores.' },
-        { c: 'controllers/', s: 'Orquestación', d: 'El controlador principal coordina el flujo completo: recibe eventos de la GUI, consulta servicios, lanza el worker de envío y devuelve resultados a pantalla. Es el único que conoce a ambos lados.' },
-        { c: 'services/', s: 'Lógica de negocio', d: 'Servicios de correo (integración con Outlook vía COM) y de Excel (lectura y validación de destinatarios). Sin dependencias de la GUI: son testeables de forma aislada, y así se testean.' },
-        { c: 'models/', s: 'Datos tipados', d: 'Modelos de configuración de la aplicación y del mensaje de correo. Estructuras explícitas en lugar de diccionarios sueltos: los errores de forma se detectan pronto.' },
-        { c: 'infraestructure/', s: 'Persistencia', d: 'Almacenamiento JSON de la configuración del usuario, con tests propios de persistencia. La configuración sobrevive a reinicios y actualizaciones de versión.' },
-        { c: 'núcleo común', s: 'Motor y utilidades', d: 'El motor de envío (worker QThread), el sistema de plantillas (docxtpl + mammoth), el tracking de envíos y el watcher del Excel. Piezas transversales que consumen las capas superiores.' }
+        { c: 'gui/', s: 'Presentación', d: 'Ventana principal y editor de plantillas con vista previa (conversión .docx → HTML con mammoth). Solo presentación: delega toda acción en los controladores.' },
+        { c: 'controllers/', s: 'Orquestación', d: 'Coordinan el flujo completo: reciben eventos de la GUI, consultan servicios, lanzan el worker de envío y devuelven resultados a pantalla. Son los únicos que conocen ambos lados.' },
+        { c: 'services/', s: 'Lógica de negocio', d: 'OutlookService (integración COM, Python puro y mockeable), validación del Excel de destinatarios, ExcelSyncService (sincronización con el maestro), TrackingManager (registro de envíos), cálculo de fechas derivadas de la fecha de alta y gestión de adjuntos por campaña.' },
+        { c: 'models/', s: 'Datos tipados', d: 'Estructuras de datos explícitas en lugar de diccionarios sueltos: los errores de forma se detectan pronto, y mypy puede verificarlas.' },
+        { c: 'infraestructura', s: 'Persistencia', d: 'Persistencia JSON de la configuración del usuario (campañas, adjuntos, buzón, CC), con tests propios. La configuración sobrevive a reinicios y actualizaciones de versión.' }
     ];
 
     var modulesEl = document.getElementById('modules');
@@ -482,7 +632,10 @@
         q.addEventListener('click', function () {
             var item = q.parentElement;
             var wasOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item.open').forEach(function (o) { o.classList.remove('open'); });
+            document.querySelectorAll('.faq-item.open').forEach(function (o) {
+                o.classList.remove('open');
+                o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            });
             if (!wasOpen) item.classList.add('open');
             q.setAttribute('aria-expanded', String(!wasOpen));
         });

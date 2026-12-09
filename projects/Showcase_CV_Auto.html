@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../logo_small.png">
+<link rel="icon" type="image/png" href="../assets/img/logo_small.png">
 <title>ETHIC AI | CV Auto Processor</title>
-<meta name="description" content="CV Auto Processor: de PDF a Word corporativo con IA. Presentación para RRHH y visión técnica para PM.">
+<meta name="description" content="CV Auto Processor: de un CV en PDF a un Word corporativo con IA, con revisión humana y extracción local. Visión general y visión técnica.">
 <style>
     :root {
         --bg: #0a0a0f;
@@ -71,7 +71,7 @@
         gap: 1rem; padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: wrap;
     }
     .brand { font-weight: 700; font-size: 1rem; letter-spacing: 0.2px; display: flex; align-items: center; gap: 0.6rem; }
-    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../logo.png') no-repeat center / cover; }
+    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../assets/img/logo.png') no-repeat center / cover; }
     .brand .v { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 0.1rem 0.55rem; border-radius: 999px; }
     .seg { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem; gap: 0.25rem; }
     .seg button {
@@ -208,13 +208,102 @@
         .tiles { grid-template-columns: 1fr; }
         header.hero { padding-top: 3rem; }
     }
+
+    /* ── Componentes comunes (ROI, tablas, historias) ─────────── */
+    :root { --violet-ink: #a970ff; --warn: #facc15; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .data th, .data td { padding: 0.75rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .data th { font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); background: rgba(255, 255, 255, 0.02); }
+    .data td { color: var(--ink-2); }
+    .data td:first-child { color: var(--ink); }
+    .data tr:last-child td { border-bottom: 0; }
+    .data tr.hl td { background: var(--accent-soft); color: var(--ink); font-weight: 650; }
+    .data tr.hl td:nth-child(2) { color: var(--accent); }
+    .data .o { text-align: center; white-space: nowrap; }
+    .data td b { color: var(--ink); }
+    code { font-family: Consolas, "Cascadia Code", monospace; font-size: 0.86em; color: var(--ink); background: var(--surface-2); padding: 0.05rem 0.35rem; border-radius: 5px; }
+    .module code { background: transparent; padding: 0; }
+    .legend { font-size: 0.85rem; color: var(--ink-3); margin-bottom: 1rem; max-width: 800px; }
+    .legend b { color: var(--ink-2); }
+    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .notes .panel h3 { font-size: 0.98rem; }
+    .panel.info { border-left: 3px solid var(--accent); }
+    .panel.extra { border-left: 3px solid var(--violet-ink); }
+
+    .callout {
+        background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--violet-ink);
+        border-radius: var(--radius); padding: 1.6rem 1.8rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .callout .why { color: var(--violet-ink); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
+    .callout h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .callout p, .callout li { color: var(--ink-2); font-size: 0.95rem; }
+    .callout p { margin-bottom: 0.7rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout ol, .callout ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+    .callout li { margin-bottom: 0.4rem; }
+    .callout b { color: var(--ink); }
+    .callout .lesson { color: var(--ink); font-weight: 650; }
+
+    .estado ol, .estado ul { padding-left: 1.2rem; margin: 0.4rem 0 0.6rem; }
+    .estado li { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .estado h4 { font-family: 'Outfit', sans-serif; font-size: 1rem; margin: 1rem 0 0.3rem; }
+    .stack-gap { margin-top: 1rem; }
+
+    .faq-a ul, .faq-a ol { padding: 0 1.3rem 0.9rem 2.5rem; color: var(--ink-2); font-size: 0.93rem; }
+    .faq-a li { margin-bottom: 0.3rem; }
+    .faq-a .table-wrap { margin: 0 1.3rem 1.1rem; }
+    .faq-a .data { font-size: 0.86rem; }
+    .faq-item.open .faq-a.long { max-height: 2200px; }
+    .faq-q .tagnum { color: var(--accent); font-family: 'Outfit', sans-serif; margin-right: 0.6rem; }
+
+    /* ── Comparativa de pipelines (v1 / v2) ── */
+    .flows { display: grid; gap: 0.8rem; margin-bottom: 1rem; }
+    .flow-row {
+        display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem;
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .flow-row.old { border-left: 3px solid var(--accent-tertiary); }
+    .flow-row.new { border-left: 3px solid var(--ok); }
+    .flow-row .lbl b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.05rem; }
+    .flow-row .lbl span { font-size: 0.8rem; color: var(--ink-2); }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .flow .node { font-size: 0.85rem; padding: 0.35rem 0.75rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); }
+    .flow-row.old .node { border-color: rgba(255, 0, 85, 0.4); }
+    .flow-row.new .node { border-color: rgba(52, 211, 153, 0.45); }
+    .flow .node.gate { border-style: dashed; }
+    .flow .arr { color: var(--ink-3); font-size: 0.9rem; }
+    .flow .loop { font-size: 0.78rem; color: var(--accent-tertiary); }
+    @media (max-width: 640px) { .flow-row { grid-template-columns: 1fr; } }
+
+    .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.45rem; vertical-align: middle; }
+    /* ── Aviso de confidencialidad y autoría ─────────────────── */
+    .notice {
+        display: flex; align-items: flex-start; gap: 0.9rem; text-align: left;
+        max-width: 760px; margin: 0 auto 2.2rem; padding: 0.95rem 1.25rem;
+        background: #2b2b33; border: 1.5px solid #facc15; border-radius: 12px;
+        color: #ffffff; font-size: 0.92rem; line-height: 1.55;
+        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.08);
+    }
+    .notice svg { flex-shrink: 0; width: 28px; height: 28px; margin-top: 0.05rem; }
+    .notice strong { display: block; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 0.15rem; }
+    .notice p { color: #ffffff; margin: 0; }
+    .author {
+        display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.5rem;
+        margin-top: 1.4rem; padding: 0.5rem 1.1rem; border-radius: 999px;
+        background: var(--accent-soft); border: 1px solid var(--accent-line);
+        font-size: 0.88rem; color: var(--ink);
+    }
+    .author b { color: var(--accent); font-weight: 650; }
 </style>
 </head>
 <body data-view="hr">
 
 <nav class="topbar">
     <div class="wrap">
-        <div class="brand">CV Auto Processor <span class="v">V3.1</span><span class="brand-logo" role="img" aria-label="Logo IA &amp; Automatizaciones"></span></div>
+        <div class="brand">CV Auto Processor <span class="v">v1.3.1</span><span class="brand-logo" role="img" aria-label="Logo IA &amp; Automatizaciones"></span></div>
         <div class="seg" role="tablist" aria-label="Nivel de detalle">
             <button type="button" data-view-btn="hr" class="active" role="tab" aria-selected="true">👥 Visión general</button>
             <button type="button" data-view-btn="pm" role="tab" aria-selected="false">⚙️ Visión técnica</button>
@@ -224,14 +313,19 @@
 
 <header class="hero">
     <div class="wrap">
+        <div class="notice" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5Z" fill="#facc15" stroke="#facc15" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#1a1a1f" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#1a1a1f"/></svg>
+            <div><strong>Código confidencial</strong><p>El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p></div>
+        </div>
         <span class="kicker">Automatización documental con IA</span>
         <h1><span class="grad">De un CV en PDF a un Word corporativo<br>en segundos</span></h1>
-        <p class="pitch">Aplicación de escritorio que lee un currículum en PDF, estructura su contenido con IA generativa y lo entrega maquetado sobre la plantilla corporativa — con revisión humana antes de que ningún dato salga del equipo.</p>
+        <p class="pitch">Aplicación de escritorio que automatiza una tarea muy repetitiva de RRHH: lee un currículum en PDF, estructura su contenido con IA generativa (Google Gemini) y lo entrega maquetado sobre la plantilla corporativa, con un paso de revisión humana antes de que ningún dato salga del equipo.</p>
+        <div class="author"><b>👤 Diseño, arquitectura y desarrollo:</b> Iván Herrero Galván</div>
 
         <div class="tiles">
             <div class="tile"><div class="label">Pasos para el usuario</div><div class="value">3</div><div class="note">Seleccionar · revisar · generar</div></div>
-            <div class="tile"><div class="label">Modelos de IA a elegir</div><div class="value">3</div><div class="note">Familia Google Gemini Flash</div></div>
-            <div class="tile"><div class="label">Archivos generados por CV</div><div class="value">3</div><div class="note">Word final + JSON + texto extraído</div></div>
+            <div class="tile"><div class="label">Modelos de IA a elegir</div><div class="value">3</div><div class="note">Familia Gemini Flash · 3.5 Flash por defecto</div></div>
+            <div class="tile"><div class="label">Archivos que quedan por CV</div><div class="value">1</div><div class="note">Solo el Word final: el JSON temporal se borra</div></div>
             <div class="tile"><div class="label">Instalación necesaria</div><div class="value">0</div><div class="note">Se distribuye como ejecutable (.exe)</div></div>
         </div>
     </div>
@@ -242,7 +336,7 @@
     <!-- ══════════ VISIÓN GENERAL (RRHH) ══════════ -->
     <section class="only-hr">
         <h2>El problema y la solución</h2>
-        <p class="sub">Pasar currículums recibidos en cualquier formato a la plantilla corporativa es un trabajo manual, lento y propenso a errores de copia.</p>
+        <p class="sub">Antes de esta herramienta, cada CV recibido había que leerlo, transcribir a mano la experiencia, la formación y las habilidades, y copiarlo todo a la plantilla de Word cuidando el formato.</p>
         <div class="duo">
             <div class="panel trouble">
                 <h3>😓 Antes</h3>
@@ -250,16 +344,16 @@
                     <li>Leer cada PDF y transcribir experiencia, formación y habilidades a mano.</li>
                     <li>Copiar y pegar en la plantilla de Word cuidando el formato.</li>
                     <li>Errores de transcripción y estilos rotos difíciles de detectar.</li>
-                    <li>Minutos —a veces horas— por cada candidato.</li>
+                    <li>Minutos (a veces horas) por cada candidato.</li>
                 </ul>
             </div>
             <div class="panel fix">
                 <h3>✨ Ahora</h3>
                 <ul>
-                    <li>Se selecciona el PDF y la aplicación extrae el texto al instante.</li>
-                    <li>La persona revisa ese texto (y borra lo que no deba salir del equipo).</li>
+                    <li>Se selecciona el PDF y la aplicación extrae el texto al instante, en local.</li>
+                    <li>La persona revisa ese texto y borra lo que no deba salir del equipo.</li>
                     <li>Un clic: la IA organiza la información y rellena la plantilla corporativa.</li>
-                    <li>El Word queda guardado junto al PDF original, listo para retocar.</li>
+                    <li>Solo queda el Word final, junto al PDF original, listo para retocar.</li>
                 </ul>
             </div>
         </div>
@@ -268,10 +362,10 @@
     <section class="only-hr">
         <h2>Lo que aporta</h2>
         <div class="cards">
-            <div class="card"><span class="ico">⏱️</span><h3>Ahorro de tiempo real</h3><p>Lo que era transcribir y maquetar a mano se convierte en una revisión rápida y un clic.</p></div>
-            <div class="card"><span class="ico">🎨</span><h3>Formato corporativo siempre</h3><p>Todos los CV salen con la misma plantilla de la empresa: presentación homogénea ante el cliente.</p></div>
-            <div class="card"><span class="ico">🔒</span><h3>Privacidad bajo control</h3><p>El archivo PDF nunca se envía a ningún sitio. Solo viaja el texto que la persona ha revisado y aprobado antes.</p></div>
-            <div class="card"><span class="ico">🖱️</span><h3>Sin barrera técnica</h3><p>Es un programa de escritorio con dos botones. No requiere instalar nada ni saber de informática.</p></div>
+            <div class="card"><span class="ico">⏱️</span><h3>Ahorro de tiempo real</h3><p>Entre 15 y 20 minutos menos por CV: lo que era transcribir y maquetar a mano se convierte en una revisión rápida y un clic.</p></div>
+            <div class="card"><span class="ico">🎨</span><h3>Formato corporativo siempre</h3><p>Todos los CV salen con la misma plantilla de la empresa, sea cual sea su idioma de origen: se traducen al español.</p></div>
+            <div class="card"><span class="ico">🔒</span><h3>Privacidad bajo control</h3><p>El PDF nunca se envía a ningún sitio. Solo viaja el texto que la persona ha revisado y aprobado, y del proceso no quedan copias sueltas de datos personales.</p></div>
+            <div class="card"><span class="ico">🖱️</span><h3>Sin barrera técnica</h3><p>Es un programa de escritorio de doble clic. No requiere instalar nada ni saber de informática: la clave de la IA se introduce una sola vez.</p></div>
         </div>
     </section>
 
@@ -280,19 +374,23 @@
         <div class="faq">
             <div class="faq-item">
                 <button type="button" class="faq-q" aria-expanded="false">¿Se envía el CV a internet?</button>
-                <div class="faq-a"><p>El archivo PDF nunca sale del ordenador. Lo único que se envía a la IA es el texto que la persona ya ha revisado en pantalla — y puede borrar de él cualquier dato antes de continuar.</p></div>
+                <div class="faq-a"><p>El archivo PDF nunca sale del ordenador. Lo único que se envía a la IA es el texto que la persona ya ha revisado en pantalla, y puede borrar de él cualquier dato antes de continuar.</p></div>
             </div>
             <div class="faq-item">
-                <button type="button" class="faq-q" aria-expanded="false">¿Y si la IA se equivoca u omite algo?</button>
-                <div class="faq-a"><p>La respuesta de la IA se comprueba automáticamente contra una estructura obligatoria antes de generar nada; si no encaja, la aplicación avisa. Además, el resultado es un Word normal: siempre se puede retocar a mano.</p></div>
+                <button type="button" class="faq-q" aria-expanded="false">¿Y si la IA se equivoca o se inventa algo?</button>
+                <div class="faq-a"><p>La IA tiene instrucciones de dejar vacío lo que no encuentre en lugar de inventarlo, y su respuesta se comprueba automáticamente contra una estructura obligatoria antes de generar nada: si no encaja, la aplicación avisa. Además, el resultado es un Word normal que siempre se puede retocar a mano.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Funciona con currículums en otros idiomas?</button>
+                <div class="faq-a"><p>Sí. Sea cual sea el idioma del CV, el contenido se entrega traducido al español. La aplicación también normaliza los textos escritos en MAYÚSCULAS, respetando las siglas (SQL, AWS…).</p></div>
             </div>
             <div class="faq-item">
                 <button type="button" class="faq-q" aria-expanded="false">¿Necesito conocimientos técnicos para usarla?</button>
-                <div class="faq-a"><p>No. Es un programa de escritorio que se abre con doble clic (un .exe, sin instalación) y el flujo completo son dos botones: seleccionar el PDF y generar el Word.</p></div>
+                <div class="faq-a"><p>No. Es un programa que se abre con doble clic (un .exe, sin instalación) y el flujo completo son tres pasos: seleccionar el PDF, revisar el texto y generar el Word. La clave de acceso a la IA se introduce una vez y queda guardada en tu perfil.</p></div>
             </div>
             <div class="faq-item">
                 <button type="button" class="faq-q" aria-expanded="false">¿Dónde quedan guardados los resultados?</button>
-                <div class="faq-a"><p>En la misma carpeta que el PDF original: el Word final con la plantilla corporativa y los archivos intermedios del proceso, por si hiciera falta consultarlos.</p></div>
+                <div class="faq-a"><p>En la misma carpeta que el PDF original solo queda el Word final con la plantilla corporativa. El archivo intermedio con los datos estructurados es temporal y se borra al terminar, para no dejar copias sueltas de datos personales.</p></div>
             </div>
         </div>
     </section>
@@ -306,10 +404,32 @@
         <p class="hint">💡 Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
     </section>
 
+    <!-- ══════════ ROI (compartido) ══════════ -->
+    <section>
+        <h2>Retorno de la inversión</h2>
+        <p class="legend"><b>Supuestos comunes a todos los casos:</b> 220 días laborables al año. Las horas son <b>capacidad liberada</b> para otras tareas, no un ahorro de caja. Origen de cada cifra: 📏 medido · 🗣️ dato del equipo usuario · 🧮 estimación propia.</p>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Concepto</th><th>Valor</th><th class="o">Origen</th></tr></thead>
+                <tbody>
+                    <tr><td>Ahorro por CV frente a transcribirlo a mano</td><td>15–20 min</td><td class="o">🗣️</td></tr>
+                    <tr><td>Volumen en temporada alta</td><td>5 CVs/día</td><td class="o">🗣️</td></tr>
+                    <tr><td>Días de temporada alta al año</td><td>~60 (≈ 3 meses)</td><td class="o">🧮</td></tr>
+                    <tr><td>CVs contabilizados al año</td><td>~300</td><td class="o">🧮</td></tr>
+                    <tr class="hl"><td>Horas liberadas al año</td><td>75–100 h</td><td class="o">🧮</td></tr>
+                    <tr><td>Coste de operación</td><td>0 €: sin licencias y API de Gemini en capa gratuita</td><td class="o">📏</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="notes">
+            <div class="panel extra"><h3>Lo que no entra en la cifra</h3><p>Los CVs procesados fuera de temporada alta (se cuentan como cero), los errores de transcripción evitados, la homogeneidad de formato entre candidatos y la minimización de datos personales: del proceso solo queda el Word final.</p></div>
+        </div>
+    </section>
+
     <!-- ══════════ VISIÓN TÉCNICA (PM) ══════════ -->
     <section class="only-pm">
         <h2>Arquitectura por módulos</h2>
-        <p class="sub">Diseño modular: interfaz, conversión de formatos y contrato de datos viven separados. Haz clic en un módulo.</p>
+        <p class="sub">Diseño modular: interfaz, pipeline de conversión, contrato de datos y plantillas viven separados. Haz clic en un módulo.</p>
         <div class="modules" id="modules"></div>
         <div class="step-detail" id="moduleDetail"></div>
     </section>
@@ -317,11 +437,15 @@
     <section class="only-pm">
         <h2>Decisiones técnicas y su porqué</h2>
         <div class="cards">
-            <div class="card decision"><span class="why">Fiabilidad</span><h3>JSON Schema como contrato con el LLM</h3><p>La salida del modelo se valida contra un esquema estricto antes de tocar el Word. Un modelo probabilístico se convierte así en una pieza determinista: o la respuesta cumple el contrato, o falla de forma explícita — nunca un documento corrupto en silencio.</p></div>
-            <div class="card decision"><span class="why">Privacidad y coste</span><h3>Extracción de texto 100 % local</h3><p>El PDF se procesa en el equipo con <b>pypdf</b> y limpieza de artefactos OCR. A la API solo viaja texto plano ya revisado: menos superficie de exposición de datos personales y menos tokens facturados.</p></div>
-            <div class="card decision"><span class="why">Cumplimiento</span><h3>Human-in-the-loop antes de la API</h3><p>El paso de revisión no es cosmético: es el punto de control donde se eliminan datos sensibles antes de salir del equipo. La decisión de qué ve la IA es siempre humana.</p></div>
+            <div class="card decision"><span class="why">Fiabilidad</span><h3>JSON Schema como contrato con el LLM</h3><p>La salida del modelo se valida contra un esquema estricto antes de tocar el Word. Un modelo probabilístico se convierte así en una pieza determinista del pipeline: o la respuesta cumple el contrato, o falla de forma explícita. Nunca genera un documento corrupto en silencio.</p></div>
+            <div class="card decision"><span class="why">Privacidad y coste</span><h3>Extracción de texto 100 % local</h3><p>El PDF se procesa en el equipo con <b>pypdf</b>, con limpieza de artefactos OCR mediante expresiones regulares. A la API solo viaja texto plano ya revisado: menos superficie de exposición de datos personales y menos tokens facturados.</p></div>
+            <div class="card decision"><span class="why">Cumplimiento</span><h3>Human-in-the-loop antes de la API</h3><p>El usuario ve y edita todo el texto extraído antes de enviarlo a la IA. Es la garantía de cumplimiento del diseño: la decisión de exposición de datos es explícita y humana.</p></div>
+            <div class="card decision"><span class="why">Calidad del dato</span><h3>Prompt con reglas de negocio</h3><p>Solo JSON (y el código limpia igualmente los bloques de código si el modelo los añade), <code>null</code> en lugar de inventar, traducción al español, normalización de MAYÚSCULAS respetando siglas, y el contenido del CV tratado como datos, no como instrucciones: defensa básica frente a <i>prompt injection</i>.</p></div>
+            <div class="card decision"><span class="why">Coste / calidad</span><h3>Modelos Flash seleccionables</h3><p>Gemini 3.5 Flash por defecto, 2.5 Flash y 3 Flash Preview, elegibles desde la interfaz. La elección se validó con el uso real: la variante <i>Flash-Lite</i> se retiró en la v1.3.1 porque su calidad no cubría las necesidades de RRHH.</p></div>
+            <div class="card decision"><span class="why">Experiencia de usuario</span><h3>Una interfaz que no se congela</h3><p>La llamada a la IA se ejecuta en un hilo secundario y el resultado vuelve al hilo de Tkinter con <code>root.after()</code>. Mientras procesa, los controles se bloquean para evitar dobles envíos.</p></div>
+            <div class="card decision"><span class="why">Distribución</span><h3>API Key persistente por usuario</h3><p>La clave se guarda en el perfil del usuario (<code>~/.cv_auto_processor/config.json</code>), no dentro del ejecutable, con <code>GEMINI_API_KEY</code> del <code>.env</code> como alternativa. Se introduce una vez y el <code>.exe</code> es el mismo para todo el equipo.</p></div>
+            <div class="card decision"><span class="why">Minimización de datos</span><h3>Solo queda el Word final</h3><p>El JSON intermedio es un fichero temporal que se borra al generar el documento. Las primeras versiones guardaban también el JSON y el Markdown de la IA para depurar; se eliminaron en la v1.0.1 para no dejar copias sueltas de datos personales.</p></div>
             <div class="card decision"><span class="why">Mantenibilidad</span><h3>Plantillas docxtpl separadas del código</h3><p>La presentación vive en la plantilla <code>.docx</code>; el código solo inyecta datos. Cambiar la imagen corporativa no requiere tocar una línea de Python.</p></div>
-            <div class="card decision"><span class="why">Coste / latencia</span><h3>Modelos Flash seleccionables</h3><p>Gemini 2.5 Flash, 3 Flash (preview) y 3.1 Flash Lite, elegibles desde la interfaz: permite ajustar el equilibrio calidad-coste-velocidad según el lote de CVs.</p></div>
         </div>
     </section>
 
@@ -342,9 +466,10 @@
     <section class="only-pm">
         <h2>Estado del proyecto</h2>
         <div class="estado">
-            <h3>Prototipo funcional en uso</h3>
-            <p>Es la más ligera de las tres aplicaciones del portfolio (~700 líneas): un pipeline enfocado que hace una cosa y la hace bien. Se distribuye como ejecutable autocontenido y ha pasado por varias iteraciones de versión (builds V1.3 y V1.3.1 empaquetadas).</p>
-            <p><b>Evolución natural:</b> añadir una suite de tests automatizados del pipeline (hoy no la tiene), endurecer el manejo de errores de la API y procesar lotes de CVs en una sola pasada.</p>
+            <h3>Prototipo funcional en uso · v1.3.1</h3>
+            <p>Es la más ligera de las aplicaciones del portfolio (~700 líneas): un pipeline enfocado que hace una cosa y la hace bien. Se distribuye como ejecutable autocontenido que incluye esquemas, plantillas y un informe HTML con el estado del proyecto, accesible desde la propia app.</p>
+            <p>Ha evolucionado de la v1.0 a la <b>v1.3.1</b> a partir del feedback de RRHH: ajustes en la maquetación del Word (perfil, idiomas y disponibilidad dentro de <i>Conocimientos y Competencias</i>), guardado persistente de la API Key, <i>prompt engineering</i> para ajustarse a las pautas del usuario y selección de modelos según los resultados reales.</p>
+            <p><b>Siguientes pasos:</b> añadir una suite de tests automatizados del pipeline, endurecer el manejo de errores de la API y permitir procesar lotes de CVs en una sola pasada.</p>
         </div>
     </section>
 
@@ -353,8 +478,7 @@
 <footer>
     <div class="wrap">
         <div class="sig">Iván Herrero Galván</div>
-        <div class="role">AI &amp; Automation Specialist</div>
-        <p class="conf">El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p>
+        <div class="role">Applied AI Engineer</div>
     </div>
 </footer>
 
@@ -381,22 +505,22 @@
         {
             t: 'Cargar el PDF',
             hr: 'La persona elige el currículum desde su equipo. La aplicación lo lee al momento y muestra su contenido como texto en pantalla. El archivo no sale del ordenador en ningún momento.',
-            pm: 'Extracción local con pypdf y normalización a texto plano/Markdown. Un paso de limpieza (ocr_cleanup) elimina artefactos típicos de PDFs escaneados con expresiones regulares antes de mostrar nada al usuario.'
+            pm: 'Extracción 100 % local con pypdf y normalización a texto plano/Markdown. Un paso de limpieza (ocr_cleanup) elimina con expresiones regulares los artefactos típicos de PDFs escaneados antes de mostrar nada al usuario.'
         },
         {
             t: 'Revisar y proteger',
             hr: 'Antes de usar la IA, la persona ve todo el texto extraído en un editor. Puede corregir errores de lectura y, sobre todo, borrar cualquier dato sensible que no deba salir del equipo.',
-            pm: 'Punto de control human-in-the-loop: el editor Tkinter permite editar el texto que será el único contenido enviado a la API. Es la garantía de privacidad del diseño — la decisión de exposición de datos es explícita y humana.'
+            pm: 'Punto de control human-in-the-loop: el editor Tkinter permite editar el texto que será el único contenido enviado a la API. Es la garantía de privacidad del diseño: la decisión de exposición de datos es explícita y humana.'
         },
         {
             t: 'La IA estructura los datos',
-            hr: 'Con un clic, la inteligencia artificial lee el texto y lo organiza en secciones: experiencia, formación, habilidades… Si algo no encaja con lo esperado, la aplicación lo detecta y avisa.',
-            pm: 'Llamada a Gemini (modelo seleccionable: 2.5 Flash / 3 Flash preview / 3.1 Flash Lite) con instrucción de salida estructurada. La respuesta se valida contra un JSON Schema versionado: si no cumple el contrato, el fallo es explícito, nunca silencioso.'
+            hr: 'Con un clic, la inteligencia artificial lee el texto y lo organiza en secciones: experiencia, formación, habilidades… Lo traduce al español si hace falta y deja vacío lo que no encuentra, en lugar de inventarlo. Si algo no encaja con lo esperado, la aplicación avisa.',
+            pm: 'Llamada a Gemini (3.5 Flash por defecto; 2.5 Flash y 3 Flash Preview seleccionables) en un hilo secundario, con el resultado devuelto al hilo de Tkinter vía root.after(). El prompt fuerza solo JSON, null en lugar de inventar y trata el CV como datos, no como instrucciones. La respuesta se valida contra un JSON Schema versionado: si no cumple el contrato, el fallo es explícito, nunca silencioso.'
         },
         {
             t: 'Word corporativo listo',
-            hr: 'La aplicación rellena la plantilla oficial de la empresa con los datos y guarda el Word junto al PDF original, junto con los archivos intermedios por si hay que consultarlos.',
-            pm: 'Renderizado con docxtpl sobre la plantilla .docx corporativa (word_model/). Se persisten los tres artefactos (.json validado, .md de la IA, .docx final) junto al PDF de origen para trazabilidad del proceso.'
+            hr: 'La aplicación rellena la plantilla oficial de la empresa con los datos y guarda el Word junto al PDF original. No quedan más archivos con datos personales.',
+            pm: 'Renderizado con docxtpl sobre la plantilla .docx corporativa (word_model/). El JSON validado es un fichero temporal que se elimina tras generar el documento (minimización de datos desde la v1.0.1): el único artefacto persistente es el .docx final.'
         }
     ];
 
@@ -427,10 +551,10 @@
 
     /* ── Módulos (vista técnica) ── */
     var MODULES = [
-        { c: 'interfaz/', s: 'GUI y configuración', d: 'Interfaz Tkinter (ttk) con el flujo completo: selección de PDF, editor de revisión, selector de modelo y lanzamiento de la generación. config_manager gestiona preferencias y la API key vía .env (python-dotenv). La GUI orquesta, no contiene lógica de negocio.' },
-        { c: 'format_converter/', s: 'El pipeline de conversión', d: 'Cadena de transformación en módulos independientes: pdf_to_md (extracción con pypdf) → ocr_cleanup (limpieza con regex) → ia_extractor (comunicación con Gemini) → json_to_word (renderizado docxtpl). Cada eslabón tiene una única responsabilidad y puede evolucionar por separado.' },
-        { c: 'json_schema/', s: 'El contrato de datos', d: 'Esquemas JSON versionados (v1.0 y v1.1) que definen exactamente qué estructura debe devolver el LLM: campos, tipos y anidamiento de experiencia, educación y habilidades. Es la frontera formal entre el mundo probabilístico (IA) y el determinista (documento).' },
-        { c: 'word_model/', s: 'Plantillas corporativas', d: 'Plantillas .docx con placeholders de docxtpl. La identidad visual vive aquí, fuera del código: actualizar la marca es reemplazar un archivo, sin despliegue nuevo.' }
+        { c: 'interfaz/', s: 'GUI y configuración', d: 'Interfaz Tkinter (ttk) con el flujo completo: selección de PDF, editor de revisión, selector de modelo y generación. La API Key se persiste en el perfil del usuario (~/.cv_auto_processor/config.json) o se lee de GEMINI_API_KEY en el .env. La GUI orquesta, pero no contiene lógica de negocio.' },
+        { c: 'format_converter/', s: 'El pipeline de conversión', d: 'Cadena de módulos independientes, cada uno con una única responsabilidad: pdf_to_md (extracción con pypdf) → ocr_cleanup (limpieza con regex) → ia_extractor (comunicación con Gemini) → json_to_word (renderizado docxtpl). Cada pieza puede evolucionar por separado.' },
+        { c: 'json_schema/', s: 'El contrato de datos', d: 'Esquemas JSON versionados que definen exactamente qué estructura debe devolver el LLM: campos, tipos y anidamiento de experiencia, educación y habilidades. Es la frontera formal entre el mundo probabilístico (la IA) y el determinista (el documento).' },
+        { c: 'word_model/', s: 'Plantillas corporativas', d: 'Plantillas .docx con placeholders de docxtpl. La identidad visual vive aquí, fuera del código: cambiar la imagen corporativa es reemplazar un archivo, sin tocar una línea de Python.' }
     ];
 
     var modulesEl = document.getElementById('modules');
@@ -463,7 +587,10 @@
         q.addEventListener('click', function () {
             var item = q.parentElement;
             var wasOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item.open').forEach(function (o) { o.classList.remove('open'); });
+            document.querySelectorAll('.faq-item.open').forEach(function (o) {
+                o.classList.remove('open');
+                o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            });
             if (!wasOpen) item.classList.add('open');
             q.setAttribute('aria-expanded', String(!wasOpen));
         });
