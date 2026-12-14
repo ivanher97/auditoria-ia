@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: https://ivanher97.github.io/auditoria-ia/sitemap.xml

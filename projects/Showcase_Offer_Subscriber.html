@@ -3,333 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../assets/img/logo_small.png">
-<title>ETHIC AI | Offer Subscriber</title>
-<meta name="description" content="Offer Subscriber: ETL de ofertas de empleo con arquitectura hexagonal, deduplicación en tres capas y enriquecimiento con IA.">
-<style>
-    :root {
-        --bg: #0a0a0f;
-        --surface: rgba(25, 25, 35, 0.6);
-        --surface-2: rgba(35, 35, 48, 0.75);
-        --ink: #f0f0f5;
-        --ink-2: #a0a0b0;
-        --ink-3: rgba(160, 160, 176, 0.65);
-        --accent: #00f0ff;
-        --accent-secondary: #7000ff;
-        --accent-tertiary: #ff0055;
-        --accent-soft: rgba(0, 240, 255, 0.12);
-        --accent-line: rgba(0, 240, 255, 0.4);
-        --border: rgba(255, 255, 255, 0.08);
-        --radius: 16px;
-        --ok: #34d399;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-        font-family: 'Inter', "Segoe UI", -apple-system, Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--ink);
-        line-height: 1.65;
-        position: relative;
-        overflow-x: hidden;
-    }
-    body::before, body::after {
-        content: ''; position: fixed; border-radius: 50%;
-        filter: blur(100px); z-index: -1; pointer-events: none;
-        animation: floatOrb 20s infinite ease-in-out alternate;
-    }
-    body::before {
-        width: 42vw; height: 42vw; top: -14%; left: -12%;
-        background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
-        opacity: 0.32;
-    }
-    body::after {
-        width: 34vw; height: 34vw; bottom: 4%; right: -10%;
-        background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
-        opacity: 0.2; animation-delay: -5s;
-    }
-    @keyframes floatOrb {
-        0% { transform: translate(0, 0) scale(1); }
-        100% { transform: translate(4%, 8%) scale(1.1); }
-    }
-    h1, h2, h3, .brand, .tile .value, .kicker, .step .t { font-family: 'Outfit', sans-serif; }
-    .tile, .card, .panel, .step, .step-detail, .faq-item, .estado, .key-row, .seg { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
-
-    .topbar {
-        position: sticky; top: 0; z-index: 50;
-        background: rgba(10, 10, 15, 0.8);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--border);
-    }
-    .topbar .wrap {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 1rem; padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: wrap;
-    }
-    .brand { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 0.6rem; }
-    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../assets/img/logo.png') no-repeat center / cover; }
-    .brand .v { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 0.1rem 0.55rem; border-radius: 999px; }
-    .seg { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem; gap: 0.25rem; }
-    .seg button {
-        font: inherit; font-size: 0.88rem; font-weight: 600;
-        color: var(--ink-2); background: transparent; border: 0;
-        padding: 0.45rem 1.1rem; border-radius: 999px; cursor: pointer;
-        transition: background 0.2s, color 0.2s;
-    }
-    .seg button:hover { color: var(--ink); }
-    .seg button.active { background: var(--accent); color: var(--bg); }
-
-    header.hero { text-align: center; padding: 4.5rem 0 3rem; }
-    .kicker { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-    h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
-    h1 .grad { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .pitch { font-size: 1.15rem; color: var(--ink); max-width: 680px; margin: 0 auto; }
-
-    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2.6rem 0 0; }
-    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.25rem; text-align: left; }
-    .tile .label { font-size: 0.8rem; color: var(--ink-3); margin-bottom: 0.25rem; }
-    .tile .value { font-size: 1.9rem; font-weight: 650; color: var(--ink); line-height: 1.15; }
-    .tile .note { font-size: 0.8rem; color: var(--ink-2); margin-top: 0.2rem; }
-
-    section { padding: 2.4rem 0; }
-    h2 { font-size: 1.6rem; font-weight: 750; margin-bottom: 0.4rem; letter-spacing: -0.3px; }
-    .sub { color: var(--ink-2); margin-bottom: 1.6rem; max-width: 720px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; transition: border-color 0.25s, transform 0.25s; }
-    .card:hover { border-color: var(--accent-line); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0, 240, 255, 0.1); }
-    .card .ico { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
-    .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .card p { font-size: 0.92rem; color: var(--ink-2); }
-
-    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
-    .panel.trouble { border-left: 3px solid var(--accent-tertiary); }
-    .panel.fix { border-left: 3px solid var(--ok); }
-    .panel h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
-    .panel p, .panel li { color: var(--ink-2); font-size: 0.95rem; }
-    .panel ul { padding-left: 1.1rem; margin-top: 0.5rem; }
-    .panel li { margin-bottom: 0.35rem; }
-
-    .steps { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .step {
-        flex: 1 1 150px; font: inherit; text-align: left; cursor: pointer;
-        background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-        padding: 0.9rem 1rem; color: var(--ink-2); transition: all 0.2s;
-    }
-    .step .n {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: 0.8rem; font-weight: 700;
-        background: var(--surface-2); color: var(--ink-2); margin-bottom: 0.45rem;
-    }
-    .step .t { display: block; font-weight: 650; font-size: 0.92rem; color: var(--ink); }
-    .step:hover { border-color: var(--accent-line); }
-    .step.active { border-color: var(--accent); background: var(--accent-soft); }
-    .step.active .n { background: var(--accent); color: var(--bg); }
-    .step-detail { background: var(--surface); border: 1px solid var(--accent-line); border-radius: var(--radius); padding: 1.5rem 1.7rem; min-height: 7.5rem; }
-    .step-detail h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--accent); }
-    .step-detail p { color: var(--ink-2); font-size: 0.97rem; }
-    .hint { font-size: 0.8rem; color: var(--ink-3); margin-top: 0.6rem; }
-
-    .faq { display: grid; gap: 0.6rem; }
-    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .faq-q {
-        width: 100%; font: inherit; font-weight: 650; font-size: 0.97rem; color: var(--ink);
-        background: transparent; border: 0; text-align: left; cursor: pointer;
-        padding: 1rem 1.3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    }
-    .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--accent); transition: transform 0.25s; flex-shrink: 0; }
-    .faq-item.open .faq-q::after { transform: rotate(45deg); }
-    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-    .faq-item.open .faq-a { max-height: 240px; }
-    .faq-a p { padding: 0 1.3rem 1.1rem; color: var(--ink-2); font-size: 0.93rem; }
-
-    /* ── Diagrama hexagonal ───────────────────────────────────── */
-    .arch-wrap { overflow-x: auto; margin-bottom: 1rem; border-radius: var(--radius); }
-    .arch-wrap svg { display: block; min-width: 700px; width: 100%; height: auto; }
-    .arch-hex, .arch-node { cursor: pointer; }
-    .arch-hex polygon { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: all 0.2s; }
-    .arch-hex:hover polygon { stroke: var(--accent-line); }
-    .arch-hex.on polygon { stroke: var(--accent); fill: var(--accent-soft); }
-    .arch-node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: all 0.2s; }
-    .arch-node:hover rect { stroke: var(--accent-line); }
-    .arch-node.on rect { stroke: var(--accent); fill: var(--accent-soft); }
-    .arch-line { stroke: var(--border); stroke-width: 1.5; }
-    .arch-port { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
-    svg text { font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif; }
-    .t-name { fill: var(--ink); font-size: 13px; font-weight: 600; }
-    .t-sub { fill: var(--ink-2); font-size: 10.5px; }
-    .t-side { fill: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
-
-    /* Capas de dedup */
-    .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .layer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; position: relative; }
-    .layer .num { position: absolute; top: 1.1rem; right: 1.3rem; font-size: 1.6rem; font-weight: 800; color: var(--surface-2); }
-    .layer h3 { font-size: 1rem; margin-bottom: 0.35rem; }
-    .layer p { font-size: 0.9rem; color: var(--ink-2); }
-    .layer.future { border-style: dashed; }
-    .layer .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 0.1rem 0.5rem; margin-bottom: 0.5rem; }
-
-    .decision { border-left: 3px solid var(--accent); }
-    .decision .why { color: var(--accent); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-    .chip { font-size: 0.85rem; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.85rem; }
-    .chip b { color: var(--ink); font-weight: 600; }
-
-    .estado { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
-    .estado h3 { margin-bottom: 0.6rem; }
-    .estado p { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.5rem; }
-
-    body[data-view="hr"] .only-pm { display: none; }
-    body[data-view="pm"] .only-hr { display: none; }
-
-    footer { border-top: 1px solid var(--border); margin-top: 3rem; padding: 2.2rem 0 2.6rem; text-align: center; }
-    footer .sig { font-weight: 700; font-size: 1.05rem; }
-    footer .role { color: var(--ink-2); font-size: 0.9rem; }
-    footer .conf { color: var(--ink-3); font-size: 0.8rem; margin-top: 0.9rem; max-width: 560px; margin-left: auto; margin-right: auto; }
-
-    @media (max-width: 860px) {
-        .tiles { grid-template-columns: repeat(2, 1fr); }
-        .duo { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-        .tiles { grid-template-columns: 1fr; }
-        header.hero { padding-top: 3rem; }
-    }
-
-    /* ── Componentes comunes (ROI, tablas, historias) ─────────── */
-    :root { --violet-ink: #a970ff; --warn: #facc15; }
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-    table.data { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    .data th, .data td { padding: 0.75rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-    .data th { font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); background: rgba(255, 255, 255, 0.02); }
-    .data td { color: var(--ink-2); }
-    .data td:first-child { color: var(--ink); }
-    .data tr:last-child td { border-bottom: 0; }
-    .data tr.hl td { background: var(--accent-soft); color: var(--ink); font-weight: 650; }
-    .data tr.hl td:nth-child(2) { color: var(--accent); }
-    .data .o { text-align: center; white-space: nowrap; }
-    .data td b { color: var(--ink); }
-    code { font-family: Consolas, "Cascadia Code", monospace; font-size: 0.86em; color: var(--ink); background: var(--surface-2); padding: 0.05rem 0.35rem; border-radius: 5px; }
-    .module code { background: transparent; padding: 0; }
-    .legend { font-size: 0.85rem; color: var(--ink-3); margin-bottom: 1rem; max-width: 800px; }
-    .legend b { color: var(--ink-2); }
-    .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
-    .notes .panel h3 { font-size: 0.98rem; }
-    .panel.info { border-left: 3px solid var(--accent); }
-    .panel.extra { border-left: 3px solid var(--violet-ink); }
-
-    .callout {
-        background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--violet-ink);
-        border-radius: var(--radius); padding: 1.6rem 1.8rem;
-        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    }
-    .callout .why { color: var(--violet-ink); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
-    .callout h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
-    .callout p, .callout li { color: var(--ink-2); font-size: 0.95rem; }
-    .callout p { margin-bottom: 0.7rem; }
-    .callout p:last-child { margin-bottom: 0; }
-    .callout ol, .callout ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
-    .callout li { margin-bottom: 0.4rem; }
-    .callout b { color: var(--ink); }
-    .callout .lesson { color: var(--ink); font-weight: 650; }
-
-    .estado ol, .estado ul { padding-left: 1.2rem; margin: 0.4rem 0 0.6rem; }
-    .estado li { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.4rem; }
-    .estado h4 { font-family: 'Outfit', sans-serif; font-size: 1rem; margin: 1rem 0 0.3rem; }
-    .stack-gap { margin-top: 1rem; }
-
-    .faq-a ul, .faq-a ol { padding: 0 1.3rem 0.9rem 2.5rem; color: var(--ink-2); font-size: 0.93rem; }
-    .faq-a li { margin-bottom: 0.3rem; }
-    .faq-a .table-wrap { margin: 0 1.3rem 1.1rem; }
-    .faq-a .data { font-size: 0.86rem; }
-    .faq-item.open .faq-a.long { max-height: 2200px; }
-    .faq-q .tagnum { color: var(--accent); font-family: 'Outfit', sans-serif; margin-right: 0.6rem; }
-
-    /* ── Comparativa de pipelines (v1 / v2) ── */
-    .flows { display: grid; gap: 0.8rem; margin-bottom: 1rem; }
-    .flow-row {
-        display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center;
-        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem;
-        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    }
-    .flow-row.old { border-left: 3px solid var(--accent-tertiary); }
-    .flow-row.new { border-left: 3px solid var(--ok); }
-    .flow-row .lbl b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.05rem; }
-    .flow-row .lbl span { font-size: 0.8rem; color: var(--ink-2); }
-    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-    .flow .node { font-size: 0.85rem; padding: 0.35rem 0.75rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); }
-    .flow-row.old .node { border-color: rgba(255, 0, 85, 0.4); }
-    .flow-row.new .node { border-color: rgba(52, 211, 153, 0.45); }
-    .flow .node.gate { border-style: dashed; }
-    .flow .arr { color: var(--ink-3); font-size: 0.9rem; }
-    .flow .loop { font-size: 0.78rem; color: var(--accent-tertiary); }
-    @media (max-width: 640px) { .flow-row { grid-template-columns: 1fr; } }
-
-    .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.45rem; vertical-align: middle; }
-    /* ── Aviso de confidencialidad y autoría ─────────────────── */
-    .notice {
-        display: flex; align-items: flex-start; gap: 0.9rem; text-align: left;
-        max-width: 760px; margin: 0 auto 2.2rem; padding: 0.95rem 1.25rem;
-        background: #2b2b33; border: 1.5px solid #facc15; border-radius: 12px;
-        color: #ffffff; font-size: 0.92rem; line-height: 1.55;
-        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.08);
-    }
-    .notice svg { flex-shrink: 0; width: 28px; height: 28px; margin-top: 0.05rem; }
-    .notice strong { display: block; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 0.15rem; }
-    .notice p { color: #ffffff; margin: 0; }
-    .author {
-        display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.5rem;
-        margin-top: 1.4rem; padding: 0.5rem 1.1rem; border-radius: 999px;
-        background: var(--accent-soft); border: 1px solid var(--accent-line);
-        font-size: 0.88rem; color: var(--ink);
-    }
-    .author b { color: var(--accent); font-weight: 650; }
-    /* ── ROI destacado (primero en la vista general) ─────────── */
-    main.wrap { display: flex; flex-direction: column; }
-    body[data-view="hr"] section.roi { order: -1; }
-    .roi-hero {
-        display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem;
-        margin: 0.4rem 0 1.2rem; padding: 1.3rem 1.6rem;
-        background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(112, 0, 255, 0.14));
-        border: 1px solid var(--accent-line); border-radius: var(--radius);
-    }
-    .roi-hero .big {
-        font-family: 'Outfit', sans-serif; font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; line-height: 1.1;
-        background: linear-gradient(135deg, var(--accent), var(--violet-ink));
-        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .roi-hero .cap { color: var(--ink); font-weight: 650; font-size: 1.05rem; }
-    .roi-hero .basis { flex-basis: 100%; color: var(--ink-2); font-size: 0.92rem; }
-</style>
+<title>Ofertas de empleo en un Excel limpio cada mañana: 170–355 h/año — Iván Herrero</title>
+<meta name="description" content="Caso real: las ofertas de empleo de cinco portales, sin duplicados y enriquecidas con IA en un único Excel. De 50–100 minutos diarios a unos 3 minutos.">
+<link rel="canonical" href="https://ivanher97.github.io/auditoria-ia/projects/Showcase_Offer_Subscriber.html">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Ethic AI · Iván Herrero">
+<meta property="og:title" content="Ofertas de empleo en un Excel limpio cada mañana: 170–355 h/año — Iván Herrero">
+<meta property="og:description" content="Caso real: las ofertas de empleo de cinco portales, sin duplicados y enriquecidas con IA en un único Excel. De 50–100 minutos diarios a unos 3 minutos.">
+<meta property="og:url" content="https://ivanher97.github.io/auditoria-ia/projects/Showcase_Offer_Subscriber.html">
+<meta property="og:image" content="https://ivanher97.github.io/auditoria-ia/assets/img/og/og-offer-subscriber.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ofertas de empleo en un Excel limpio cada mañana: 170–355 h/año — Iván Herrero">
+<meta name="twitter:description" content="Caso real: las ofertas de empleo de cinco portales, sin duplicados y enriquecidas con IA en un único Excel. De 50–100 minutos diarios a unos 3 minutos.">
+<meta name="twitter:image" content="https://ivanher97.github.io/auditoria-ia/assets/img/og/og-offer-subscriber.png">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="../assets/css/showcase.css?v=4">
 </head>
 <body data-view="hr">
 
-<nav class="topbar">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<nav class="topbar" aria-label="Navegación del caso">
     <div class="wrap">
-        <div class="brand">Offer Subscriber <span class="v">V1.0</span><span class="brand-logo" role="img" aria-label="Logo IA &amp; Automatizaciones"></span></div>
+        <div class="topbar-left">
+            <a href="../index.html" class="brand" aria-label="Ethic AI, página principal"><img src="../assets/img/isotipo.png" alt="" width="32" height="32"><span>Ethic AI</span></a>
+            <a href="../index.html#proyectos" class="back-link"><svg class="icon" data-icon="arrow-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Todos los casos</a>
+        </div>
         <div class="seg" role="tablist" aria-label="Nivel de detalle">
-            <button type="button" data-view-btn="hr" class="active" role="tab" aria-selected="true">👥 Visión general</button>
-            <button type="button" data-view-btn="pm" role="tab" aria-selected="false">⚙️ Visión técnica</button>
+            <button type="button" data-view-btn="hr" class="active" role="tab" aria-selected="true"><svg class="icon" data-icon="users" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Visión general</button>
+            <button type="button" data-view-btn="pm" role="tab" aria-selected="false"><svg class="icon" data-icon="settings" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Visión técnica</button>
         </div>
     </div>
 </nav>
 
-<header class="hero">
+<header class="hero theme-dark">
     <div class="wrap">
         <div class="notice" role="note">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5Z" fill="#facc15" stroke="#facc15" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#1a1a1f" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#1a1a1f"/></svg>
             <div><strong>Código confidencial</strong><p>El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p></div>
         </div>
-        <span class="kicker">ETL de ofertas de empleo · arquitectura hexagonal</span>
+        <div class="hero-meta"><span class="product">Offer Subscriber</span><span class="status">V1.0</span></div>
+        <p class="kicker">ETL de ofertas de empleo · arquitectura hexagonal</p>
         <h1><span class="grad">Todas las ofertas de empleo,<br>en un Excel limpio cada mañana</span></h1>
         <p class="pitch">Cada mañana la aplicación se abre sola y, con un clic, consolida todas las ofertas relevantes en un único Excel. Recoge las alertas de correo de Indeed e InfoJobs y los listados web de otros tres portales, elimina los duplicados y añade una capa de IA que clasifica cada oferta, deduce la empresa y detecta la misma oferta publicada en portales distintos.</p>
-        <div class="author"><b>👤 Diseño, arquitectura y desarrollo:</b> Iván Herrero Galván</div>
+        <div class="author"><b><svg class="icon" data-icon="user" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Diseño, arquitectura y desarrollo:</b> Iván Herrero Galván</div>
 
-        <div class="tiles">
+        <div class="tiles only-hr" aria-label="Cifras de negocio">
+            <div class="tile"><div class="label">Horas liberadas al año</div><div class="value">170–355 h</div><div class="note">Capacidad para otras tareas</div></div>
+            <div class="tile"><div class="label">Antes, a mano</div><div class="value">50–100 min</div><div class="note">Cada día, ~100 ofertas</div></div>
+            <div class="tile"><div class="label">Ahora</div><div class="value">~3 min</div><div class="note">Al día, con un clic</div></div>
+            <div class="tile"><div class="label">Coste de operación</div><div class="value">0 €</div><div class="note">Sin licencias; IA en capa gratuita</div></div>
+        </div>
+
+        <div class="tiles only-pm" aria-label="Cifras técnicas">
             <div class="tile"><div class="label">Tests automatizados</div><div class="value">161</div><div class="note">Unitarios + integración</div></div>
             <div class="tile"><div class="label">Errores de tipado (mypy --strict)</div><div class="value">0</div><div class="note">En el código de producción</div></div>
             <div class="tile"><div class="label">Capas de deduplicación</div><div class="value">3</div><div class="note">Exacta, difusa y cross-portal con IA</div></div>
@@ -338,7 +73,7 @@
     </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="contenido">
 
     <!-- ══════════ VISIÓN GENERAL (RRHH) ══════════ -->
     <section class="only-hr">
@@ -346,7 +81,7 @@
         <p class="sub">Seguir el mercado laboral significa revisar cada día decenas de alertas de correo, más los portales web, con las mismas ofertas repetidas por todas partes.</p>
         <div class="duo">
             <div class="panel trouble">
-                <h3>😓 Antes</h3>
+                <h3><svg class="icon" data-icon="circle-x" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>Antes</h3>
                 <ul>
                     <li>Abrir una a una las alertas de correo de cada portal.</li>
                     <li>Repasar además los listados web por si algo no llegó por correo.</li>
@@ -355,7 +90,7 @@
                 </ul>
             </div>
             <div class="panel fix">
-                <h3>✨ Ahora</h3>
+                <h3><svg class="icon" data-icon="circle-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Ahora</h3>
                 <ul>
                     <li>A las 08:00 la aplicación se abre sola; un clic lanza la recogida.</li>
                     <li>Unas 100 ofertas en un par de minutos, más unos 30 segundos de IA.</li>
@@ -369,11 +104,32 @@
     <section class="only-hr">
         <h2>Lo que aporta</h2>
         <div class="cards">
-            <div class="card"><span class="ico">⏰</span><h3>Lista cada mañana</h3><p>No hay que acordarse de nada: la propia aplicación se programa en Windows para abrirse cada día a las 08:00. Un clic, y en unos minutos el Excel está al día.</p></div>
-            <div class="card"><span class="ico">🧹</span><h3>Sin duplicados</h3><p>Reconoce la misma oferta aunque llegue por dos vías o se republique con pequeños cambios, y solo guarda una.</p></div>
-            <div class="card"><span class="ico">🔐</span><h3>Acceso seguro al correo</h3><p>Se conecta al buzón con la autorización oficial de Microsoft, con permiso de solo lectura. Nunca pide tu contraseña y el acceso se puede revocar cuando quieras.</p></div>
-            <div class="card"><span class="ico">✨</span><h3>Enriquecimiento con IA</h3><p>Clasifica cada oferta por tipo de puesto, deduce la empresa y avisa cuando la misma oferta aparece en dos portales. <b>La IA sugiere; la persona decide.</b></p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="alarm-clock" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></svg></span><h3>Lista cada mañana</h3><p>No hay que acordarse de nada: la propia aplicación se programa en Windows para abrirse cada día a las 08:00. Un clic, y en unos minutos el Excel está al día.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="eraser" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></span><h3>Sin duplicados</h3><p>Reconoce la misma oferta aunque llegue por dos vías o se republique con pequeños cambios, y solo guarda una.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="lock-keyhole" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg></span><h3>Acceso seguro al correo</h3><p>Se conecta al buzón con la autorización oficial de Microsoft, con permiso de solo lectura. Nunca pide tu contraseña y el acceso se puede revocar cuando quieras.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="sparkles" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><h3>Enriquecimiento con IA</h3><p>Clasifica cada oferta por tipo de puesto, deduce la empresa y avisa cuando la misma oferta aparece en dos portales. <b>La IA sugiere; la persona decide.</b></p></div>
         </div>
+    </section>
+
+
+    <!-- ══════════ ASÍ SE VE (vista general) ══════════
+         Pendiente (material de Iván): capturas anonimizadas o un GIF de 10 s.
+         Para activarla, quitar el atributo hidden y añadir una o dos figuras:
+         <figure class="window"><img src="../assets/img/casos/CASO-1.webp" width="1280" height="800" loading="lazy" alt="Descripción"><figcaption>Qué se ve</figcaption></figure>
+    -->
+    <section class="only-hr" id="asi-se-ve" hidden>
+        <h2>Así se ve</h2>
+        <p class="sub">Capturas reales de la aplicación, con los datos difuminados.</p>
+        <div class="shots"></div>
+    </section>
+
+    <!-- ══════════ PIPELINE (compartido, con doble lectura) ══════════ -->
+    <section>
+        <h2>Cómo funciona, paso a paso</h2>
+        <p class="sub">Haz clic en cada paso para ver el detalle. La explicación cambia según la vista elegida arriba (general o técnica).</p>
+        <div class="steps" id="steps"></div>
+        <div class="step-detail" id="stepDetail"></div>
+        <p class="hint"><svg class="icon" data-icon="lightbulb" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
     </section>
 
     <section class="only-hr">
@@ -402,38 +158,32 @@
         </div>
     </section>
 
-    <!-- ══════════ PIPELINE (compartido, con doble lectura) ══════════ -->
-    <section>
-        <h2>Cómo funciona, paso a paso</h2>
-        <p class="sub">Haz clic en cada paso para ver el detalle. La explicación cambia según la vista elegida arriba (general o técnica).</p>
-        <div class="steps" id="steps"></div>
-        <div class="step-detail" id="stepDetail"></div>
-        <p class="hint">💡 Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
-    </section>
-
     <!-- ══════════ ROI (compartido: primero en la vista general) ══════════ -->
     <section class="roi">
         <h2>Retorno de la inversión</h2>
         <div class="roi-hero"><span class="big">170–355 h</span><span class="cap">liberadas al año para otras tareas</span><span class="basis">~100 ofertas al día: de 50–100 minutos a mano a unos 3 minutos con la herramienta.</span></div>
-        <p class="legend"><b>Supuestos comunes a todos los casos:</b> 220 días laborables al año. Las horas son <b>capacidad liberada</b> para otras tareas, no un ahorro de caja. Origen de cada cifra: 📏 medido · 🗣️ dato del equipo usuario · 🧮 estimación propia.</p>
+        <p class="legend"><b>Supuestos comunes a todos los casos:</b> 220 días laborables al año. Las horas son <b>capacidad liberada</b> para otras tareas, no un ahorro de caja. Origen de cada cifra: <svg class="icon" data-icon="ruler" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg> medido · <svg class="icon" data-icon="message-circle" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> dato del equipo usuario · <svg class="icon" data-icon="calculator" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg> estimación propia.</p>
         <p class="sub">Antes de esta herramienta, la recogida la hacía un robot de <b>UiPath</b>. Cuando la plataforma dejó de ser gratuita, esa automatización se cayó: la alternativa era volver a hacerlo a mano o pagar licencias.</p>
         <div class="table-wrap">
             <table class="data">
                 <thead><tr><th>Concepto</th><th>Valor</th><th class="o">Origen</th></tr></thead>
                 <tbody>
-                    <tr><td>Volumen</td><td>~100 ofertas/día, 1 ejecución diaria</td><td class="o">🗣️</td></tr>
-                    <tr><td>Fuentes</td><td>alertas de correo de 2 portales + sitemaps de otros 3</td><td class="o">📏</td></tr>
-                    <tr><td>Tiempo con la herramienta</td><td>~3 min/día (2 min de recogida + 30 s de IA + un clic)</td><td class="o">🗣️</td></tr>
-                    <tr><td>Tiempo manual equivalente</td><td>30–60 s por oferta → 50–100 min/día</td><td class="o">🧮</td></tr>
-                    <tr class="hl"><td>Horas liberadas al año</td><td>170–355 h</td><td class="o">🧮</td></tr>
-                    <tr><td>Coste de operación</td><td>0 €: sin licencias y API de Gemini en capa gratuita</td><td class="o">📏</td></tr>
+                    <tr><td>Volumen</td><td>~100 ofertas/día, 1 ejecución diaria</td><td class="o"><svg class="icon origin" data-icon="message-circle" aria-label="Dato del equipo usuario" role="img" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></td></tr>
+                    <tr><td>Fuentes</td><td>alertas de correo de 2 portales + sitemaps de otros 3</td><td class="o"><svg class="icon origin" data-icon="ruler" aria-label="Medido" role="img" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></td></tr>
+                    <tr><td>Tiempo con la herramienta</td><td>~3 min/día (2 min de recogida + 30 s de IA + un clic)</td><td class="o"><svg class="icon origin" data-icon="message-circle" aria-label="Dato del equipo usuario" role="img" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></td></tr>
+                    <tr><td>Tiempo manual equivalente</td><td>30–60 s por oferta → 50–100 min/día</td><td class="o"><svg class="icon origin" data-icon="calculator" aria-label="Estimación propia" role="img" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></td></tr>
+                    <tr class="hl"><td>Horas liberadas al año</td><td>170–355 h</td><td class="o"><svg class="icon origin" data-icon="calculator" aria-label="Estimación propia" role="img" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></td></tr>
+                    <tr><td>Coste de operación</td><td>0 €: sin licencias y API de Gemini en capa gratuita</td><td class="o"><svg class="icon origin" data-icon="ruler" aria-label="Medido" role="img" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></td></tr>
                 </tbody>
             </table>
         </div>
-        <div class="notes">
-            <div class="panel info"><h3>Cómo se estima el tiempo manual</h3><p>Abrir la alerta o el listado, copiar unos seis campos (puesto, empresa, ubicación, enlace, fecha y fuente), comprobar que la oferta no esté ya en el Excel y asignarle un tipo de puesto. Medio minuto es el mínimo realista; un minuto, lo habitual cuando hay que deducir la empresa o detectar un duplicado entre portales.</p></div>
-            <div class="panel extra"><h3>Lo que no entra en la cifra</h3><p>El coste de las licencias de UiPath que no se han tenido que pagar, y la calidad del dato (deduplicación en tres capas y clasificación homogénea), que a mano dependería de quién y cuándo haga la tarea.</p></div>
-        </div>
+        <details class="roi-method">
+            <summary>Cómo se ha calculado y qué no entra en la cifra</summary>
+            <div class="notes">
+                <div class="panel info"><h3>Cómo se estima el tiempo manual</h3><p>Abrir la alerta o el listado, copiar unos seis campos (puesto, empresa, ubicación, enlace, fecha y fuente), comprobar que la oferta no esté ya en el Excel y asignarle un tipo de puesto. Medio minuto es el mínimo realista; un minuto, lo habitual cuando hay que deducir la empresa o detectar un duplicado entre portales.</p></div>
+                <div class="panel extra"><h3>Lo que no entra en la cifra</h3><p>El coste de las licencias de UiPath que no se han tenido que pagar, y la calidad del dato (deduplicación en tres capas y clasificación homogénea), que a mano dependería de quién y cuándo haga la tarea.</p></div>
+            </div>
+        </details>
     </section>
 
     <!-- ══════════ VISIÓN TÉCNICA (PM) ══════════ -->
@@ -480,34 +230,34 @@
                 <!-- Adaptadores conductores (izquierda) -->
                 <g class="arch-node" data-arch="gui" tabindex="0" role="button" aria-label="Interfaz gráfica">
                     <rect x="20" y="125" width="180" height="60" rx="12"/>
-                    <text class="t-name" x="110" y="151" text-anchor="middle">🖥️ GUI de escritorio</text>
+                    <text class="t-name" x="110" y="151" text-anchor="middle">GUI de escritorio</text>
                     <text class="t-sub" x="110" y="168" text-anchor="middle">CustomTkinter · un clic</text>
                 </g>
                 <g class="arch-node" data-arch="scheduler" tabindex="0" role="button" aria-label="Programador de tareas">
                     <rect x="20" y="285" width="180" height="60" rx="12"/>
-                    <text class="t-name" x="110" y="311" text-anchor="middle">⏰ Task Scheduler</text>
+                    <text class="t-name" x="110" y="311" text-anchor="middle">Task Scheduler</text>
                     <text class="t-sub" x="110" y="328" text-anchor="middle">autoregistro · diario 08:00</text>
                 </g>
 
                 <!-- Adaptadores conducidos (derecha) -->
                 <g class="arch-node" data-arch="outlook" tabindex="0" role="button" aria-label="Adaptador Outlook">
                     <rect x="560" y="55" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="650" y="80" text-anchor="middle">📬 Outlook / Graph</text>
+                    <text class="t-name" x="650" y="80" text-anchor="middle">Outlook / Graph</text>
                     <text class="t-sub" x="650" y="97" text-anchor="middle">OAuth2 · parsers por remitente</text>
                 </g>
                 <g class="arch-node" data-arch="sitemap" tabindex="0" role="button" aria-label="Adaptador de sitemaps">
                     <rect x="560" y="155" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="650" y="180" text-anchor="middle">🗺️ Sitemaps XML</text>
+                    <text class="t-name" x="650" y="180" text-anchor="middle">Sitemaps XML</text>
                     <text class="t-sub" x="650" y="197" text-anchor="middle">requests + lxml · filtros</text>
                 </g>
                 <g class="arch-node" data-arch="excel" tabindex="0" role="button" aria-label="Adaptador de almacenamiento Excel">
                     <rect x="560" y="255" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="650" y="280" text-anchor="middle">📊 Excel (storage)</text>
+                    <text class="t-name" x="650" y="280" text-anchor="middle">Excel (storage)</text>
                     <text class="t-sub" x="650" y="297" text-anchor="middle">openpyxl · datastore local</text>
                 </g>
                 <g class="arch-node" data-arch="gemini" tabindex="0" role="button" aria-label="Adaptador de IA Gemini">
                     <rect x="560" y="355" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="650" y="380" text-anchor="middle">✨ Gemini (IA)</text>
+                    <text class="t-name" x="650" y="380" text-anchor="middle">Gemini (IA)</text>
                     <text class="t-sub" x="650" y="397" text-anchor="middle">google-genai · lotes configurables</text>
                 </g>
             </svg>
@@ -554,9 +304,9 @@
     <section class="only-pm">
         <h2>Calidad de ingeniería</h2>
         <div class="cards">
-            <div class="card"><span class="ico">🧪</span><h3>161 tests, dos niveles</h3><p>Suite de pytest con tests unitarios e integración (adaptadores de Outlook, sitemaps, Excel, Gemini y flujo de extremo a extremo), con fixtures dedicadas.</p></div>
-            <div class="card"><span class="ico">🛡️</span><h3>Tipado estático estricto</h3><p><code>mypy --strict</code> a 0 errores en el código de producción. Una categoría entera de bugs (tipos, nulos, firmas) se detecta antes de ejecutar nada.</p></div>
-            <div class="card"><span class="ico">📐</span><h3>Modelado con Pydantic v2</h3><p>Entidades y configuración validadas en tiempo de ejecución: los datos malformados fallan en la frontera del sistema, no en mitad del pipeline.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="flask-conical" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span><h3>161 tests, dos niveles</h3><p>Suite de pytest con tests unitarios e integración (adaptadores de Outlook, sitemaps, Excel, Gemini y flujo de extremo a extremo), con fixtures dedicadas.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="shield-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Tipado estático estricto</h3><p><code>mypy --strict</code> a 0 errores en el código de producción. Una categoría entera de bugs (tipos, nulos, firmas) se detecta antes de ejecutar nada.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="drafting-compass" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg></span><h3>Modelado con Pydantic v2</h3><p>Entidades y configuración validadas en tiempo de ejecución: los datos malformados fallan en la frontera del sistema, no en mitad del pipeline.</p></div>
         </div>
     </section>
 
@@ -582,37 +332,50 @@
         <div class="estado">
             <h3>En producción · roadmap de IA completado (7/7 fases)</h3>
             <p>Validado con datos reales en el <code>.exe</code> empaquetado. Es el proyecto técnicamente más ambicioso del portfolio y el que marca el estándar de calidad: arquitectura hexagonal real, suite amplia de tests y tipado estricto.</p>
-            <p>El enriquecimiento está disponible como acción manual desde la GUI y encadenado automáticamente tras cada ETL mediante configuración. Su diseño sirvió después de base a <a href="Showcase_Licitaciones_Subscriber.html" style="color: var(--accent);">Licitaciones Subscriber</a>, que nació por copia y poda de este proyecto.</p>
+            <p>El enriquecimiento está disponible como acción manual desde la GUI y encadenado automáticamente tras cada ETL mediante configuración. Su diseño sirvió después de base a <a href="Showcase_Licitaciones_Subscriber.html">Licitaciones Subscriber</a>, que nació por copia y poda de este proyecto.</p>
+        </div>
+    </section>
+
+    <!-- ══════════ LLAMADA FINAL (ambas vistas) ══════════ -->
+    <section class="cta-final" aria-labelledby="cta-title">
+        <div class="cta-box theme-dark">
+            <h2 id="cta-title">¿Tu equipo tiene un proceso parecido?</h2>
+            <p>En un diagnóstico gratuito de 15 minutos te digo con honestidad si se puede automatizar, cuánto tiempo liberarías y si de verdad hace falta IA.</p>
+            <div class="cta-actions">
+                <a href="../index.html#contacto" data-booking class="btn btn-primary" data-track="Reservar" data-track-location="showcase-final"><svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Reservar diagnóstico gratis</a>
+                <a href="../index.html#proyectos" class="btn btn-secondary">Ver otros casos</a>
+            </div>
         </div>
     </section>
 
 </main>
 
-<footer>
+<footer class="site-footer">
     <div class="wrap">
-        <div class="sig">Iván Herrero Galván</div>
-        <div class="role">Applied AI Engineer</div>
+        <nav class="case-nav" id="caseNav" aria-label="Otros casos"></nav>
+        <div class="footer-grid">
+            <div>
+                <div class="sig">Iván Herrero Galván</div>
+                <div class="role">Applied AI Engineer</div>
+            </div>
+            <nav aria-label="Legal">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../legal/aviso-legal.html">Aviso legal</a></li>
+                    <li><a href="../legal/privacidad.html">Privacidad</a></li>
+                    <li><a href="../legal/cookies.html">Cookies</a></li>
+                </ul>
+            </nav>
+        </div>
     </div>
 </footer>
 
+<a href="../index.html#contacto" data-booking class="btn btn-primary sticky-cta" data-track="Reservar" data-track-location="showcase-movil" aria-hidden="true" tabindex="-1"><svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Reservar diagnóstico gratis</a>
+
 <script>
-(function () {
-    'use strict';
-
-    var viewBtns = document.querySelectorAll('[data-view-btn]');
-    viewBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            document.body.dataset.view = btn.dataset.viewBtn;
-            viewBtns.forEach(function (b) {
-                b.classList.toggle('active', b === btn);
-                b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-            });
-            renderStepDetail();
-        });
-    });
-
-    /* ── Pipeline ── */
-    var STEPS = [
+/* Datos del caso: el comportamiento está en assets/js/showcase.js */
+window.SHOWCASE = {
+    steps: [
         {
             t: 'Se abre sola, un clic',
             hr: 'Cada mañana a las 08:00 la aplicación se abre sola, sin que nadie tenga que acordarse: ella misma se programó en Windows en su primer arranque. La persona responsable pulsa un botón y empieza la recogida.',
@@ -638,35 +401,8 @@
             hr: 'En unos 30 segundos, la IA revisa cada oferta nueva: clasifica el tipo de puesto, deduce la empresa (sin inventar nunca un nombre) y avisa cuando la misma oferta está en dos portales. Siempre propone, nunca borra: la última palabra es de la persona.',
             pm: 'Caso de uso de enriquecimiento tras su propio puerto (el core no importa google-genai). Clasificación contra lista cerrada, company vacía si no es deducible más denylist determinista para ETTs, dedup cross-portal con duplicate_trust / duplicate_of. Llamadas en lotes configurables contra los timeouts 504. Idempotente y desacoplado: un fallo de la API nunca invalida el ETL ya persistido.'
         }
-    ];
-
-    var stepsEl = document.getElementById('steps');
-    var stepDetailEl = document.getElementById('stepDetail');
-    var currentStep = 0;
-
-    STEPS.forEach(function (s, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'step' + (i === 0 ? ' active' : '');
-        b.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t">' + s.t + '</span>';
-        b.addEventListener('click', function () {
-            currentStep = i;
-            stepsEl.querySelectorAll('.step').forEach(function (el, j) {
-                el.classList.toggle('active', j === i);
-            });
-            renderStepDetail();
-        });
-        stepsEl.appendChild(b);
-    });
-
-    function renderStepDetail() {
-        var s = STEPS[currentStep];
-        var mode = document.body.dataset.view === 'pm' ? 'pm' : 'hr';
-        stepDetailEl.innerHTML = '<h3>Paso ' + (currentStep + 1) + ' — ' + s.t + '</h3><p>' + s[mode] + '</p>';
-    }
-
-    /* ── Diagrama de arquitectura ── */
-    var ARCH = {
+    ],
+    arch: {
         domain: { t: 'core/domain — el corazón del sistema', d: 'Las entidades del negocio (la oferta, la configuración de filtros), value objects (URL canónica, identificador, hash de contenido) y reglas. Python puro, sin una sola dependencia externa: aquí viven las reglas, no la fontanería.' },
         application: { t: 'core/application — casos de uso y puertos', d: 'Los casos de uso (procesar ofertas, deduplicar, enriquecer con IA) orquestan el dominio a través de puertos: interfaces abstractas de extracción, almacenamiento, deduplicación y enriquecimiento. El core declara QUÉ necesita; nunca sabe CÓMO se implementa. No importa O365, ni openpyxl, ni google-genai.' },
         gui: { t: 'GUI de escritorio — adaptador conductor', d: 'Interfaz CustomTkinter desde la que la persona responsable lanza la recogida con un clic. El enriquecimiento con IA está disponible además como acción manual propia, y encadenado tras cada ETL mediante configuración.' },
@@ -675,44 +411,12 @@
         sitemap: { t: 'Sitemaps XML — adaptador de extracción', d: 'Segunda fuente tras el mismo puerto: sitemaps de otros tres portales descargados con requests, parseados con lxml y filtrados por palabras clave configurables. El caso de uso no distingue ni necesita distinguir de qué fuente vino cada oferta.' },
         excel: { t: 'Excel — adaptador de almacenamiento', d: 'Persistencia con openpyxl en el formato en el que el usuario final ya trabaja a diario: adopción inmediata, sin curva de aprendizaje. Al estar detrás del puerto de storage, migrar a SQLite o a una base de datos real es un adaptador nuevo, no una reescritura.' },
         gemini: { t: 'Gemini — adaptador de IA', d: 'Enriquecimiento vía google-genai detrás de su puerto: clasificación del tipo de puesto contra lista cerrada, deducción de la empresa (vacía si no es deducible, más una denylist determinista que bloquea nombres de ETTs) y deduplicación cross-portal con porcentaje de confianza. Las llamadas se trocean en lotes configurables para evitar timeouts. Cambiar de proveedor de IA es reescribir solo esta caja.' }
-    };
-
-    var archDetailEl = document.getElementById('archDetail');
-    var archNodes = document.querySelectorAll('[data-arch]');
-
-    function selectArch(key) {
-        archNodes.forEach(function (n) {
-            n.classList.toggle('on', n.dataset.arch === key);
-        });
-        var a = ARCH[key];
-        archDetailEl.innerHTML = '<h3>' + a.t + '</h3><p>' + a.d + '</p>';
-    }
-
-    archNodes.forEach(function (n) {
-        n.addEventListener('click', function () { selectArch(n.dataset.arch); });
-        n.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectArch(n.dataset.arch); }
-        });
-    });
-
-    /* ── FAQ ── */
-    document.querySelectorAll('.faq-q').forEach(function (q) {
-        q.addEventListener('click', function () {
-            var item = q.parentElement;
-            var wasOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item.open').forEach(function (o) {
-                o.classList.remove('open');
-                o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
-            });
-            if (!wasOpen) item.classList.add('open');
-            q.setAttribute('aria-expanded', String(!wasOpen));
-        });
-    });
-
-    renderStepDetail();
-    selectArch('domain');
-})();
+    },
+    archDefault: 'domain'
+};
 </script>
+<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/showcase.js?v=4"></script>
 
 </body>
 </html>

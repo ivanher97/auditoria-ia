@@ -1,116 +1,141 @@
-// script.js
+/* ==========================================================================
+   script.js · Landing. Requiere site.js antes (SITE_CONFIG, siteTrack).
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+    var cfg = window.SITE_CONFIG || {};
 
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Smooth Scrolling for Anchor Links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
+    /* ── 1. Menú móvil ──────────────────────────────────────────────────── */
+    var toggle = document.querySelector('.nav-toggle');
+    var menu = document.getElementById('nav-menu');
+    var toggleLabel = toggle ? toggle.querySelector('.visually-hidden') : null;
+
+    function setMenu(open) {
+        if (!toggle || !menu) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('is-open', open);
+        if (toggleLabel) toggleLabel.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+    }
+
+    if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+            setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        menu.addEventListener('click', function (e) {
+            if (e.target.closest('a')) setMenu(false);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                setMenu(false);
+                toggle.focus();
+            }
+        });
+        window.matchMedia('(min-width: 901px)').addEventListener('change', function (mq) {
+            if (mq.matches) setMenu(false);
+        });
+    }
+
+    /* ── 2. Sombra de la cabecera al hacer scroll ───────────────────────── */
+    var header = document.querySelector('.site-header');
+    if (header) {
+        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
+
+    /* ── 3. Formulario de contacto ──────────────────────────────────────── */
+    var form = document.getElementById('contact-form');
+    if (form) {
+        var status = form.querySelector('.form-status');
+        var submitBtn = form.querySelector('button[type="submit"]');
+
+        var setStatus = function (msg, kind) {
+            status.textContent = msg;
+            status.classList.toggle('is-error', kind === 'error');
+            status.classList.toggle('is-ok', kind === 'ok');
+        };
+
+        form.addEventListener('submit', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+
+            var firstInvalid = null;
+            form.querySelectorAll('[required]').forEach(function (field) {
+                var valid = field.type === 'checkbox' ? field.checked : field.checkValidity() && field.value.trim() !== '';
+                field.setAttribute('aria-invalid', valid ? 'false' : 'true');
+                if (!valid && !firstInvalid) firstInvalid = field;
+            });
+            if (firstInvalid) {
+                setStatus(firstInvalid.type === 'checkbox'
+                    ? 'Para enviar el mensaje tienes que aceptar la política de privacidad.'
+                    : 'Revisa los campos marcados: nombre, un correo válido y la tarea son obligatorios.', 'error');
+                firstInvalid.focus();
+                return;
             }
-        });
-    });
+            if (form.elements._gotcha && form.elements._gotcha.value) return; // bot
 
-    // 2. Navbar glass effect on scroll
-    const navbar = document.querySelector('.glass-nav');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(10, 10, 15, 0.95)';
-            navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
-        } else {
-            navbar.style.background = 'rgba(10, 10, 15, 0.8)';
-            navbar.style.boxShadow = 'none';
-        }
-    });
+            var data = {
+                nombre: form.elements.nombre.value.trim(),
+                empresa: form.elements.empresa.value.trim(),
+                email: form.elements.email.value.trim(),
+                tarea: form.elements.tarea.value.trim()
+            };
 
-    // 3. Scroll Reveal Animations (Intersection Observer)
-    // Add fade-up class to elements we want to animate
-    const elementsToAnimate = [
-        '.hero-title', 
-        '.hero-subtitle', 
-        '.hero-buttons',
-        '.section-header',
-        '.philosophy-card',
-        '.service-card',
-        '.profile-text',
-        '.experience-card',
-        '.contact-wrapper'
-    ];
-
-    elementsToAnimate.forEach(selector => {
-        const elements = document.querySelectorAll(selector);
-        elements.forEach(el => {
-            el.classList.add('fade-up');
-        });
-    });
-
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15 // Trigger when 15% of the element is visible
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                // Optional: Stop observing once animated
-                // observer.unobserve(entry.target);
+            /* Sin servicio de formularios configurado: se abre el correo del visitante */
+            if (!cfg.formEndpoint) {
+                var body = 'Nombre: ' + data.nombre + '\nEmpresa: ' + (data.empresa || '-') +
+                    '\nCorreo: ' + data.email + '\n\nTarea que quiero automatizar:\n' + data.tarea;
+                window.location.href = 'mailto:' + cfg.contactEmail +
+                    '?subject=' + encodeURIComponent('Diagnóstico gratuito: ' + (data.empresa || data.nombre)) +
+                    '&body=' + encodeURIComponent(body);
+                setStatus('Se ha abierto tu programa de correo con el mensaje preparado. Si no se abre, escríbeme a ' +
+                    cfg.contactEmail + '.', 'ok');
+                return;
             }
+
+            submitBtn.disabled = true;
+            setStatus('Enviando…');
+            fetch(cfg.formEndpoint, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                form.reset();
+                setStatus('Mensaje enviado. Te respondo en menos de 24 h laborables.', 'ok');
+                if (window.siteTrack) window.siteTrack('Formulario enviado', {});
+            }).catch(function () {
+                setStatus('No se ha podido enviar. Escríbeme a ' + cfg.contactEmail + ' o por WhatsApp.', 'error');
+            }).finally(function () {
+                submitBtn.disabled = false;
+            });
         });
-    }, observerOptions);
 
-    document.querySelectorAll('.fade-up').forEach(el => {
-        observer.observe(el);
-    });
-    
-    // 4. Parallax effect for glow orbs
-    const orbs = document.querySelectorAll('.glow-orb');
-    window.addEventListener('mousemove', (e) => {
-        const mouseX = e.clientX / window.innerWidth;
-        const mouseY = e.clientY / window.innerHeight;
-
-        orbs.forEach((orb, index) => {
-            const speed = (index + 1) * 20;
-            const x = (window.innerWidth - e.pageX * speed) / 100;
-            const y = (window.innerHeight - e.pageY * speed) / 100;
-
-            // Using transform to move the orbs slightly based on mouse position
-            orb.style.transform = `translate(${x}px, ${y}px)`;
+        form.addEventListener('input', function (e) {
+            if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false');
         });
-    });
+    }
 
-    // 5. In-app browser fallback (Instagram/Facebook block external app links,
-    // e.g. LinkedIn, and silently bounce the user back instead of opening them)
-    const isInAppBrowser = /Instagram|FBAN|FBAV/i.test(navigator.userAgent);
-    if (isInAppBrowser) {
-        const toast = document.createElement('div');
+    /* ── 4. Navegadores integrados (Instagram/Facebook) ─────────────────────
+       Bloquean los enlaces a apps externas como LinkedIn y devuelven al
+       usuario a la página sin avisar: se copia el enlace y se explica. */
+    if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent)) {
+        var toast = document.createElement('div');
         toast.className = 'inapp-toast';
         toast.setAttribute('role', 'status');
         document.body.appendChild(toast);
+        var toastTimeout;
 
-        let toastTimeout;
-        const showToast = (message) => {
-            toast.textContent = message;
-            toast.classList.add('visible');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => toast.classList.remove('visible'), 6000);
-        };
-
-        const linkedinLink = document.querySelector('a.social-link[href*="linkedin.com"]');
-        if (linkedinLink) {
-            linkedinLink.addEventListener('click', (e) => {
+        document.querySelectorAll('a[href*="linkedin.com"]').forEach(function (link) {
+            link.addEventListener('click', function (e) {
                 e.preventDefault();
-                const url = linkedinLink.href;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(url).catch(() => {});
+                    navigator.clipboard.writeText(link.href).catch(function () {});
                 }
-                showToast('Enlace copiado. Ábrelo pegándolo en Safari/Chrome: Instagram no permite abrirlo directamente.');
+                toast.textContent = 'Enlace copiado. Ábrelo pegándolo en Safari o Chrome: Instagram no permite abrirlo directamente.';
+                toast.classList.add('visible');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(function () { toast.classList.remove('visible'); }, 6000);
             });
-        }
+        });
     }
 });

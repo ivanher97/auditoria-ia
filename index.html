@@ -4,355 +4,590 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="assets/img/logo_small.png">
-    <title>ETHIC AI | Asesoría</title>
+    <title>Automatización de procesos e IA para pymes — Iván Herrero</title>
     <meta name="description"
-        content="Especialista en Inteligencia Artificial, Big Data y Automatización. Te ayudo a descubrir si realmente necesitas IA o si una automatización simple es suficiente para tu negocio.">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap"
-        rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=3">
+        content="Automatizo las tareas repetitivas de tu equipo con las herramientas que ya usas (Excel, Outlook, Word), sin licencias nuevas. Diagnóstico gratuito de 15 minutos: te digo con honestidad si necesitas IA.">
+    <link rel="canonical" href="https://ivanher97.github.io/auditoria-ia/">
+    <meta name="theme-color" content="#0b1020">
+
+    <!-- Compartir en redes -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Ethic AI · Iván Herrero">
+    <meta property="og:title" content="Automatización de procesos e IA para pymes — Iván Herrero">
+    <meta property="og:description" content="Automatizo las tareas repetitivas de tu equipo con las herramientas que ya usas, sin licencias nuevas. Diagnóstico gratuito de 15 minutos.">
+    <meta property="og:url" content="https://ivanher97.github.io/auditoria-ia/">
+    <meta property="og:image" content="https://ivanher97.github.io/auditoria-ia/assets/img/og/og-home.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Automatizo las tareas repetitivas de tu equipo, con las herramientas que ya usas.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Automatización de procesos e IA para pymes — Iván Herrero">
+    <meta name="twitter:description" content="Automatizo las tareas repetitivas de tu equipo con las herramientas que ya usas, sin licencias nuevas.">
+    <meta name="twitter:image" content="https://ivanher97.github.io/auditoria-ia/assets/img/og/og-home.png">
+
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/tokens.css?v=4">
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+
+    <!-- Datos estructurados -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Ethic AI · Iván Herrero Galván",
+        "description": "Automatización de procesos e inteligencia artificial aplicada para pymes. Diagnóstico gratuito de 15 minutos.",
+        "url": "https://ivanher97.github.io/auditoria-ia/",
+        "image": "https://ivanher97.github.io/auditoria-ia/assets/img/og/og-home.png",
+        "logo": "https://ivanher97.github.io/auditoria-ia/assets/img/isotipo.png",
+        "email": "ivan.herrero@proton.me",
+        "areaServed": { "@type": "Country", "name": "España" },
+        "founder": {
+            "@type": "Person",
+            "name": "Iván Herrero Galván",
+            "jobTitle": "Applied AI Engineer",
+            "sameAs": ["https://www.linkedin.com/in/ivan-herrero", "https://github.com/ivanher97"]
+        },
+        "makesOffer": [
+            {
+                "@type": "Offer",
+                "name": "Diagnóstico (15 min)",
+                "price": "0",
+                "priceCurrency": "EUR"
+            },
+            {
+                "@type": "Offer",
+                "name": "Auditoría en profundidad (60 min)",
+                "price": "25",
+                "priceCurrency": "EUR"
+            }
+        ]
+    }
+    </script>
 </head>
 
 <body>
-    <div class="background-effects">
-        <div class="glow-orb orb-1"></div>
-        <div class="glow-orb orb-2"></div>
-    </div>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <nav class="glass-nav">
-        <div class="nav-container">
-            <a href="#inicio" class="logo">
-                <img src="assets/img/logo.png" alt="EthicAI Logo">
+    <!-- 1 · NAVEGACIÓN -->
+    <header class="site-header" id="top">
+        <div class="container nav">
+            <a href="#top" class="brand" aria-label="Ethic AI, inicio">
+                <img src="assets/img/isotipo.png" alt="" width="36" height="36">
+                <span>Ethic AI</span>
             </a>
-            <ul class="nav-links">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#filosofia">Filosofía</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#proceso">Proceso</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#perfil">Sobre Mí</a></li>
-            </ul>
-            <a href="#contacto" class="btn-primary nav-cta">Hablemos</a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+                <svg class="icon icon-open" data-icon="menu" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg class="icon icon-close" data-icon="x" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                <span class="visually-hidden">Abrir menú</span>
+            </button>
+            <nav class="nav-menu" id="nav-menu" aria-label="Principal">
+                <ul class="nav-links">
+                    <li><a href="#proyectos">Casos</a></li>
+                    <li><a href="#como-trabajo">Cómo trabajo</a></li>
+                    <li><a href="#precios">Precios</a></li>
+                    <li><a href="#sobre-mi">Sobre mí</a></li>
+                </ul>
+                <a href="#contacto" data-booking class="btn btn-primary btn-sm nav-cta" data-track="Reservar"
+                    data-track-location="navegacion">Reservar diagnóstico</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <main>
-        <!-- HERO SECTION -->
-        <section id="inicio" class="hero">
-            <div class="container hero-content">
-                <div class="badge">AI, Automation & Software Development</div>
-                <h1 class="hero-title">
-                    <span class="text-gradient">Inteligencia Artificial y Automatización: </span> Implementamos la
-                    tecnología que tu negocio
-                    realmente necesita.
-                </h1>
-                <p class="hero-subtitle">
-                    El error común es usar IA para todo o automatizar procesos rotos. Diseñamos soluciones a la medida
-                    de tus desafíos: desde automatizaciones robustas para tus tareas repetitivas, hasta modelos de
-                    Inteligencia Artificial para potenciar tu toma de decisiones y atención al cliente.
-                    <br><br><strong>Del diagnóstico al código: quien te asesora es quien diseña, programa y pone en
-                    producción la solución.</strong>
-                </p>
+    <main id="contenido">
+        <!-- 2 · HERO -->
+        <section class="hero theme-dark" aria-labelledby="hero-title">
+            <div class="container">
+                <h1 id="hero-title" class="hero-title">Automatizo las tareas repetitivas de tu equipo.<br>
+                    <span class="text-gradient">Con las herramientas que ya usas.</span></h1>
+                <p class="hero-subtitle">Te digo con honestidad si necesitas IA o basta con una automatización
+                    sencilla, y lo programo yo mismo sobre tu Excel, tu Outlook y tu Word, sin licencias nuevas.</p>
                 <div class="hero-buttons">
-                    <a href="#contacto" class="btn-primary">Solicitar Asesoría</a>
-                    <a href="#servicios" class="btn-secondary">Ver Servicios</a>
+                    <a href="#contacto" data-booking class="btn btn-primary" data-track="Reservar"
+                        data-track-location="hero">
+                        <svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                        Reservar diagnóstico gratis (15 min)
+                    </a>
+                    <a href="#proyectos" class="btn btn-secondary">Ver casos reales</a>
                 </div>
+                <ul class="hero-stats" aria-label="Resultados">
+                    <li><strong>6</strong><span>aplicaciones en uso real</span></li>
+                    <li><strong>hasta 550 h</strong><span>al año liberadas en un solo caso</span></li>
+                    <li><strong>0 €</strong><span>en licencias nuevas</span></li>
+                </ul>
             </div>
         </section>
 
-        <!-- FILOSOFÍA SECTION -->
-        <section id="filosofia" class="philosophy">
+        <!-- 3 · ¿ES PARA TI? -->
+        <section class="section" id="para-ti" aria-labelledby="para-ti-title">
             <div class="container">
                 <div class="section-header">
-                    <h2>El problema actual</h2>
-                    <p>La IA está de moda, pero no siempre es la respuesta correcta.</p>
+                    <h2 id="para-ti-title">¿Te suena alguna de estas situaciones?</h2>
+                    <p>Trabajo con equipos de administración, RRHH, operaciones y licitaciones que pierden horas en
+                        tareas que un programa puede hacer por ellos.</p>
                 </div>
-                <div class="grid-2">
-                    <div class="glass-card philosophy-card">
-                        <div class="icon-wrapper">💎</div>
-                        <h3>Inversión inteligente vs. Gasto de moda</h3>
-                        <p>Muchas empresas gastan miles de euros en proyectos complejos de Inteligencia Artificial para
-                            resolver problemas que se solucionan de forma más rápida y precisa con automatización
-                            tradicional (RPA o scripts). El valor no está en usar la tecnología más compleja, sino la
-                            más rentable.</p>
-                    </div>
-                    <div class="glass-card philosophy-card">
-                        <div class="icon-wrapper">🧠</div>
-                        <h3>Ingeniería de soluciones a medida</h3>
-                        <p>Nuestro enfoque se basa en el diagnóstico: auditamos tus flujos de trabajo para diseñar la
-                            arquitectura óptima. Implementamos automatización donde se requiere velocidad y
-                            consistencia, e Inteligencia Artificial donde el proceso exige análisis, adaptabilidad y
-                            toma de decisiones.</p>
-                    </div>
+                <div class="grid-2 problems-grid">
+                    <article class="card problem-card">
+                        <span class="icon-badge"><svg class="icon" data-icon="mail" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                        <h3>Tu equipo copia datos de correos a Excel</h3>
+                        <p>Alertas, avisos u ofertas que alguien lee y transcribe cada día. Hago que lleguen ya
+                            ordenados y sin duplicados.</p>
+                        <a href="projects/Showcase_Offer_Subscriber.html" class="card-link">Ver el caso de ofertas de empleo <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                    </article>
+                    <article class="card problem-card">
+                        <span class="icon-badge"><svg class="icon" data-icon="landmark" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+                        <h3>Gestionas licitaciones o pliegos</h3>
+                        <p>Seguimiento diario de la Plataforma de Contratación y pliegos de cientos de páginas que hay
+                            que leer antes de decidir.</p>
+                        <a href="projects/Showcase_Licitaciones_Subscriber.html" class="card-link">Ver el caso de licitaciones <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                    </article>
+                    <article class="card problem-card">
+                        <span class="icon-badge"><svg class="icon" data-icon="users" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                        <h3>RRHH repite los mismos correos y documentos</h3>
+                        <p>Bienvenidas, accesos, formaciones o currículums que hay que pasar a la plantilla de la
+                            empresa uno a uno.</p>
+                        <a href="projects/Showcase_Email_Auto.html" class="card-link">Ver el caso de RRHH
+                            <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                    </article>
+                    <article class="card problem-card">
+                        <span class="icon-badge"><svg class="icon" data-icon="circle-help" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+                        <h3>No sabes si necesitas IA</h3>
+                        <p>Muchas veces basta con una automatización sencilla, más barata y predecible. En 15 minutos
+                            te digo qué tiene sentido.</p>
+                        <a href="#contacto" data-booking class="card-link" data-track="Reservar"
+                            data-track-location="para-ti">Reservar diagnóstico <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- SERVICIOS SECTION -->
-        <section id="servicios" class="services">
+        <!-- 4 · CASOS DE ÉXITO -->
+        <section class="section section-alt" id="proyectos" aria-labelledby="casos-title">
             <div class="container">
                 <div class="section-header">
-                    <h2>Servicios</h2>
-                    <p>Cubro todo el ciclo: desde la estrategia hasta el código que lo pone en marcha.</p>
+                    <h2 id="casos-title">Casos reales, con horas medidas</h2>
+                    <p>Seis aplicaciones desarrolladas para una empresa de ingeniería, donde están en uso real, con la
+                        arquitectura y el código hechos por mí. Cada caso explica el problema, la solución y el retorno,
+                        con una vista técnica para tu equipo de IT.</p>
                 </div>
-                <div class="grid-2">
-                    <div class="glass-card philosophy-card">
-                        <div class="icon-wrapper">🧭</div>
-                        <h3>Consultoría y auditoría de IA</h3>
-                        <p>Diagnóstico honesto de si tu negocio necesita Inteligencia Artificial, automatización o
-                            ninguna de las dos. Analizamos tus procesos antes de escribir una sola línea de código.</p>
-                    </div>
-                    <div class="glass-card philosophy-card">
-                        <div class="icon-wrapper">⚙️</div>
-                        <h3>Automatización de procesos</h3>
-                        <p>RPA, scripts e integraciones entre tus herramientas actuales para eliminar tareas
-                            repetitivas y reducir errores manuales.</p>
-                    </div>
-                    <div class="glass-card philosophy-card">
-                        <div class="icon-wrapper">💻</div>
-                        <h3>Desarrollo de software a medida</h3>
-                        <p>Aplicaciones web, de escritorio y APIs construidas de principio a fin. No solo asesoro:
-                            yo mismo diseño, desarrollo e implemento la solución.</p>
-                    </div>
-                    <div class="glass-card philosophy-card">
-                        <div class="icon-wrapper">🤖</div>
-                        <h3>Soluciones de IA aplicada</h3>
-                        <p>RAG, agentes, visión por computador y NLP integrados en un producto real, no en una
-                            demo.</p>
-                    </div>
+                <!-- Pendiente (material de Iván): una captura anonimizada por caso, como primer elemento de la tarjeta:
+                     <img class="case-shot" src="assets/img/casos/<caso>.webp" width="640" height="400" loading="lazy" alt="..."> -->
+                <div class="grid-3 cases-grid">
+                    <a href="projects/Showcase_Licitaciones_Subscriber.html" class="card case-card">
+                        <span class="case-area"><svg class="icon" data-icon="landmark" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>Licitaciones
+                            públicas</span>
+                        <p class="case-figure"><strong>270–550 h</strong> <span>al año liberadas</span></p>
+                        <h3>Licitaciones Subscriber</h3>
+                        <p>Las alertas de la Plataforma de Contratación, en un único Excel sin duplicados: de 75–150
+                            minutos diarios a menos de 30 segundos.</p>
+                        <span class="case-tools">Empresa de ingeniería · Outlook · Excel · sin IA</span>
+                        <span class="card-link">Ver el caso <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                    </a>
+                    <a href="projects/Showcase_Offer_Subscriber.html" class="card case-card">
+                        <span class="case-area"><svg class="icon" data-icon="briefcase" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>Selección de
+                            personal</span>
+                        <p class="case-figure"><strong>170–355 h</strong> <span>al año liberadas</span></p>
+                        <h3>Offer Subscriber</h3>
+                        <p>Las ofertas de empleo de cinco portales, en un Excel limpio cada mañana: de 50–100 minutos
+                            diarios a unos 3 minutos.</p>
+                        <span class="case-tools">Empresa de ingeniería · Outlook · Excel · IA</span>
+                        <span class="card-link">Ver el caso <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                    </a>
+                    <a href="projects/Showcase_Licitaciones_Agents.html" class="card case-card">
+                        <span class="case-area"><svg class="icon" data-icon="file-search" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>Licitaciones
+                            públicas</span>
+                        <p class="case-figure"><strong>185–215 h</strong> <span>al año liberadas</span></p>
+                        <h3>Analizador de pliegos con IA</h3>
+                        <p>Los requisitos excluyentes de un pliego en menos de un minuto, cada uno con su cita y su
+                            página verificadas.</p>
+                        <span class="case-tools">Empresa de ingeniería · PDF · Word · IA</span>
+                        <span class="card-link">Ver el caso <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                    </a>
+                    <a href="projects/Showcase_CV_Auto.html" class="card case-card">
+                        <span class="case-area"><svg class="icon" data-icon="users" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Recursos humanos</span>
+                        <p class="case-figure"><strong>75–100 h</strong> <span>al año liberadas</span></p>
+                        <h3>CV Auto Processor</h3>
+                        <p>De un currículum en PDF a un Word con la plantilla de la empresa: 15–20 minutos menos por
+                            CV, con revisión humana antes de exportar.</p>
+                        <span class="case-tools">Empresa de ingeniería · PDF · Word · IA</span>
+                        <span class="card-link">Ver el caso <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                    </a>
+                    <a href="projects/Showcase_Email_Auto.html" class="card case-card">
+                        <span class="case-area"><svg class="icon" data-icon="mail" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Recursos humanos</span>
+                        <p class="case-figure"><strong>25 h</strong> <span>al año liberadas</span></p>
+                        <h3>Email Auto</h3>
+                        <p>Las comunicaciones recurrentes de RRHH, personalizadas desde Outlook: de 15 a 5 minutos por
+                            correo y nadie recibe uno dos veces.</p>
+                        <span class="case-tools">Empresa de ingeniería · Outlook · Excel · sin IA</span>
+                        <span class="card-link">Ver el caso <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                    </a>
+                    <a href="projects/Showcase_Annotations_App.html" class="card case-card">
+                        <span class="case-area"><svg class="icon" data-icon="scan-search" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg>Visión por
+                            computador</span>
+                        <p class="case-figure"><strong>3.000</strong> <span>imágenes por dataset, sin duplicados ni cajas desplazadas</span></p>
+                        <h3>Annotations App</h3>
+                        <p>Editor de escritorio a medida para preparar los datos con los que se entrena un modelo de visión:
+                            sin las anotaciones duplicadas que dejaban las herramientas genéricas.</p>
+                        <span class="case-tools">Empresa de ingeniería · Escritorio · sin instalación</span>
+                        <span class="card-link">Ver el caso <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                    </a>
                 </div>
+
+                <!-- Pendiente: solo testimonios REALES, con permiso por escrito para publicarlos (por ejemplo, de las
+                     personas de la empresa que usan cada herramienta a diario). Nunca inventados.
+                <div class="grid-2 testimonials">
+                    <figure class="card testimonial">
+                        <blockquote>"…"</blockquote>
+                        <figcaption>Responsable de licitaciones · empresa de ingeniería</figcaption>
+                    </figure>
+                </div>
+                -->
             </div>
         </section>
 
-        <!-- FASES DE TRABAJO SECTION -->
-        <section id="proceso" class="services">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Fases de trabajo</h2>
-                    <p>Desde la idea hasta la implementación.</p>
-                </div>
-                <div class="grid-3">
-                    <div class="glass-card service-card">
-                        <div class="service-number">01</div>
-                        <h3>Sesión de diagnóstico</h3>
-                        <p class="service-badge">Gratis - 15 min</p>
-                        <p>Charlamos por llamada o videollamada. Nos cuentas tu idea o el problema que quieres resolver y
-                            evaluamos si tu caso aplica para una solución tradicional o IA.</p>
-                    </div>
-                    <div class="glass-card service-card">
-                        <div class="service-number">02</div>
-                        <h3>Auditoría en profundidad</h3>
-                        <p class="service-badge">Opcional - 25.00 € / 60 min</p>
-                        <p>Si el problema es complejo y decides avanzar, agendamos una sesión técnica de 60 minutos
-                            donde desglosamos la arquitectura o el script que necesitas para solucionarlo.</p>
-                    </div>
-                    <div class="glass-card service-card">
-                        <div class="service-number">03</div>
-                        <h3>Desarrollo e implementación</h3>
-                        <p class="service-badge">Opcional - Presupuesto personalizado</p>
-                        <p>Una vez definida la mejor estrategia, no te dejamos solo. Si quieres delegar el trabajo, nosotros
-                            nos encargamos de desarrollar la solución (ya sea código tradicional o integración IA)
-                            para que sea sencilla, accesible y funcional.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PERFIL & PORTFOLIO SECTION -->
-        <section id="perfil" class="profile">
-            <div class="container">
-                <div class="profile-grid">
-                    <div class="profile-text">
-                        <h2>Iván Herrero</h2>
-                        <h3 class="text-gradient">Applied AI Engineer</h3>
-                        <p>Con un background multidisciplinar desde la ingeniería civil hasta el desarrollo de software,
-                            me especializo en crear <strong>soluciones robustas y eficientes</strong>.</p>
-                        <p>No me limito a asesorar: <strong>todas las aplicaciones de mi portfolio las he diseñado,
-                            decidido y programado yo, de principio a fin</strong>, desde el análisis del problema y la
-                            arquitectura hasta el código, los tests y el ejecutable que usa la persona en su día a día.</p>
-
-                        <div class="tech-stack">
-                            <h4>Stack Tecnológico</h4>
-                            <div class="badges">
-                                <span class="tech-badge">Python / Java / Kotlin</span>
-                                <span class="tech-badge">PySpark / Hadoop / Kafka</span>
-                                <span class="tech-badge">LLMs / RAG / Edge AI</span>
-                                <span class="tech-badge">Docker / AWS / FastAPI</span>
-                                <span class="tech-badge">SQL / NoSQL</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="glass-card experience-card">
-                        <ul class="experience-list">
-                            <li>
-                                <strong>Arquitectura Edge AI & Computer Vision</strong>
-                                <p>Preparación de datos en Computer Vision y desarrollo de apps End-to-End con IA
-                                    integrada.</p>
-                            </li>
-                            <li>
-                                <strong>Pipelines HFT & Detección de Fraude</strong>
-                                <p>Procesamiento de datos en tiempo real con Kafka, Spark y Arquitectura Kappa.</p>
-                            </li>
-                            <li>
-                                <strong>Agentes NLP Avanzados</strong>
-                                <p>Pipeline de traducción (Groq API) y procesador automático de CVs (Gemini).</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROYECTOS SECTION -->
-        <section id="proyectos" class="projects">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Casos de éxito</h2>
-                    <p>Software real en producción, <strong>diseñado y programado íntegramente por mí</strong>: análisis,
-                        arquitectura, decisiones técnicas y código. Haz clic para ver cada proyecto en detalle.</p>
-                </div>
-                <div class="grid-2 projects-grid">
-                    <a href="projects/Showcase_CV_Auto.html" class="glass-card project-card">
-                        <div class="project-icon">📄</div>
-                        <div class="project-body">
-                            <h3>CV Auto Processor</h3>
-                            <span class="project-tag">Automatización documental con IA</span>
-                            <p>Lee un currículum en PDF, estructura su contenido con IA generativa y lo entrega maquetado sobre la plantilla corporativa, con revisión humana antes de exportar.</p>
-                        </div>
-                        <span class="project-arrow" aria-hidden="true">→</span>
-                    </a>
-                    <a href="projects/Showcase_Email_Auto.html" class="glass-card project-card">
-                        <div class="project-icon">📧</div>
-                        <div class="project-body">
-                            <h3>Email Auto</h3>
-                            <span class="project-tag">Automatización de comunicaciones de RRHH</span>
-                            <p>Envía las comunicaciones recurrentes de RRHH personalizadas por destinatario, con vista previa antes de enviar y registro trazable de cada envío.</p>
-                        </div>
-                        <span class="project-arrow" aria-hidden="true">→</span>
-                    </a>
-                    <a href="projects/Showcase_Offer_Subscriber.html" class="glass-card project-card">
-                        <div class="project-icon">🧲</div>
-                        <div class="project-body">
-                            <h3>Offer Subscriber</h3>
-                            <span class="project-tag">ETL de ofertas · arquitectura hexagonal</span>
-                            <p>Recoge cada día las ofertas de empleo de correos y portales, elimina duplicados y las consolida en un único Excel, con una capa de IA que clasifica y enriquece cada oferta.</p>
-                        </div>
-                        <span class="project-arrow" aria-hidden="true">→</span>
-                    </a>
-                    <a href="projects/Showcase_Licitaciones_Agents.html" class="glass-card project-card">
-                        <div class="project-icon">🤖</div>
-                        <div class="project-body">
-                            <h3>Analizador de Licitaciones con IA</h3>
-                            <span class="project-tag">Agentes de IA · verificación de citas</span>
-                            <p>Un equipo de agentes de IA lee los pliegos de una licitación pública y extrae los requisitos para presentarse, cada uno con su cita y su página verificadas, y genera un informe en Word.</p>
-                        </div>
-                        <span class="project-arrow" aria-hidden="true">→</span>
-                    </a>
-                    <a href="projects/Showcase_Licitaciones_Subscriber.html" class="glass-card project-card">
-                        <div class="project-icon">⚖️</div>
-                        <div class="project-body">
-                            <h3>Licitaciones Subscriber</h3>
-                            <span class="project-tag">ETL de licitaciones públicas · arquitectura hexagonal</span>
-                            <p>Recoge las alertas de la Plataforma de Contratación, descarta las licitaciones sin plazo y las consolida en un Excel sin duplicados, con un primer cribado por palabras clave.</p>
-                        </div>
-                        <span class="project-arrow" aria-hidden="true">→</span>
-                    </a>
-                    <a href="projects/Showcase_Annotations_App.html" class="glass-card project-card">
-                        <div class="project-icon">🎯</div>
-                        <div class="project-body">
-                            <h3>Annotations App</h3>
-                            <span class="project-tag">Visión por computador · escritorio</span>
-                            <p>Editor de escritorio para revisar y crear anotaciones de detección de objetos en formato YOLO, con conversor a COCO y edición de cajas con precisión de 6 decimales.</p>
-                        </div>
-                        <span class="project-arrow" aria-hidden="true">→</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA INTERMEDIO -->
-        <section class="mid-cta">
+        <!-- 5 · LLAMADA INTERMEDIA -->
+        <section class="mid-cta" aria-label="Reservar diagnóstico">
             <div class="container mid-cta-content">
                 <p>¿Tienes un proyecto parecido en mente?</p>
-                <a href="https://wa.me/34624124889?text=Hola%20Iv%C3%A1n%2C%20me%20gustar%C3%ADa%20reservar%20mi%20sesi%C3%B3n%20de%20diagn%C3%B3stico%20gratuita%20de%2015%20min."
-                    target="_blank" rel="noopener noreferrer" class="btn-primary"
-                    aria-label="Reservar diagnóstico gratuito por WhatsApp">Reservar diagnóstico gratis</a>
+                <a href="#contacto" data-booking class="btn btn-primary" data-track="Reservar"
+                    data-track-location="llamada-intermedia">Reservar diagnóstico gratis</a>
             </div>
         </section>
 
-        <!-- CONTACTO SECTION -->
-        <section id="contacto" class="contact">
+        <!-- 6 · CÓMO TRABAJO -->
+        <section class="section" id="como-trabajo" aria-labelledby="como-title">
             <div class="container">
-                <div class="glass-card contact-wrapper">
-                    <div class="contact-info">
-                        <h2>¿Listo para optimizar tu empresa?</h2>
-                        <p>Escríbenos y analicemos tu caso sin compromiso. Te daremos nuestra opinión honesta sobre la tecnología
-                            que realmente necesitas.</p>
-                        <a href="https://wa.me/34624124889?text=Hola%20Iv%C3%A1n%2C%20me%20gustar%C3%ADa%20reservar%20mi%20sesi%C3%B3n%20de%20diagn%C3%B3stico%20gratuita%20de%2015%20min."
-                            target="_blank" rel="noopener noreferrer" class="btn-primary btn-whatsapp-cta"
-                            aria-label="Reservar diagnóstico gratuito por WhatsApp">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                fill="currentColor" stroke="none">
-                                <path
-                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z">
-                                </path>
-                            </svg>
-                            Reservar diagnóstico gratis (15 min)
-                        </a>
-                        <p class="contact-alt">O si lo prefieres, contáctanos por cualquiera de estos medios:</p>
-                        <div class="social-links">
-                            <a href="https://www.linkedin.com/in/ivan-herrero" target="_blank" class="social-link"
-                                rel="noopener noreferrer" aria-label="Visitar mi perfil de LinkedIn">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="currentColor" stroke="none">
-                                    <path
-                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z">
-                                    </path>
-                                </svg>
-                                LinkedIn: ivan-herrero
-                            </a>
-                            <a href="https://github.com/ivanher97" target="_blank" class="social-link"
-                                rel="noopener noreferrer" aria-label="Visitar mi perfil de GitHub">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <path
-                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                                    </path>
-                                </svg>
-                                GitHub: ivanher97
-                            </a>
-                            <a href="mailto:ivan.herrero@proton.me" class="social-link"
-                                aria-label="Enviar correo electrónico a Iván Herrero">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <path
-                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                                    </path>
-                                    <polyline points="22,6 12,13 2,6"></polyline>
-                                </svg>
-                                ivan.herrero@proton.me
-                            </a>
-                        </div>
+                <div class="section-header">
+                    <h2 id="como-title">Cómo trabajo</h2>
+                    <p>Primero entiendo el proceso; después decido la tecnología. Según el caso, eso es una
+                        automatización con scripts e integraciones, software a medida o IA aplicada.</p>
+                </div>
+                <ol class="timeline">
+                    <li class="timeline-step">
+                        <span class="timeline-num">1</span>
+                        <h3>Diagnóstico</h3>
+                        <p class="timeline-meta">Gratis · 15 min</p>
+                        <p>Me cuentas el problema por llamada o videollamada y te digo con honestidad si tiene sentido
+                            automatizarlo, usar IA o ninguna de las dos.</p>
+                    </li>
+                    <li class="timeline-step">
+                        <span class="timeline-num">2</span>
+                        <h3>Auditoría</h3>
+                        <p class="timeline-meta">Opcional · 25 € · 60 min</p>
+                        <p>Si el caso es complejo, en una sesión técnica desgloso la arquitectura o el script que
+                            necesitas. Sales con un plan concreto.</p>
+                    </li>
+                    <li class="timeline-step">
+                        <span class="timeline-num">3</span>
+                        <h3>Desarrollo y puesta en marcha</h3>
+                        <p class="timeline-meta">Opcional · presupuesto previo</p>
+                        <p>Programo la solución, la instalo con tu equipo y la ajusto con el uso real hasta que
+                            funciona sola.</p>
+                    </li>
+                </ol>
+
+                <h3 class="subsection-title">Qué recibes</h3>
+                <ul class="grid-4 deliverables">
+                    <li>
+                        <span class="icon-badge"><svg class="icon" data-icon="code" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                        <h4>El código es tuyo</h4>
+                        <p>Te entrego el código fuente y la documentación. Sin licencias ni dependencia de mí.</p>
+                    </li>
+                    <li>
+                        <span class="icon-badge"><svg class="icon" data-icon="package" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>
+                        <h4>Listo para usar</h4>
+                        <p>Un programa de doble clic: no hace falta instalar nada ni pedir permisos a IT.</p>
+                    </li>
+                    <li>
+                        <span class="icon-badge"><svg class="icon" data-icon="graduation-cap" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+                        <h4>Formación al equipo</h4>
+                        <p>Una sesión con las personas que lo van a usar, con su propio trabajo como ejemplo.</p>
+                    </li>
+                    <li>
+                        <span class="icon-badge"><svg class="icon" data-icon="life-buoy" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span>
+                        <h4>Soporte tras la entrega</h4>
+                        <p>Si cambia un portal, una plantilla o un formato de correo, ajusto la herramienta.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 7 · PRECIOS ORIENTATIVOS -->
+        <section class="section section-alt" id="precios" aria-labelledby="precios-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="precios-title">Precios orientativos</h2>
+                    <p>Sin sorpresas: sabes lo que cuesta cada paso antes de darlo, y puedes parar en cualquiera.</p>
+                </div>
+                <div class="grid-3 pricing">
+                    <article class="card price-card">
+                        <h3>Diagnóstico</h3>
+                        <p class="price"><strong>Gratis</strong></p>
+                        <p class="price-meta">15 min · llamada o videollamada</p>
+                        <ul class="check-list">
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Me cuentas el proceso que te quita tiempo</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Te digo si conviene automatizar, usar IA o nada</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Sin compromiso</li>
+                        </ul>
+                        <a href="#contacto" data-booking class="btn btn-primary" data-track="Reservar"
+                            data-track-location="precios">Reservar diagnóstico</a>
+                    </article>
+                    <article class="card price-card">
+                        <h3>Auditoría</h3>
+                        <p class="price"><strong>25 €</strong></p>
+                        <p class="price-meta">60 min · sesión técnica</p>
+                        <ul class="check-list">
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Análisis del proceso con quien lo hace a diario</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Arquitectura o script propuesto</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Plazo y coste del desarrollo, por escrito</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-secondary">Consultar</a>
+                    </article>
+                    <article class="card price-card">
+                        <h3>Desarrollo</h3>
+                        <p class="price"><strong>A medida</strong></p>
+                        <p class="price-meta">Precio y plazo según la solución</p>
+                        <ul class="check-list">
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Presupuesto personalizado antes de empezar</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Código, ejecutable y formación incluidos</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ajustes con el uso real tras la entrega</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn-secondary">Pedir presupuesto</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8 · SOBRE MÍ -->
+        <section class="section" id="sobre-mi" aria-labelledby="sobre-title">
+            <div class="container about">
+                <div class="about-id">
+                    <img class="about-photo" src="assets/img/ivan.webp" width="320" height="320" loading="lazy"
+                        alt="Iván Herrero Galván">
+                    <div>
+                        <h2 id="sobre-title">Iván Herrero Galván</h2>
+                        <p class="about-role">Applied AI Engineer</p>
                     </div>
                 </div>
+                <div class="about-body">
+                    <p>Vengo de la ingeniería civil y llegué al software resolviendo problemas de procesos. Hoy diseño
+                        y programo automatizaciones e IA aplicada para equipos que trabajan con Excel, Outlook y Word.
+                    </p>
+                    <p>Las aplicaciones de esta página son trabajo mío, del análisis y la arquitectura al código, y
+                        están en uso real.</p>
+                    <p>Muchas empresas gastan en proyectos de IA complejos para problemas que se resuelven antes y
+                        mejor con una automatización tradicional. El valor no está en la tecnología más llamativa, sino
+                        en la más rentable.</p>
+                    <ul class="principles">
+                        <li>
+                            <svg class="icon" data-icon="scale" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                            <div><strong>IA solo si hace falta.</strong> Si un script resuelve el problema, te propongo
+                                el script: más barato, más rápido y más predecible.</div>
+                        </li>
+                        <li>
+                            <svg class="icon" data-icon="code" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <div><strong>Quien asesora, programa.</strong> Sin intermediarios: quien analiza tu proceso
+                                es quien escribe el código y lo pone en marcha.</div>
+                        </li>
+                        <li>
+                            <svg class="icon" data-icon="lock-keyhole" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+                            <div><strong>Tus datos no salen sin tu permiso.</strong> Sabes en todo momento qué
+                                información se procesa y dónde.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9 · TUS DATOS, SEGUROS -->
+        <section class="section section-alt" id="datos" aria-labelledby="datos-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="datos-title">Tus datos, seguros</h2>
+                    <p>Cuatro principios que aplico en cada proyecto y que puedes comprobar en los casos.</p>
+                </div>
+                <div class="grid-2 data-grid">
+                    <article class="card data-card">
+                        <span class="icon-badge"><svg class="icon" data-icon="user-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></span>
+                        <div>
+                            <h3>Revisión humana antes de la IA</h3>
+                            <p>Una persona revisa el texto antes de que viaje a un servicio de IA, y decide si
+                                seguir.</p>
+                            <a href="projects/Showcase_CV_Auto.html">Ver en CV Auto Processor</a>
+                        </div>
+                    </article>
+                    <article class="card data-card">
+                        <span class="icon-badge"><svg class="icon" data-icon="hard-drive" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg></span>
+                        <div>
+                            <h3>Extracción en tu ordenador</h3>
+                            <p>Los documentos se leen en local. Solo sale, si hace falta, el texto imprescindible.</p>
+                            <a href="projects/Showcase_CV_Auto.html">Ver en CV Auto Processor</a>
+                        </div>
+                    </article>
+                    <article class="card data-card">
+                        <span class="icon-badge"><svg class="icon" data-icon="lock-keyhole" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg></span>
+                        <div>
+                            <h3>Permisos de solo lectura</h3>
+                            <p>El acceso al correo usa la autorización oficial de Microsoft con permiso de solo
+                                lectura. La aplicación nunca ve tu contraseña.</p>
+                            <a href="projects/Showcase_Licitaciones_Subscriber.html">Ver en Licitaciones Subscriber</a>
+                        </div>
+                    </article>
+                    <article class="card data-card">
+                        <span class="icon-badge"><svg class="icon" data-icon="shield-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                        <div>
+                            <h3>Sin copias sueltas de datos personales</h3>
+                            <p>Los ficheros intermedios se borran al terminar: solo queda el documento final.</p>
+                            <a href="projects/Showcase_CV_Auto.html">Ver en CV Auto Processor</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10 · PREGUNTAS FRECUENTES -->
+        <section class="section" id="preguntas" aria-labelledby="faq-title">
+            <div class="container faq-container">
+                <div class="section-header">
+                    <h2 id="faq-title">Preguntas frecuentes</h2>
+                </div>
+                <div class="faq">
+                    <details>
+                        <summary>¿Cuánto tarda un proyecto?</summary>
+                        <p>Depende de la solución: no es lo mismo un script que conecta tu correo con un Excel que una
+                            aplicación con IA. Por eso no doy plazos genéricos: te lo concreto en el presupuesto, antes de
+                            empezar.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cuánto cuesta?</summary>
+                        <p>El diagnóstico de 15 minutos es gratis y la auditoría de 60 minutos cuesta 25 €. El
+                            desarrollo se presupuesta a medida, según la solución, y conoces el precio antes de
+                            empezar. Tienes el detalle en <a href="#precios">precios</a>.</p>
+                    </details>
+                    <details>
+                        <summary>¿El código es mío?</summary>
+                        <p>Sí. Te entrego el código fuente, el ejecutable y la documentación. Puedes usarlo,
+                            modificarlo o encargar cambios a quien quieras.</p>
+                    </details>
+                    <details>
+                        <summary>¿Qué pasa si algo deja de funcionar?</summary>
+                        <p>Las fuentes cambian: un portal cambia su formato o un correo cambia su plantilla. Lo ajusto.
+                            En los casos de esta web puedes ver varios de esos ajustes hechos con el uso real.</p>
+                    </details>
+                    <details>
+                        <summary>¿Necesito un departamento de IT?</summary>
+                        <p>No. Las herramientas se entregan como un programa de doble clic que trabaja con tu Outlook y
+                            tu Excel. Si tu empresa tiene IT, les explico la arquitectura y los permisos que usa.</p>
+                    </details>
+                    <details>
+                        <summary>¿Qué pasa con mis datos?</summary>
+                        <p>Se quedan en tus equipos. Si una parte usa IA, te digo qué texto viaja y a qué servicio, y
+                            siempre hay una revisión humana antes. El acceso al correo es de solo lectura.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11 · CONTACTO -->
+        <section class="contact theme-dark" id="contacto" aria-labelledby="contacto-title">
+            <div class="container contact-grid">
+                <div class="contact-info">
+                    <img class="contact-photo" src="assets/img/ivan-192.webp" width="96" height="96" loading="lazy"
+                        alt="Iván Herrero Galván">
+                    <h2 id="contacto-title">Reserva tu diagnóstico gratuito de 15 minutos</h2>
+                    <p>Cuéntame qué tarea quieres automatizar y te digo con honestidad si merece la pena.
+                        <strong>Respondo en menos de 24 h laborables.</strong></p>
+                    <div class="contact-actions">
+                        <a href="#contacto" data-booking class="btn btn-primary" data-track="Reservar"
+                            data-track-location="contacto">
+                            <svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                            Reservar diagnóstico (15 min)
+                        </a>
+                        <a href="#contacto" data-booking="whatsapp" data-booking-only hidden class="btn btn-secondary"
+                            data-track="Reservar" data-track-location="contacto-whatsapp">
+                            <svg class="icon" data-icon="message-circle" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                            Escribir por WhatsApp
+                        </a>
+                    </div>
+                    <ul class="contact-links">
+                        <li>
+                            <a href="mailto:ivan.herrero@proton.me" data-track="Contacto" data-track-channel="correo"
+                                data-track-location="contacto">
+                                <svg class="icon" data-icon="mail" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>ivan.herrero@proton.me</a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/ivan-herrero" target="_blank" rel="noopener noreferrer"
+                                class="social-link">
+                                <svg class="icon" data-icon="linkedin" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/ivanher97" target="_blank" rel="noopener noreferrer">
+                                <svg class="icon" data-icon="github" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <form class="contact-form card" id="contact-form" novalidate>
+                    <h3>O déjame un mensaje</h3>
+                    <div class="field">
+                        <label for="cf-name">Nombre</label>
+                        <input id="cf-name" name="nombre" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-company">Empresa</label>
+                        <input id="cf-company" name="empresa" type="text" autocomplete="organization">
+                    </div>
+                    <div class="field">
+                        <label for="cf-email">Correo electrónico</label>
+                        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-task">¿Qué tarea quieres automatizar?</label>
+                        <textarea id="cf-task" name="tarea" rows="4" required></textarea>
+                    </div>
+                    <div class="field field-check">
+                        <input id="cf-privacy" name="privacidad" type="checkbox" required>
+                        <label for="cf-privacy">He leído y acepto la <a href="legal/privacidad.html">política de
+                                privacidad</a>.</label>
+                    </div>
+                    <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off"
+                        aria-hidden="true">
+                    <button type="submit" class="btn btn-primary" data-track="Contacto"
+                        data-track-channel="formulario" data-track-location="contacto">Enviar mensaje</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="container footer-content">
-            <p>&copy; 2026 Iván Herrero Galván. Applied AI Engineer.</p>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="#top" class="brand"><img src="assets/img/isotipo.png" alt="" width="36" height="36"
+                        loading="lazy"><span>Ethic AI</span></a>
+                <p class="legal-id">© 2026 Iván Herrero Galván · Applied AI Engineer</p>
+            </div>
+            <nav aria-label="Legal y redes">
+                <ul>
+                    <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
+                    <li><a href="legal/privacidad.html">Privacidad</a></li>
+                    <li><a href="legal/cookies.html">Cookies</a></li>
+                    <li><a href="https://www.linkedin.com/in/ivan-herrero" target="_blank"
+                            rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://github.com/ivanher97" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </li>
+                </ul>
+            </nav>
         </div>
     </footer>
 
-    <script src="assets/js/script.js"></script>
+    <script src="assets/js/site.js?v=4"></script>
+    <script src="assets/js/script.js?v=4"></script>
 </body>
 
 </html>

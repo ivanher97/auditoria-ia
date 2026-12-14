@@ -3,247 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../assets/img/logo_small.png">
-<title>ETHIC AI | Annotations App</title>
-<meta name="description" content="Annotations App: editor de escritorio para anotaciones YOLO con conversor a COCO. Presentación a nivel usuario y visión técnica de la arquitectura por capas.">
-<style>
-    :root {
-        --bg: #0a0a0f;
-        --surface: rgba(25, 25, 35, 0.6);
-        --surface-2: rgba(35, 35, 48, 0.75);
-        --ink: #f0f0f5;
-        --ink-2: #a0a0b0;
-        --ink-3: rgba(160, 160, 176, 0.65);
-        --accent: #00f0ff;
-        --accent-secondary: #7000ff;
-        --accent-tertiary: #ff0055;
-        --accent-soft: rgba(0, 240, 255, 0.12);
-        --accent-line: rgba(0, 240, 255, 0.4);
-        --border: rgba(255, 255, 255, 0.08);
-        --radius: 16px;
-        --ok: #34d399;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-        font-family: 'Inter', "Segoe UI", -apple-system, Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--ink);
-        line-height: 1.65;
-        position: relative;
-        overflow-x: hidden;
-    }
-    body::before, body::after {
-        content: ''; position: fixed; border-radius: 50%;
-        filter: blur(100px); z-index: -1; pointer-events: none;
-        animation: floatOrb 20s infinite ease-in-out alternate;
-    }
-    body::before {
-        width: 42vw; height: 42vw; top: -14%; left: -12%;
-        background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
-        opacity: 0.32;
-    }
-    body::after {
-        width: 34vw; height: 34vw; bottom: 4%; right: -10%;
-        background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
-        opacity: 0.2; animation-delay: -5s;
-    }
-    @keyframes floatOrb {
-        0% { transform: translate(0, 0) scale(1); }
-        100% { transform: translate(4%, 8%) scale(1.1); }
-    }
-    h1, h2, h3, .brand, .tile .value, .kicker, .step .t { font-family: 'Outfit', sans-serif; }
-    .tile, .card, .panel, .step, .step-detail, .faq-item, .estado, .key-row, .seg { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
-
-    .topbar {
-        position: sticky; top: 0; z-index: 50;
-        background: rgba(10, 10, 15, 0.8);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--border);
-    }
-    .topbar .wrap {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 1rem; padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: wrap;
-    }
-    .brand { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 0.6rem; }
-    .brand-logo { width: 140px; height: 38px; flex-shrink: 0; background: url('../assets/img/logo.png') no-repeat center / cover; }
-    .brand .v { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 0.1rem 0.55rem; border-radius: 999px; }
-    .seg { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem; gap: 0.25rem; }
-    .seg button {
-        font: inherit; font-size: 0.88rem; font-weight: 600;
-        color: var(--ink-2); background: transparent; border: 0;
-        padding: 0.45rem 1.1rem; border-radius: 999px; cursor: pointer;
-        transition: background 0.2s, color 0.2s;
-    }
-    .seg button:hover { color: var(--ink); }
-    .seg button.active { background: var(--accent); color: var(--bg); }
-
-    header.hero { text-align: center; padding: 4.5rem 0 3rem; }
-    .kicker { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-    h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
-    h1 .grad { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .pitch { font-size: 1.15rem; color: var(--ink); max-width: 700px; margin: 0 auto; }
-
-    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2.6rem 0 0; }
-    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.25rem; text-align: left; }
-    .tile .label { font-size: 0.8rem; color: var(--ink-3); margin-bottom: 0.25rem; }
-    .tile .value { font-size: 1.9rem; font-weight: 650; color: var(--ink); line-height: 1.15; }
-    .tile .note { font-size: 0.8rem; color: var(--ink-2); margin-top: 0.2rem; }
-
-    section { padding: 2.4rem 0; }
-    h2 { font-size: 1.6rem; font-weight: 750; margin-bottom: 0.4rem; letter-spacing: -0.3px; }
-    .sub { color: var(--ink-2); margin-bottom: 1.6rem; max-width: 720px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; transition: border-color 0.25s, transform 0.25s; }
-    .card:hover { border-color: var(--accent-line); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0, 240, 255, 0.1); }
-    .card .ico { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
-    .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .card p { font-size: 0.92rem; color: var(--ink-2); }
-
-    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
-    .panel.trouble { border-left: 3px solid var(--accent-tertiary); }
-    .panel.fix { border-left: 3px solid var(--ok); }
-    .panel h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
-    .panel p, .panel li { color: var(--ink-2); font-size: 0.95rem; }
-    .panel ul { padding-left: 1.1rem; margin-top: 0.5rem; }
-    .panel li { margin-bottom: 0.35rem; }
-
-    .steps { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .step {
-        flex: 1 1 150px; font: inherit; text-align: left; cursor: pointer;
-        background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-        padding: 0.9rem 1rem; color: var(--ink-2); transition: all 0.2s;
-    }
-    .step .n {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: 0.8rem; font-weight: 700;
-        background: var(--surface-2); color: var(--ink-2); margin-bottom: 0.45rem;
-    }
-    .step .t { display: block; font-weight: 650; font-size: 0.92rem; color: var(--ink); }
-    .step:hover { border-color: var(--accent-line); }
-    .step.active { border-color: var(--accent); background: var(--accent-soft); }
-    .step.active .n { background: var(--accent); color: var(--bg); }
-    .step-detail { background: var(--surface); border: 1px solid var(--accent-line); border-radius: var(--radius); padding: 1.5rem 1.7rem; min-height: 7.5rem; }
-    .step-detail h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--accent); }
-    .step-detail p { color: var(--ink-2); font-size: 0.97rem; }
-    .hint { font-size: 0.8rem; color: var(--ink-3); margin-top: 0.6rem; }
-
-    .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.6rem; }
-    .key-row {
-        display: flex; align-items: center; gap: 0.9rem;
-        background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-        padding: 0.7rem 1rem;
-    }
-    kbd {
-        font-family: Consolas, "Courier New", monospace; font-size: 0.8rem;
-        background: var(--surface-2); border: 1px solid var(--border); border-bottom-width: 2px;
-        border-radius: 6px; padding: 0.15rem 0.55rem; color: var(--ink); white-space: nowrap;
-    }
-    .key-row .desc { color: var(--ink-2); font-size: 0.9rem; }
-
-    .faq { display: grid; gap: 0.6rem; }
-    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .faq-q {
-        width: 100%; font: inherit; font-weight: 650; font-size: 0.97rem; color: var(--ink);
-        background: transparent; border: 0; text-align: left; cursor: pointer;
-        padding: 1rem 1.3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    }
-    .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--accent); transition: transform 0.25s; flex-shrink: 0; }
-    .faq-item.open .faq-q::after { transform: rotate(45deg); }
-    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-    .faq-item.open .faq-a { max-height: 260px; }
-    .faq-a p { padding: 0 1.3rem 1.1rem; color: var(--ink-2); font-size: 0.93rem; }
-
-    /* ── Diagrama de arquitectura por capas ─────────────────── */
-    .arch-wrap { overflow-x: auto; margin-bottom: 1rem; border-radius: var(--radius); }
-    .arch-wrap svg { display: block; min-width: 720px; width: 100%; height: auto; }
-    .arch-node { cursor: pointer; }
-    .arch-node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: all 0.2s; }
-    .arch-node:hover rect { stroke: var(--accent-line); }
-    .arch-node.on rect { stroke: var(--accent); fill: var(--accent-soft); }
-    .arch-line { stroke: var(--border); stroke-width: 1.5; }
-    svg text { font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif; }
-    .t-name { fill: var(--ink); font-size: 13px; font-weight: 600; }
-    .t-sub { fill: var(--ink-2); font-size: 10.5px; }
-    .t-side { fill: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
-
-    .decision { border-left: 3px solid var(--accent); }
-    .decision .why { color: var(--accent); font-weight: 650; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.4rem; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-    .chip { font-size: 0.85rem; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.85rem; }
-    .chip b { color: var(--ink); font-weight: 600; }
-
-    .estado { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
-    .estado h3 { margin-bottom: 0.6rem; }
-    .estado p { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 0.5rem; }
-
-    body[data-view="user"] .only-tech { display: none; }
-    body[data-view="tech"] .only-user { display: none; }
-
-    footer { border-top: 1px solid var(--border); margin-top: 3rem; padding: 2.2rem 0 2.6rem; text-align: center; }
-    footer .sig { font-weight: 700; font-size: 1.05rem; }
-    footer .role { color: var(--ink-2); font-size: 0.9rem; }
-    footer .credits { color: var(--ink-2); font-size: 0.85rem; margin-top: 0.7rem; }
-    footer .conf { color: var(--ink-3); font-size: 0.8rem; margin-top: 0.9rem; max-width: 560px; margin-left: auto; margin-right: auto; }
-
-    @media (max-width: 860px) {
-        .tiles { grid-template-columns: repeat(2, 1fr); }
-        .duo { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-        .tiles { grid-template-columns: 1fr; }
-        header.hero { padding-top: 3rem; }
-    }
-    /* ── Aviso de confidencialidad y autoría ─────────────────── */
-    .notice {
-        display: flex; align-items: flex-start; gap: 0.9rem; text-align: left;
-        max-width: 760px; margin: 0 auto 2.2rem; padding: 0.95rem 1.25rem;
-        background: #2b2b33; border: 1.5px solid #facc15; border-radius: 12px;
-        color: #ffffff; font-size: 0.92rem; line-height: 1.55;
-        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.08);
-    }
-    .notice svg { flex-shrink: 0; width: 28px; height: 28px; margin-top: 0.05rem; }
-    .notice strong { display: block; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 0.15rem; }
-    .notice p { color: #ffffff; margin: 0; }
-    .author {
-        display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.5rem;
-        margin-top: 1.4rem; padding: 0.5rem 1.1rem; border-radius: 999px;
-        background: var(--accent-soft); border: 1px solid var(--accent-line);
-        font-size: 0.88rem; color: var(--ink);
-    }
-    .author b { color: var(--accent); font-weight: 650; }
-</style>
+<title>Datasets de visión sin anotaciones duplicadas — Iván Herrero</title>
+<meta name="description" content="Caso real en una empresa de ingeniería: editor de escritorio a medida para preparar datasets de 3.000 imágenes sin anotaciones duplicadas ni cajas desplazadas, y sin que las imágenes salgan de la empresa.">
+<link rel="canonical" href="https://ivanher97.github.io/auditoria-ia/projects/Showcase_Annotations_App.html">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Ethic AI · Iván Herrero">
+<meta property="og:title" content="Datasets de visión sin anotaciones duplicadas — Iván Herrero">
+<meta property="og:description" content="Caso real en una empresa de ingeniería: editor de escritorio a medida para preparar datasets de 3.000 imágenes sin anotaciones duplicadas ni cajas desplazadas, y sin que las imágenes salgan de la empresa.">
+<meta property="og:url" content="https://ivanher97.github.io/auditoria-ia/projects/Showcase_Annotations_App.html">
+<meta property="og:image" content="https://ivanher97.github.io/auditoria-ia/assets/img/og/og-annotations-app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Datasets de visión sin anotaciones duplicadas — Iván Herrero">
+<meta name="twitter:description" content="Caso real en una empresa de ingeniería: editor de escritorio a medida para preparar datasets de 3.000 imágenes sin anotaciones duplicadas ni cajas desplazadas, y sin que las imágenes salgan de la empresa.">
+<meta name="twitter:image" content="https://ivanher97.github.io/auditoria-ia/assets/img/og/og-annotations-app.png">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="../assets/css/showcase.css?v=4">
 </head>
-<body data-view="user">
+<body data-view="hr">
 
-<nav class="topbar">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<nav class="topbar" aria-label="Navegación del caso">
     <div class="wrap">
-        <div class="brand">Annotations App <span class="v">V0.1</span><span class="brand-logo" role="img" aria-label="Logo IA &amp; Automatizaciones"></span></div>
+        <div class="topbar-left">
+            <a href="../index.html" class="brand" aria-label="Ethic AI, página principal"><img src="../assets/img/isotipo.png" alt="" width="32" height="32"><span>Ethic AI</span></a>
+            <a href="../index.html#proyectos" class="back-link"><svg class="icon" data-icon="arrow-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Todos los casos</a>
+        </div>
         <div class="seg" role="tablist" aria-label="Nivel de detalle">
-            <button type="button" data-view-btn="user" class="active" role="tab" aria-selected="true">👤 Nivel usuario</button>
-            <button type="button" data-view-btn="tech" role="tab" aria-selected="false">⚙️ Nivel técnico</button>
+            <button type="button" data-view-btn="hr" class="active" role="tab" aria-selected="true"><svg class="icon" data-icon="users" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Visión general</button>
+            <button type="button" data-view-btn="pm" role="tab" aria-selected="false"><svg class="icon" data-icon="settings" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Visión técnica</button>
         </div>
     </div>
 </nav>
 
-<header class="hero">
+<header class="hero theme-dark">
     <div class="wrap">
         <div class="notice" role="note">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5Z" fill="#facc15" stroke="#facc15" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#1a1a1f" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#1a1a1f"/></svg>
             <div><strong>Código confidencial</strong><p>El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p></div>
         </div>
-        <span class="kicker">Visión por computador · herramienta de escritorio</span>
-        <h1><span class="grad">Corregir un dataset YOLO<br>a la velocidad del teclado</span></h1>
-        <p class="pitch">Editor de escritorio para revisar, corregir y crear anotaciones de detección de objetos en formato YOLO, con un conversor complementario a COCO. Pensado para el trabajo real con datasets: filtrar por clase, editar cajas con precisión de 6 decimales y exportar sin tocar una línea de código.</p>
-        <div class="author"><b>👤 Diseño, arquitectura y desarrollo:</b> Iván Herrero Galván</div>
+        <div class="hero-meta"><span class="product">Annotations App</span><span class="status">En uso</span></div>
+        <p class="kicker">Visión por computador · empresa de ingeniería</p>
+        <h1><span class="grad">Datos limpios para entrenar<br>modelos de visión</span></h1>
+        <p class="pitch">Un modelo de visión por computador aprende de miles de imágenes marcadas a mano, errores incluidos. Con las herramientas genéricas se colaban anotaciones duplicadas y cajas que se desplazaban al generar variaciones de las imágenes. Este editor de escritorio, hecho a medida, corta esos errores antes de entrenar.</p>
+        <div class="author"><b><svg class="icon" data-icon="user" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Arquitectura y desarrollo evolutivo:</b> Iván Herrero Galván · Diseño de interfaz y versión inicial: Devi Tin Sein</div>
 
-        <div class="tiles">
+        <div class="tiles only-hr" aria-label="Cifras de negocio">
+            <div class="tile"><div class="label">Imágenes por dataset</div><div class="value">3.000</div><div class="note">Preparadas y revisadas con la app</div></div>
+            <div class="tile"><div class="label">Buscar las imágenes de una clase</div><div class="value">1 paso</div><div class="note">Escribir «6,8,12» y filtrar al instante</div></div>
+            <div class="tile"><div class="label">Instalación necesaria</div><div class="value">0</div><div class="note">Ejecutable .exe, sin servidor</div></div>
+            <div class="tile"><div class="label">Datos fuera de la empresa</div><div class="value">0</div><div class="note">Las imágenes no salen del equipo</div></div>
+        </div>
+
+        <div class="tiles only-pm" aria-label="Cifras técnicas">
             <div class="tile"><div class="label">Precisión de coordenadas</div><div class="value">6</div><div class="note">Decimales, normalizadas 0–1</div></div>
             <div class="tile"><div class="label">Historial de deshacer</div><div class="value">15</div><div class="note">Estados por imagen</div></div>
             <div class="tile"><div class="label">Formatos de imagen</div><div class="value">5</div><div class="note">jpg · jpeg · png · bmp · webp</div></div>
@@ -252,47 +73,47 @@
     </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="contenido">
 
-    <!-- ══════════ NIVEL USUARIO ══════════ -->
-    <section class="only-user">
+    <!-- ══════════ VISIÓN GENERAL ══════════ -->
+    <section class="only-hr">
         <h2>El problema y la solución</h2>
-        <p class="sub">Un dataset de detección de objetos vive en ficheros de texto plano: un .txt por imagen con números normalizados. Revisar y corregir eso a mano no escala.</p>
+        <p class="sub">Un modelo de visión aprende lo que dicen sus anotaciones, también lo que dicen mal. En un dataset de 3.000 imágenes, un error repetido no se ve a simple vista, pero el modelo lo aprende.</p>
         <div class="duo">
             <div class="panel trouble">
-                <h3>😓 Antes</h3>
+                <h3><svg class="icon" data-icon="circle-x" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>Antes</h3>
                 <ul>
-                    <li>Corregir una caja significaba editar números a ciegas en un .txt.</li>
-                    <li>Encontrar las imágenes de una clase concreta: abrirlas una a una.</li>
+                    <li>Con las herramientas genéricas se colaban anotaciones duplicadas: el mismo objeto marcado dos veces, y el modelo aprendía de ese error.</li>
+                    <li>Al girar, recortar o escalar las imágenes para tener más ejemplos (aumento de datos), algunas cajas dejaban de estar sobre su objeto.</li>
+                    <li>Encontrar las imágenes de una clase concreta era lento y engorroso.</li>
                     <li>Borrar una imagen y olvidar su etiqueta dejaba el dataset inconsistente.</li>
-                    <li>Convertir a COCO: script ad-hoc distinto en cada ocasión.</li>
                 </ul>
             </div>
             <div class="panel fix">
-                <h3>✨ Ahora</h3>
+                <h3><svg class="icon" data-icon="circle-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Ahora</h3>
                 <ul>
-                    <li>Cada caja se ve sobre la imagen y se corrige arrastrando o con las flechas.</li>
+                    <li>Cada caja se ve sobre la imagen con su número: un duplicado salta a la vista y se borra con una tecla.</li>
+                    <li>Las coordenadas se guardan siempre en el mismo formato, con precisión fija y dentro de la imagen: las cajas siguen sobre su objeto.</li>
                     <li>Escribir «6,8,12» filtra al instante las imágenes que contienen esas clases.</li>
                     <li>El borrado elimina imagen y etiqueta juntas: sin huérfanos.</li>
-                    <li>Un comando convierte todo el dataset a COCO de forma reproducible.</li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <section class="only-user">
+    <section class="only-hr">
         <h2>Lo que aporta</h2>
         <div class="cards">
-            <div class="card"><span class="ico">🎯</span><h3>Edición precisa</h3><p>Dibuja cajas arrastrando, muévelas, redimensiona desde las esquinas o ajusta al detalle con las flechas del teclado y un panel numérico con 6 decimales.</p></div>
-            <div class="card"><span class="ico">🔍</span><h3>Filtros inteligentes</h3><p>Filtra por clases, por nombre de fichero, muestra solo las cajas de las clases filtradas u oculta las preexistentes para revisar únicamente lo nuevo.</p></div>
-            <div class="card"><span class="ico">🔎</span><h3>Zoom y paneo</h3><p>Zoom con la rueda hacia donde apunta el cursor (hasta ×10) y paneo con el botón derecho: los objetos pequeños dejan de ser un problema.</p></div>
-            <div class="card"><span class="ico">⌨️</span><h3>Pensada para teclado</h3><p>Guardar, copiar y pegar cajas, deshacer, navegar entre imágenes y mover la selección: todo sin soltar el teclado, con confirmación visual en pantalla.</p></div>
-            <div class="card"><span class="ico">🗑️</span><h3>Limpieza segura</h3><p>Eliminar una imagen borra también su etiqueta y actualiza la lista: el dataset nunca queda a medias. La app recuerda tu última carpeta al arrancar.</p></div>
-            <div class="card"><span class="ico">📦</span><h3>Ejecutable directo</h3><p>Se distribuye como .exe: no requiere instalar Python ni dependencias. Doble clic y a anotar.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="target" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3>Edición precisa</h3><p>Dibuja cajas arrastrando, muévelas, redimensiona desde las esquinas o ajusta al detalle con las flechas del teclado o escribiendo la posición exacta.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="search" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Filtros inteligentes</h3><p>Filtra por clases, por nombre de fichero, muestra solo las cajas de las clases filtradas u oculta las preexistentes para revisar únicamente lo nuevo.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="zoom-in" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></span><h3>Zoom y paneo</h3><p>Zoom con la rueda hacia donde apunta el cursor (hasta ×10) y paneo con el botón derecho: los objetos pequeños dejan de ser un problema.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="keyboard" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></span><h3>Pensada para teclado</h3><p>Guardar, copiar y pegar cajas, deshacer, navegar entre imágenes y mover la selección: todo sin soltar el teclado, con confirmación visual en pantalla.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="trash-2" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><h3>Limpieza segura</h3><p>Eliminar una imagen borra también su etiqueta y actualiza la lista: el dataset nunca queda a medias. La app recuerda tu última carpeta al arrancar.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="package" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></span><h3>Ejecutable directo</h3><p>Se distribuye como .exe: no requiere instalar Python ni dependencias. Doble clic y a anotar.</p></div>
         </div>
     </section>
 
-    <section class="only-user">
+    <section class="only-hr">
         <h2>Atajos de teclado</h2>
         <p class="sub">El flujo de trabajo completo cabe en una mano.</p>
         <div class="keys">
@@ -309,9 +130,34 @@
         </div>
     </section>
 
-    <section class="only-user">
+
+    <!-- ══════════ ASÍ SE VE (vista general) ══════════
+         Pendiente (material de Iván): capturas anonimizadas o un GIF de 10 s.
+         Para activarla, quitar el atributo hidden y añadir una o dos figuras:
+         <figure class="window"><img src="../assets/img/casos/CASO-1.webp" width="1280" height="800" loading="lazy" alt="Descripción"><figcaption>Qué se ve</figcaption></figure>
+    -->
+    <section class="only-hr" id="asi-se-ve" hidden>
+        <h2>Así se ve</h2>
+        <p class="sub">Capturas reales de la aplicación, con los datos difuminados.</p>
+        <div class="shots"></div>
+    </section>
+
+    <!-- ══════════ PIPELINE (compartido, con doble lectura) ══════════ -->
+    <section>
+        <h2>El flujo de trabajo, paso a paso</h2>
+        <p class="sub">Haz clic en cada paso para ver el detalle. La explicación cambia según la vista elegida arriba (usuario o técnica).</p>
+        <div class="steps" id="steps"></div>
+        <div class="step-detail" id="stepDetail"></div>
+        <p class="hint"><svg class="icon" data-icon="lightbulb" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
+    </section>
+
+    <section class="only-hr">
         <h2>Preguntas frecuentes</h2>
         <div class="faq">
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Por qué no usar una herramienta de anotación ya existente?</button>
+                <div class="faq-a"><p>Porque con las herramientas genéricas aparecían anotaciones duplicadas y cajas que se desplazaban al generar variaciones de las imágenes, y esos errores acababan en el modelo. Una herramienta propia controla exactamente cómo se guarda cada anotación, hace solo lo que pide el trabajo y no saca las imágenes de la empresa.</p></div>
+            </div>
             <div class="faq-item">
                 <button type="button" class="faq-q" aria-expanded="false">¿Qué es el formato YOLO?</button>
                 <div class="faq-a"><p>Un estándar de anotación para detección de objetos: junto a cada imagen hay un fichero .txt con una línea por objeto — la clase y la posición de su caja (centro, ancho y alto) en valores de 0 a 1, independientes del tamaño de la imagen. La app lee y escribe exactamente ese formato.</p></div>
@@ -335,17 +181,27 @@
         </div>
     </section>
 
-    <!-- ══════════ PIPELINE (compartido, con doble lectura) ══════════ -->
-    <section>
-        <h2>El flujo de trabajo, paso a paso</h2>
-        <p class="sub">Haz clic en cada paso para ver el detalle. La explicación cambia según la vista elegida arriba (usuario o técnica).</p>
-        <div class="steps" id="steps"></div>
-        <div class="step-detail" id="stepDetail"></div>
-        <p class="hint">💡 Consejo: cambia entre «Nivel usuario» y «Nivel técnico» en la barra superior y vuelve a pulsar un paso.</p>
+    <!-- ══════════ ROI (compartido: primero en la vista general) ══════════ -->
+    <section class="roi">
+        <h2>Retorno de la inversión</h2>
+        <div class="roi-hero"><span class="big">3.000</span><span class="cap">imágenes por dataset, sin duplicados ni cajas desplazadas</span><span class="basis">Corregir un error de anotación al revisar cuesta un segundo; descubrirlo cuando el modelo ya ha aprendido de él cuesta un entrenamiento.</span></div>
+        <p class="legend"><b>Cómo leer este caso:</b> aquí el retorno no se mide en horas, sino en calidad del dato. La app no se hizo para anotar más rápido, sino para que el modelo no aprenda de anotaciones erróneas.</p>
+        <div class="table-wrap">
+            <table class="data compare">
+                <thead><tr><th>Concepto</th><th>Herramienta genérica</th><th>Annotations App</th></tr></thead>
+                <tbody>
+                    <tr class="hl"><td>Anotaciones duplicadas</td><td>Se colaban sin que nadie las viera</td><td>Cada caja se ve con su número: se detectan y se borran al revisar</td></tr>
+                    <tr class="hl"><td>Cajas al aumentar datos</td><td>Algunas dejaban de estar sobre su objeto</td><td>Coordenadas en un único formato, con precisión fija y dentro de la imagen</td></tr>
+                    <tr><td>Funciones</td><td>Pensada para cualquier proyecto, con opciones que el equipo no usa</td><td>Solo lo que pide el trabajo: filtros por clase, edición con teclado y exportación al formato de entrenamiento</td></tr>
+                    <tr><td>Dónde están las imágenes</td><td>En la nube del proveedor o en un servidor propio que hay que mantener</td><td>En el ordenador de quien anota: no salen de la empresa</td></tr>
+                    <tr><td>Buscar las imágenes de una clase</td><td>Recorrer el dataset o montar filtros a mano</td><td>Escribir las clases y filtrar al instante</td></tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 
-    <!-- ══════════ NIVEL TÉCNICO ══════════ -->
-    <section class="only-tech">
+    <!-- ══════════ VISIÓN TÉCNICA ══════════ -->
+    <section class="only-pm">
         <h2>Arquitectura por capas</h2>
         <p class="sub">Separación estricta de responsabilidades: los widgets pintan y emiten señales, los controladores orquestan, el core decide y persiste. El conversor es un proceso independiente cuyo único contrato con el editor es el dataset en disco. Haz clic en cualquier pieza.</p>
 
@@ -375,75 +231,75 @@
                 <!-- UI -->
                 <g class="arch-node" data-arch="mainwindow" tabindex="0" role="button" aria-label="MainWindow">
                     <rect x="20" y="55" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="110" y="80" text-anchor="middle">🪟 MainWindow</text>
+                    <text class="t-name" x="110" y="80" text-anchor="middle">MainWindow</text>
                     <text class="t-sub" x="110" y="97" text-anchor="middle">composición · atajos · settings</text>
                 </g>
                 <g class="arch-node" data-arch="viewer" tabindex="0" role="button" aria-label="ImageViewer">
                     <rect x="20" y="135" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="110" y="160" text-anchor="middle">🖼️ ImageViewer</text>
+                    <text class="t-name" x="110" y="160" text-anchor="middle">ImageViewer</text>
                     <text class="t-sub" x="110" y="177" text-anchor="middle">lienzo: dibujo · zoom · pan</text>
                 </g>
                 <g class="arch-node" data-arch="infopanel" tabindex="0" role="button" aria-label="InfoPanel">
                     <rect x="20" y="215" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="110" y="240" text-anchor="middle">🎛️ InfoPanel</text>
+                    <text class="t-name" x="110" y="240" text-anchor="middle">InfoPanel</text>
                     <text class="t-sub" x="110" y="257" text-anchor="middle">edición numérica · acciones</text>
                 </g>
                 <g class="arch-node" data-arch="toast" tabindex="0" role="button" aria-label="Toast y lista">
                     <rect x="20" y="295" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="110" y="320" text-anchor="middle">💬 Toast · ListItem</text>
+                    <text class="t-name" x="110" y="320" text-anchor="middle">Toast · ListItem</text>
                     <text class="t-sub" x="110" y="337" text-anchor="middle">feedback no bloqueante</text>
                 </g>
 
                 <!-- Controllers -->
                 <g class="arch-node" data-arch="listctrl" tabindex="0" role="button" aria-label="ImageListController">
                     <rect x="230" y="95" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="320" y="120" text-anchor="middle">📋 ImageListController</text>
+                    <text class="t-name" x="320" y="120" text-anchor="middle">ImageListController</text>
                     <text class="t-sub" x="320" y="137" text-anchor="middle">filtros · navegación · borrado</text>
                 </g>
                 <g class="arch-node" data-arch="annctrl" tabindex="0" role="button" aria-label="AnnotationController">
                     <rect x="230" y="215" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="320" y="240" text-anchor="middle">✏️ AnnotationController</text>
+                    <text class="t-name" x="320" y="240" text-anchor="middle">AnnotationController</text>
                     <text class="t-sub" x="320" y="257" text-anchor="middle">undo · clipboard · guardado</text>
                 </g>
 
                 <!-- Core -->
                 <g class="arch-node" data-arch="datasetmgr" tabindex="0" role="button" aria-label="DatasetManager">
                     <rect x="440" y="55" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="530" y="80" text-anchor="middle">🗂️ DatasetManager</text>
+                    <text class="t-name" x="530" y="80" text-anchor="middle">DatasetManager</text>
                     <text class="t-sub" x="530" y="97" text-anchor="middle">indexado · filtros · rutas</text>
                 </g>
                 <g class="arch-node" data-arch="yoloio" tabindex="0" role="button" aria-label="yolo_io">
                     <rect x="440" y="175" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="530" y="200" text-anchor="middle">📄 yolo_io</text>
+                    <text class="t-name" x="530" y="200" text-anchor="middle">yolo_io</text>
                     <text class="t-sub" x="530" y="217" text-anchor="middle">parseo y guardado .txt</text>
                 </g>
                 <g class="arch-node" data-arch="model" tabindex="0" role="button" aria-label="BoundingBox">
                     <rect x="440" y="295" width="180" height="58" rx="12"/>
-                    <text class="t-name" x="530" y="320" text-anchor="middle">📦 BoundingBox</text>
+                    <text class="t-name" x="530" y="320" text-anchor="middle">BoundingBox</text>
                     <text class="t-sub" x="530" y="337" text-anchor="middle">dataclass · slots</text>
                 </g>
 
                 <!-- Disco -->
                 <g class="arch-node" data-arch="disk" tabindex="0" role="button" aria-label="Dataset en disco">
                     <rect x="640" y="115" width="120" height="70" rx="12"/>
-                    <text class="t-name" x="700" y="145" text-anchor="middle">📁 dataset</text>
+                    <text class="t-name" x="700" y="145" text-anchor="middle">dataset</text>
                     <text class="t-sub" x="700" y="163" text-anchor="middle">images/ · labels/</text>
                 </g>
                 <g class="arch-node" data-arch="cocojson" tabindex="0" role="button" aria-label="Salida COCO">
                     <rect x="640" y="300" width="120" height="70" rx="12"/>
-                    <text class="t-name" x="700" y="330" text-anchor="middle">🧾 COCO</text>
+                    <text class="t-name" x="700" y="330" text-anchor="middle">COCO</text>
                     <text class="t-sub" x="700" y="348" text-anchor="middle">annotations.json</text>
                 </g>
 
                 <!-- Transversales -->
                 <g class="arch-node" data-arch="utils" tabindex="0" role="button" aria-label="Utilidades">
                     <rect x="20" y="390" width="390" height="52" rx="12"/>
-                    <text class="t-name" x="215" y="412" text-anchor="middle">🧰 utils — geometry · logger</text>
+                    <text class="t-name" x="215" y="412" text-anchor="middle">utils — geometry · logger</text>
                     <text class="t-sub" x="215" y="429" text-anchor="middle">funciones puras y transversales</text>
                 </g>
                 <g class="arch-node" data-arch="converter" tabindex="0" role="button" aria-label="Conversor YOLO a COCO">
                     <rect x="440" y="390" width="180" height="52" rx="12"/>
-                    <text class="t-name" x="530" y="412" text-anchor="middle">⚙️ CLI YOLO → COCO</text>
+                    <text class="t-name" x="530" y="412" text-anchor="middle">CLI YOLO → COCO</text>
                     <text class="t-sub" x="530" y="429" text-anchor="middle">app complementaria · batch</text>
                 </g>
             </svg>
@@ -451,12 +307,12 @@
         <div class="step-detail" id="archDetail"></div>
     </section>
 
-    <section class="only-tech">
+    <section class="only-pm">
         <h2>De monolito a capas</h2>
         <p class="sub">El proyecto es un refactor evolutivo en marcha: la app funcionaba, pero no podía crecer. La reescritura se hace por fases documentadas, sin big-bang y sin romper la herramienta que el equipo usa.</p>
         <div class="duo">
             <div class="panel trouble">
-                <h3>🧱 Punto de partida (legacy)</h3>
+                <h3><svg class="icon" data-icon="box" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Punto de partida (legacy)</h3>
                 <ul>
                     <li>Un único fichero de ~800 líneas: UI, estado, geometría y persistencia entrelazados.</li>
                     <li>Imposible de testear sin levantar toda la interfaz Qt.</li>
@@ -464,7 +320,7 @@
                 </ul>
             </div>
             <div class="panel fix">
-                <h3>🏗️ Hoy (src/, 14 módulos)</h3>
+                <h3><svg class="icon" data-icon="layers" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>Hoy (src/, 14 módulos)</h3>
                 <ul>
                     <li><b>core</b> sin ningún import de UI: dataset, modelo y persistencia testables en aislamiento.</li>
                     <li><b>controllers</b> que orquestan mediante señales/slots de Qt, sin lógica en los widgets.</li>
@@ -475,7 +331,7 @@
         </div>
     </section>
 
-    <section class="only-tech">
+    <section class="only-pm">
         <h2>Decisiones técnicas y su porqué</h2>
         <div class="cards">
             <div class="card decision"><span class="why">Integridad de datos</span><h3>Coordenadas normalizadas como única verdad</h3><p>El modelo solo conoce valores 0–1; la conversión a píxeles ocurre exclusivamente al pintar (<code>geometry.py</code>). Zoom, paneo o redimensionar la ventana jamás pueden corromper una anotación, y guardar es solo formatear con 6 decimales.</p></div>
@@ -487,7 +343,7 @@
         </div>
     </section>
 
-    <section class="only-tech">
+    <section class="only-pm">
         <h2>Stack tecnológico</h2>
         <div class="chips">
             <span class="chip"><b>Python 3.12</b></span>
@@ -501,98 +357,84 @@
         </div>
     </section>
 
-    <section class="only-tech">
+    <section class="only-pm">
         <h2>Estado del proyecto</h2>
         <div class="estado">
             <h3>Refactor evolutivo en curso — guiado por documentación propia</h3>
             <p>La aplicación es funcional y se usa: carga de datasets, filtros, edición completa de cajas (dibujo, arrastre, redimensionado, teclado), undo, guardado YOLO, borrado seguro y conversión a COCO. La migración desde el monolito sigue una guía de refactor de 7 fases versionada en el repo, con un documento de estado que audita el avance con autocrítica: qué fronteras están cerradas y cuáles no.</p>
             <p><b>Hecho:</b> separación core/UI/controllers/utils, core encapsulado (caches privadas, propiedades inmutables), persistencia YOLO aislada, geometría extraída a funciones puras.</p>
-            <p><b>En curso (julio 2026):</b> cerrar las últimas fronteras entre UI y core, añadir la suite de tests (geometry y yolo_io como primeros candidatos: puras y sin Qt) y descomponer <code>ImageViewer</code>, la clase más compleja del proyecto.</p>
+            <p><b>Siguiente fase:</b> cerrar las últimas fronteras entre UI y core, añadir la suite de tests (geometry y yolo_io como primeros candidatos: puras y sin Qt) y descomponer <code>ImageViewer</code>, la clase más compleja del proyecto.</p>
+        </div>
+    </section>
+
+    <!-- ══════════ LLAMADA FINAL (ambas vistas) ══════════ -->
+    <section class="cta-final" aria-labelledby="cta-title">
+        <div class="cta-box theme-dark">
+            <h2 id="cta-title">¿Tu equipo tiene un proceso parecido?</h2>
+            <p>En un diagnóstico gratuito de 15 minutos te digo con honestidad si se puede automatizar, cuánto tiempo liberarías y si de verdad hace falta IA.</p>
+            <div class="cta-actions">
+                <a href="../index.html#contacto" data-booking class="btn btn-primary" data-track="Reservar" data-track-location="showcase-final"><svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Reservar diagnóstico gratis</a>
+                <a href="../index.html#proyectos" class="btn btn-secondary">Ver otros casos</a>
+            </div>
         </div>
     </section>
 
 </main>
 
-<footer>
+<footer class="site-footer">
     <div class="wrap">
-        <div class="sig">Iván Herrero Galván</div>
-        <div class="role">Applied AI Engineer</div>
-        <p class="credits">Diseño UI y desarrollo inicial: Devi Tin Sein · Arquitectura de software y desarrollo evolutivo: Iván Herrero Galván</p>
+        <nav class="case-nav" id="caseNav" aria-label="Otros casos"></nav>
+        <div class="footer-grid">
+            <div>
+                <div class="sig">Iván Herrero Galván</div>
+                <div class="role">Applied AI Engineer</div>
+                <p class="credits">Arquitectura y desarrollo evolutivo: Iván Herrero Galván · Diseño de interfaz y versión inicial: Devi Tin Sein</p>
+            </div>
+            <nav aria-label="Legal">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../legal/aviso-legal.html">Aviso legal</a></li>
+                    <li><a href="../legal/privacidad.html">Privacidad</a></li>
+                    <li><a href="../legal/cookies.html">Cookies</a></li>
+                </ul>
+            </nav>
+        </div>
     </div>
 </footer>
 
+<a href="../index.html#contacto" data-booking class="btn btn-primary sticky-cta" data-track="Reservar" data-track-location="showcase-movil" aria-hidden="true" tabindex="-1"><svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Reservar diagnóstico gratis</a>
+
 <script>
-(function () {
-    'use strict';
-
-    var viewBtns = document.querySelectorAll('[data-view-btn]');
-    viewBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            document.body.dataset.view = btn.dataset.viewBtn;
-            viewBtns.forEach(function (b) {
-                b.classList.toggle('active', b === btn);
-                b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-            });
-            renderStepDetail();
-        });
-    });
-
-    /* ── Pipeline ── */
-    var STEPS = [
+/* Datos del caso: el comportamiento está en assets/js/showcase.js */
+window.SHOWCASE = {
+    steps: [
         {
             t: 'Cargar el dataset',
-            user: 'Se elige la carpeta del dataset con el explorador de siempre. La app comprueba que tenga la estructura correcta (images/ y labels/), indexa las imágenes válidas y, la próxima vez que arranque, reabre sola la última carpeta usada.',
-            tech: 'QFileDialog nativo → DatasetManager.load_dataset() valida la estructura, indexa solo extensiones soportadas y expone el índice como tuplas inmutables (la UI no puede mutarlo). QSettings persiste la última ruta entre sesiones. Los ficheros no válidos se registran en el log, no revientan la carga.'
+            hr: 'Se elige la carpeta del dataset con el explorador de siempre. La app comprueba que tenga la estructura correcta (images/ y labels/), indexa las imágenes válidas y, la próxima vez que arranque, reabre sola la última carpeta usada.',
+            pm: 'QFileDialog nativo → DatasetManager.load_dataset() valida la estructura, indexa solo extensiones soportadas y expone el índice como tuplas inmutables (la UI no puede mutarlo). QSettings persiste la última ruta entre sesiones. Los ficheros no válidos se registran en el log, no revientan la carga.'
         },
         {
             t: 'Filtrar y navegar',
-            user: 'Con miles de imágenes, encontrar las que importan es el primer problema. Se filtra por clases («6,8,12»), por trozo del nombre de fichero, o ambos; los contadores muestran cuántas quedan. Flechas o botones para avanzar, y el nombre se copia con un clic.',
-            tech: 'El filtrado vive en el core: DatasetManager parsea los IDs y lee los labels bajo demanda para decidir qué imágenes contienen esas clases. ImageListController reconstruye la QListWidget con widgets custom y emite image_selected; la ventana solo reacciona a la señal.'
+            hr: 'Con miles de imágenes, encontrar las que importan es el primer problema. Se filtra por clases («6,8,12»), por trozo del nombre de fichero, o ambos; los contadores muestran cuántas quedan. Flechas o botones para avanzar, y el nombre se copia con un clic.',
+            pm: 'El filtrado vive en el core: DatasetManager parsea los IDs y lee los labels bajo demanda para decidir qué imágenes contienen esas clases. ImageListController reconstruye la QListWidget con widgets custom y emite image_selected; la ventana solo reacciona a la señal.'
         },
         {
             t: 'Editar las cajas',
-            user: 'Cada anotación se ve sobre la imagen con su clase y número de línea. Se dibuja una caja nueva con Espacio, se mueve arrastrando, se redimensiona por las esquinas o se ajusta fino con las flechas. Zoom con la rueda, paneo con el botón derecho, copiar/pegar cajas y deshacer hasta 15 pasos.',
-            tech: 'ImageViewer traduce píxeles ↔ coordenadas normalizadas con funciones puras de geometry.py, hace hit-testing de esquinas para el redimensionado y clampa siempre a [0,1]. AnnotationController es el dueño del estado: antes de cada acción destructiva guarda un snapshot (deepcopy, máx. 15) que alimenta el undo. El panel numérico y el lienzo se sincronizan por señales, con guardas anti-bucle.'
+            hr: 'Cada anotación se ve sobre la imagen con su clase y número de línea. Se dibuja una caja nueva con Espacio, se mueve arrastrando, se redimensiona por las esquinas o se ajusta fino con las flechas. Zoom con la rueda, paneo con el botón derecho, copiar/pegar cajas y deshacer hasta 15 pasos.',
+            pm: 'ImageViewer traduce píxeles ↔ coordenadas normalizadas con funciones puras de geometry.py, hace hit-testing de esquinas para el redimensionado y clampa siempre a [0,1]. AnnotationController es el dueño del estado: antes de cada acción destructiva guarda un snapshot (deepcopy, máx. 15) que alimenta el undo. El panel numérico y el lienzo se sincronizan por señales, con guardas anti-bucle.'
         },
         {
-            t: 'Guardar en YOLO',
-            user: 'Ctrl+S o el botón de guardar escriben las etiquetas de la imagen actual y lo confirman con una notificación flotante. Si una imagen sobra, el borrado elimina imagen y etiqueta a la vez para que el dataset nunca quede inconsistente.',
-            tech: 'yolo_io.save_yolo_labels() escribe el formato canónico «class cx cy w h» con 6 decimales, UTF-8. La lectura es tolerante: líneas corruptas se omiten con warning (con número de línea) en vez de abortar. El borrado del par imagen-etiqueta y la actualización del índice viven en DatasetManager, no en la UI.'
+            t: 'Guardar las etiquetas',
+            hr: 'Ctrl+S o el botón de guardar escriben las etiquetas de la imagen actual y lo confirman con una notificación flotante. Si una imagen sobra, el borrado elimina imagen y etiqueta a la vez para que el dataset nunca quede inconsistente.',
+            pm: 'yolo_io.save_yolo_labels() escribe el formato canónico «class cx cy w h» con 6 decimales, UTF-8. La lectura es tolerante: líneas corruptas se omiten con warning (con número de línea) en vez de abortar. El borrado del par imagen-etiqueta y la actualización del índice viven en DatasetManager, no en la UI.'
         },
         {
-            t: 'Exportar a COCO',
-            user: 'Cuando el dataset está listo, la herramienta complementaria lo convierte a formato COCO con un solo comando: crea una carpeta nueva con las imágenes copiadas y un único fichero annotations.json. Las imágenes sin defectos (sin anotaciones) se conservan como imágenes OK, y el original no se toca.',
-            tech: 'CLI independiente (argparse + Pillow): lee las dimensiones reales de cada imagen y convierte cada caja normalizada a [x_min, y_min, w, h] en píxeles absolutos con clamping a los límites. Las imágenes con label vacío o sin label entran en images sin annotations (ejemplos negativos), y las categorías se autodetectan de los class_id presentes. Salida: carpeta espejo + annotations.json indentado.'
+            t: 'Exportar para entrenar',
+            hr: 'Cuando el dataset está listo, la herramienta complementaria lo convierte con un solo comando al formato estándar que usan los programas de entrenamiento (COCO): crea una carpeta nueva con las imágenes copiadas y un único fichero de anotaciones. Las imágenes sin defectos (sin anotaciones) se conservan como imágenes OK, y el original no se toca.',
+            pm: 'CLI independiente (argparse + Pillow): lee las dimensiones reales de cada imagen y convierte cada caja normalizada a [x_min, y_min, w, h] en píxeles absolutos con clamping a los límites. Las imágenes con label vacío o sin label entran en images sin annotations (ejemplos negativos), y las categorías se autodetectan de los class_id presentes. Salida: carpeta espejo + annotations.json indentado.'
         }
-    ];
-
-    var stepsEl = document.getElementById('steps');
-    var stepDetailEl = document.getElementById('stepDetail');
-    var currentStep = 0;
-
-    STEPS.forEach(function (s, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'step' + (i === 0 ? ' active' : '');
-        b.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t">' + s.t + '</span>';
-        b.addEventListener('click', function () {
-            currentStep = i;
-            stepsEl.querySelectorAll('.step').forEach(function (el, j) {
-                el.classList.toggle('active', j === i);
-            });
-            renderStepDetail();
-        });
-        stepsEl.appendChild(b);
-    });
-
-    function renderStepDetail() {
-        var s = STEPS[currentStep];
-        var mode = document.body.dataset.view === 'tech' ? 'tech' : 'user';
-        stepDetailEl.innerHTML = '<h3>Paso ' + (currentStep + 1) + ' — ' + s.t + '</h3><p>' + s[mode] + '</p>';
-    }
-
-    /* ── Diagrama de arquitectura ── */
-    var ARCH = {
+    ],
+    arch: {
         mainwindow: { t: 'MainWindow — composición, no lógica', d: 'Construye la ventana (splitter de tres paneles: lista, lienzo, panel de edición), registra los atajos globales con QShortcut y recuerda el último dataset vía QSettings. Toda la lógica está delegada: conecta señales de widgets con controladores y no toca datos directamente.' },
         viewer: { t: 'ImageViewer — el lienzo interactivo', d: 'El widget más complejo: pinta imagen y cajas en paintEvent, hace hit-testing de esquinas, gestiona arrastres para mover/redimensionar/dibujar, zoom hacia el cursor con la rueda (×0.1–×10) y paneo con botón derecho. Solo traduce entre píxeles de pantalla y coordenadas normalizadas — nunca decide qué se guarda: emite señales y el controlador resuelve.' },
         infopanel: { t: 'InfoPanel — edición numérica exacta', d: 'Spinboxes con 6 decimales para clase, centro y dimensiones de la caja seleccionada, sincronizados en ambos sentidos con el lienzo. Sus botones emiten un Enum (PanelAction) en vez de strings mágicos, y una guarda interna evita bucles de señales al refrescar valores programáticamente.' },
@@ -606,41 +448,12 @@
         cocojson: { t: 'Salida COCO — lista para entrenar', d: 'Carpeta espejo con las imágenes copiadas y un único annotations.json con las secciones images, annotations y categories. Las cajas van en píxeles absolutos [x_min, y_min, w, h] con áreas precalculadas, y las imágenes sin anotaciones se conservan como ejemplos negativos.' },
         utils: { t: 'utils — funciones puras transversales', d: 'geometry.py concentra el mapeo píxel ↔ normalizado y el clamping de cajas: funciones puras sin Qt, los primeros candidatos a tests unitarios. logger.py configura consola + fichero y detecta si corre empaquetado con PyInstaller para escribir los logs junto al ejecutable, nunca en System32.' },
         converter: { t: 'CLI YOLO → COCO — la app complementaria', d: 'Script independiente con argparse: recorre los labels, lee las dimensiones reales de cada imagen con Pillow, convierte cada caja normalizada a píxeles absolutos con clamping y autodetecta las categorías. Preserva las imágenes OK (sin anotaciones) y nunca modifica el dataset de entrada. Al ser batch y sin Qt, encaja en cualquier pipeline automatizado.' }
-    };
-
-    var archDetailEl = document.getElementById('archDetail');
-    var archNodes = document.querySelectorAll('[data-arch]');
-
-    function selectArch(key) {
-        archNodes.forEach(function (n) {
-            n.classList.toggle('on', n.dataset.arch === key);
-        });
-        var a = ARCH[key];
-        archDetailEl.innerHTML = '<h3>' + a.t + '</h3><p>' + a.d + '</p>';
-    }
-
-    archNodes.forEach(function (n) {
-        n.addEventListener('click', function () { selectArch(n.dataset.arch); });
-        n.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectArch(n.dataset.arch); }
-        });
-    });
-
-    /* ── FAQ ── */
-    document.querySelectorAll('.faq-q').forEach(function (q) {
-        q.addEventListener('click', function () {
-            var item = q.parentElement;
-            var wasOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item.open').forEach(function (o) { o.classList.remove('open'); });
-            if (!wasOpen) item.classList.add('open');
-            q.setAttribute('aria-expanded', String(!wasOpen));
-        });
-    });
-
-    renderStepDetail();
-    selectArch('viewer');
-})();
+    },
+    archDefault: 'viewer'
+};
 </script>
+<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/showcase.js?v=4"></script>
 
 </body>
 </html>
