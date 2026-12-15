@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El consumo eléctrico de la planta, en gráficas y sin perder ni un día: 70–105 h/año — Iván Herrero</title>
+<meta name="description" content="Caso real: los dos contadores de una planta industrial, leídos por Modbus TCP, con histórico sin límite y gráficas al abrir la app. De 20–30 minutos diarios con CSV y Excel a un minuto.">
+<link rel="canonical" href="https://ivanher97.github.io/auditoria-ia/projects/Showcase_Consumo_Energetico.html">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Ethic AI · Iván Herrero">
+<meta property="og:title" content="El consumo eléctrico de la planta, en gráficas y sin perder ni un día: 70–105 h/año — Iván Herrero">
+<meta property="og:description" content="Caso real: los dos contadores de una planta industrial, leídos por Modbus TCP, con histórico sin límite y gráficas al abrir la app. De 20–30 minutos diarios con CSV y Excel a un minuto.">
+<meta property="og:url" content="https://ivanher97.github.io/auditoria-ia/projects/Showcase_Consumo_Energetico.html">
+<meta property="og:image" content="https://ivanher97.github.io/auditoria-ia/assets/img/og/og-consumo-energetico.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El consumo eléctrico de la planta, en gráficas y sin perder ni un día: 70–105 h/año — Iván Herrero">
+<meta name="twitter:description" content="Caso real: los dos contadores de una planta industrial, leídos por Modbus TCP, con histórico sin límite y gráficas al abrir la app. De 20–30 minutos diarios con CSV y Excel a un minuto.">
+<meta name="twitter:image" content="https://ivanher97.github.io/auditoria-ia/assets/img/og/og-consumo-energetico.png">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="../assets/css/showcase.css?v=4">
+</head>
+<body data-view="hr">
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<nav class="topbar" aria-label="Navegación del caso">
+    <div class="wrap">
+        <div class="topbar-left">
+            <a href="../index.html" class="brand" aria-label="Ethic AI, página principal"><img src="../assets/img/isotipo.png" alt="" width="32" height="32"><span>Ethic AI</span></a>
+            <a href="../index.html#proyectos" class="back-link"><svg class="icon" data-icon="arrow-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Todos los casos</a>
+        </div>
+        <div class="seg" role="tablist" aria-label="Nivel de detalle">
+            <button type="button" data-view-btn="hr" class="active" role="tab" aria-selected="true"><svg class="icon" data-icon="users" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Visión general</button>
+            <button type="button" data-view-btn="pm" role="tab" aria-selected="false"><svg class="icon" data-icon="settings" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Visión técnica</button>
+        </div>
+    </div>
+</nav>
+
+<header class="hero theme-dark">
+    <div class="wrap">
+        <div class="notice" role="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5Z" fill="#facc15" stroke="#facc15" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#1a1a1f" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#1a1a1f"/></svg>
+            <div><strong>Código confidencial</strong><p>El código fuente de este proyecto es confidencial por motivos empresariales. Esta página describe el producto y su arquitectura a alto nivel, sin exponer implementación.</p></div>
+        </div>
+        <div class="hero-meta"><span class="product">Monitor de Consumo Energético</span><span class="status">Validado · pendiente de producción</span></div>
+        <p class="kicker">Monitorización energética · Modbus TCP</p>
+        <h1><span class="grad">El consumo eléctrico de la planta,<br>en gráficas y sin perder ni un día</span></h1>
+        <p class="pitch">Aplicación de escritorio que lee directamente los dos contadores de la planta, guarda cada lectura de 15 minutos en una base de datos propia y muestra el consumo en gráficas, tablas y KPIs del mes. Los contadores solo recuerdan 40 días; la aplicación lo guarda todo, y separa además el consumo que no tiene contador propio.</p>
+        <div class="author"><b><svg class="icon" data-icon="user" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Diseño, arquitectura y desarrollo:</b> Iván Herrero Galván</div>
+
+        <div class="tiles only-hr" aria-label="Cifras de negocio">
+            <div class="tile"><div class="label">Horas liberadas al año</div><div class="value">70–105 h</div><div class="note">Capacidad para otras tareas</div></div>
+            <div class="tile"><div class="label">Antes, a mano</div><div class="value">20–30 min</div><div class="note">Cada día: 2 CSV y gráficas en Excel</div></div>
+            <div class="tile"><div class="label">Ahora</div><div class="value">~1 min</div><div class="note">Las gráficas, al abrir la app</div></div>
+            <div class="tile"><div class="label">Histórico disponible</div><div class="value">Sin límite</div><div class="note">Antes, 40 días en cada contador</div></div>
+        </div>
+
+        <div class="tiles only-pm" aria-label="Cifras técnicas">
+            <div class="tile"><div class="label">Tests automatizados</div><div class="value">798</div><div class="note">Con Modbus TCP real por loopback</div></div>
+            <div class="tile"><div class="label">Cobertura de líneas</div><div class="value">99,5 %</div><div class="note">Sin contar herramientas ni la raíz de composición</div></div>
+            <div class="tile"><div class="label">Cambios en la lógica de lectura</div><div class="value">0</div><div class="note">Al conectar con los contadores reales</div></div>
+            <div class="tile"><div class="label">Fallo en planta → corregido</div><div class="value">~1 h</div><div class="note">Detectado, corregido e instalado en la visita</div></div>
+        </div>
+    </div>
+</header>
+
+<main class="wrap" id="contenido">
+
+    <!-- ══════════ VISIÓN GENERAL ══════════ -->
+    <section class="only-hr">
+        <h2>El problema y la solución</h2>
+        <p class="sub">La planta tiene dos contadores: el General, que mide todo, y el de la Línea Auxiliar. Tenían los datos, pero no una forma práctica de verlos ni de conservarlos.</p>
+        <div class="duo">
+            <div class="panel trouble">
+                <h3><svg class="icon" data-icon="circle-x" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>Antes</h3>
+                <ul>
+                    <li>Los contadores solo daban números: para ver una gráfica había que entrar en cada contador, exportar su CSV y montarla en Excel.</li>
+                    <li>Cada contador guarda solo los últimos 40 días, así que lo que no se exportaba a tiempo se perdía.</li>
+                    <li>El contador General mezcla el consumo base, el de la prensa y el de la Línea Auxiliar, y no había forma de separarlos.</li>
+                </ul>
+            </div>
+            <div class="panel fix">
+                <h3><svg class="icon" data-icon="circle-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Ahora</h3>
+                <ul>
+                    <li>Al abrir la app, lee los contadores y muestra el consumo en gráficas, tablas y KPIs del mes.</li>
+                    <li>Cada lectura se guarda en una base de datos local: el histórico crece sin límite, listo para analizarlo.</li>
+                    <li>Calcula el consumo que no tiene contador (prensa y consumo base) y marca cuándo funciona cada línea.</li>
+                    <li>Con un clic exporta ambos contadores a Excel, por cuarto de hora, hora o día.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="only-hr">
+        <h2>Lo que aporta</h2>
+        <div class="cards">
+            <div class="card"><span class="ico"><svg class="icon" data-icon="hard-drive" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg></span><h3>Un histórico que no caduca</h3><p>Los contadores olvidan todo lo anterior a 40 días; la aplicación no. Es la base para analizar el consumo a futuro: comparar meses y años y ver tendencias.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="eye" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Gráficas sin montar nada</h3><p>Se acabó exportar, pegar y dar formato en Excel cada día. El consumo de cada cuarto de hora se ve al abrir la app, con el mes en curso comparado con el anterior y con el del año pasado.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="puzzle" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg></span><h3>Lo que no tiene contador, también se mide</h3><p>El consumo base de la planta y el funcionamiento de la prensa, que no tiene contador propio, se deducen de los otros dos contadores y se marcan en las gráficas.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="scan-search" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span><h3>Datos en los que se puede confiar</h3><p>Analizando las primeras lecturas detecté incoherencias en la medición de los contadores antes de que se convirtieran en conclusiones erróneas. <b>La app avisa cuando un dato no cuadra, en lugar de esconderlo.</b></p></div>
+        </div>
+    </section>
+
+
+    <!-- ══════════ ASÍ SE VE (vista general) ══════════
+         Pendiente (material de Iván): capturas anonimizadas o un GIF de 10 s.
+         Para activarla, quitar el atributo hidden y añadir una o dos figuras:
+         <figure class="window"><img src="../assets/img/casos/CASO-1.webp" width="1280" height="800" loading="lazy" alt="Descripción"><figcaption>Qué se ve</figcaption></figure>
+    -->
+    <section class="only-hr" id="asi-se-ve" hidden>
+        <h2>Así se ve</h2>
+        <p class="sub">Capturas reales de la aplicación, con los datos difuminados.</p>
+        <div class="shots"></div>
+    </section>
+
+    <!-- ══════════ PIPELINE (compartido, con doble lectura) ══════════ -->
+    <section>
+        <h2>Cómo funciona, paso a paso</h2>
+        <p class="sub">Haz clic en cada paso para ver el detalle. La explicación cambia según la vista elegida arriba (general o técnica).</p>
+        <div class="steps" id="steps"></div>
+        <div class="step-detail" id="stepDetail"></div>
+        <p class="hint"><svg class="icon" data-icon="lightbulb" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Consejo: cambia entre «Visión general» y «Visión técnica» en la barra superior y vuelve a pulsar un paso.</p>
+    </section>
+
+    <section class="only-hr">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq">
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Necesita un servidor o conexión a internet?</button>
+                <div class="faq-a"><p>No. La aplicación lee los contadores por la red local de la planta y guarda los datos en el propio PC. Se instala en dos o tres equipos como un programa de doble clic, sin servidor, sin usuarios y sin instalar nada más.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Puede tocar o estropear los contadores?</button>
+                <div class="faq-a"><p>No. La aplicación solo lee. Lo único que envía al contador es el rango de fechas que quiere consultar, porque así lo exige su protocolo para entregar los datos. Nunca borra, reconfigura ni acciona nada.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Y si el PC está apagado unos días?</button>
+                <div class="faq-a"><p>Al volver a abrirse, la aplicación recupera todo lo pendiente desde la última lectura guardada, hasta los 40 días que recuerda cada contador. Por eso basta con abrirla al menos una vez cada 40 días para no perder nada; en el día a día se abre sola al iniciar sesión.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Qué pasa si falla una lectura?</button>
+                <div class="faq-a"><p>Aparece un aviso en pantalla y el problema queda anotado para poder diagnosticarlo en remoto. Lo que ya se había leído queda guardado, y la siguiente sincronización continúa desde ahí, sin duplicar nada.</p></div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">¿Puedo seguir llevando los datos a Excel?</button>
+                <div class="faq-a"><p>Sí. La pantalla de exportación genera un Excel con los dos contadores a la vez, por cuarto de hora, por hora o por día, con números y fechas de verdad, listos para filtrar o hacer cálculos.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ ROI (compartido: primero en la vista general) ══════════ -->
+    <section class="roi">
+        <h2>Retorno de la inversión</h2>
+        <div class="roi-hero"><span class="big">70–105 h</span><span class="cap">liberadas al año para otras tareas</span><span class="basis">Consulta diaria de dos contadores: de 20–30 minutos con CSV y Excel a un minuto con la aplicación.</span></div>
+        <p class="legend"><b>Supuestos comunes a todos los casos:</b> 220 días laborables al año. Las horas son <b>capacidad liberada</b> para otras tareas, no un ahorro de caja. Origen de cada cifra: <svg class="icon" data-icon="ruler" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg> medido · <svg class="icon" data-icon="message-circle" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> dato del equipo usuario · <svg class="icon" data-icon="calculator" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg> estimación propia.</p>
+        <div class="table-wrap">
+            <table class="data">
+                <thead><tr><th>Concepto</th><th>Valor</th><th class="o">Origen</th></tr></thead>
+                <tbody>
+                    <tr><td>Volumen</td><td>2 contadores, consulta diaria</td><td class="o"><svg class="icon origin" data-icon="message-circle" aria-label="Dato del equipo usuario" role="img" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></td></tr>
+                    <tr><td>Tiempo manual equivalente</td><td>~5 min para descargar los 2 CSV + 15–25 min para preparar los datos y las gráficas → 20–30 min/día</td><td class="o"><svg class="icon origin" data-icon="calculator" aria-label="Estimación propia" role="img" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></td></tr>
+                    <tr><td>Tiempo con la herramienta</td><td>~1 min/día: abrir la app y consultar las gráficas</td><td class="o"><svg class="icon origin" data-icon="calculator" aria-label="Estimación propia" role="img" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></td></tr>
+                    <tr class="hl"><td>Horas liberadas al año</td><td>70–105 h</td><td class="o"><svg class="icon origin" data-icon="calculator" aria-label="Estimación propia" role="img" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></td></tr>
+                    <tr><td>Histórico disponible</td><td>de 40 días en cada contador a sin límite en la base de datos</td><td class="o"><svg class="icon origin" data-icon="ruler" aria-label="Medido" role="img" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></td></tr>
+                    <tr><td>Coste de operación</td><td>0 €: sin licencias, sin servidor y sin servicios en la nube</td><td class="o"><svg class="icon origin" data-icon="ruler" aria-label="Medido" role="img" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <details class="roi-method">
+            <summary>Cómo se ha calculado y qué no entra en la cifra</summary>
+            <div class="notes">
+                <div class="panel info"><h3>Cómo se estima el tiempo manual</h3><p>Entrar en la web de cada contador por su dirección IP, descargar su CSV, abrir los dos ficheros, convertir el índice acumulado en consumo por tramo y montar las gráficas. Cinco minutos para las descargas es el mínimo realista; preparar y graficar dos series de 15 minutos lleva entre un cuarto de hora y veinticinco minutos según el detalle.</p></div>
+                <div class="panel extra"><h3>Lo que no entra en la cifra</h3><p>El histórico que antes se perdía a los 40 días, y que ahora es la base para analizar el consumo a futuro; el consumo base y el de la prensa, que antes no se podían separar; y las incoherencias de medición detectadas en las primeras lecturas.</p></div>
+            </div>
+        </details>
+    </section>
+
+    <!-- ══════════ VISIÓN TÉCNICA ══════════ -->
+    <section class="only-pm">
+        <h2>Arquitectura por capas</h2>
+        <p class="sub">La regla es simple: <b>la UI es tonta</b>. Las pantallas reciben los datos ya preparados y no saben nada de SQLite ni de Modbus. Haz clic en una capa.</p>
+        <div class="modules" id="modules"></div>
+        <div class="step-detail" id="moduleDetail"></div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Sin API y sin acceso a los contadores: primero el simulador</h2>
+        <p class="sub">El proyecto arrancó con la idea de consumir una API del fabricante. A la semana se confirmó que no existía: los «40 días de histórico» eran la memoria interna de cada contador, y había que leerla por Modbus sin acceso a los contadores hasta el día de la instalación. El objetivo: llegar a la planta con el adaptador ya probado, de modo que allí solo hubiera que escribir las IP. <b>La simulación era el medio, no el objetivo.</b></p>
+        <div class="cards">
+            <div class="card decision"><span class="why">Una sola verdad</span><h3>Un único mapa de registros</h3><p>Un módulo traduce registros ↔ valores sin red, siguiendo el manual del fabricante. Lo comparten el adaptador, el simulador y el diagnóstico: no puede haber dos interpretaciones del mismo registro.</p></div>
+            <div class="card decision"><span class="why">Pruebas exigentes</span><h3>Un simulador más estricto que el contador</h3><p>Un servidor Modbus por contador en loopback, con 40 días de memoria. Rechaza cualquier escritura que no sea el rango de fechas y devuelve ceros si se relee sin escribirlo antes. Si el adaptador funciona contra él, no depende de comportamientos que el manual no garantiza.</p></div>
+            <div class="card decision"><span class="why">Datos creíbles</span><h3>Datos simulados que no son inventados</h3><p>Una cronología determinista de dos años que repite los días reales de las exportaciones del cliente. La app se prueba con un histórico creíble sin un generador de patrones «realistas» hecho a mi medida.</p></div>
+            <div class="card decision"><span class="why">Sin atajos</span><h3>La app no distingue el simulador</h3><p>No hay una «fuente falsa» dentro de la app: el simulador habla Modbus y se prueba a través del adaptador de verdad.</p></div>
+            <div class="card decision"><span class="why">Diagnóstico</span><h3>Un ejecutable de diagnóstico por capas</h3><p>TCP en el puerto 502, servidor web y lectura Modbus con comprobación del reloj. En la planta separa en minutos un problema de red, de puerto, de protocolo o de datos.</p></div>
+            <div class="card decision"><span class="why">Seguridad</span><h3>«La app solo lee»</h3><p>El adaptador no expone un <code>write_registers</code> genérico: un único método, con direcciones fijas, escribe el rango de fechas de la consulta, la única escritura que exige el protocolo. Nunca borrados, relés ni cambios de configuración.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <div class="callout">
+            <span class="why">Validado en la planta</span>
+            <h3>Lo que el simulador no podía saber</h3>
+            <p>En la primera conexión real bastó con escribir las IP de los contadores: red, puerto, unidad Modbus, tabla de perfiles y reloj (de 2 a 4 s de desfase, con 120 s de tolerancia) salieron correctos, y la carga de 40 días se completó. <b>La lógica de lectura funcionó contra los contadores reales sin tocar una línea.</b> Aparecieron dos cosas que el simulador no modelaba:</p>
+            <ol>
+                <li><span class="lesson">Una excepción Modbus 11 pasajera.</span> De vez en cuando, el contador respondía «el equipo de destino no responde» y la lectura se cortaba. No se perdía nada, pero había que pulsar «Actualizar ahora» varias veces. Lo arreglé durante la visita: ante las excepciones 6 y 11, la app repite <b>la secuencia completa</b> del registro (escribir el rango, leer el conteo y leer el registro), con hasta 3 intentos. Repetir solo la petición que falló no sirve, porque cada escritura del rango da derecho a leer un único registro. Nuevo ejecutable, prueba de humo e instalación esa misma mañana: carga completa de 40 días con 3 excepciones reintentadas.</li>
+                <li><span class="lesson">La latencia real.</span> Entre 120 y 160 ms por petición: la primera carga de un contador tarda unos 6 minutos, frente a los 4 segundos del simulador. Funciona porque la sincronización corría en segundo plano desde el principio, y las siguientes aperturas solo piden lo nuevo.</li>
+            </ol>
+            <p>La validación de fechas también se ganó el sueldo: durante una lectura, el contador entregó un registro recién creado, posterior al rango pedido. La app lo detectó (<code>FECHA_FUERA_RANGO</code>) y la lectura terminó bien al reintentar.</p>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>El análisis de los datos destapó problemas en la medición</h2>
+        <p class="sub">Que la app lea bien no significa que lo leído sea correcto: en IoT industrial, <b>el dato puede estar mal antes de llegar al software</b>. Analizar las lecturas con criterio permitió detectar que la medición no era coherente y acompañar su corrección con datos.</p>
+        <div class="timeline">
+            <div class="tl-item"><b>Primeras exportaciones</b><span>Formato válido, valores no: un contador registraba la energía con el signo invertido y el General no contenía a la línea. De ahí la columna de energía configurable por contador y el aviso <code>ENERGIA_INVERTIDA</code>.</span></div>
+            <div class="tl-item hito"><b>Visita de instalación</b><span>El General medía aproximadamente −1/3 de lo que consumía la línea y la app levantaba <code>RESTO_NEGATIVO</code> en cada carga. Ese tercio encaja con un problema de fases en una carga trifásica equilibrada. Lo documenté con una tabla por cuarto de hora y pedí las potencias por fase.</span></div>
+            <div class="tl-item hito"><b>Tras la corrección</b><span>Datos coherentes en signo: el Resto nunca es negativo y las tres fases miden potencia positiva.</span></div>
+        </div>
+        <p class="sub">Mi papel es señalar la incoherencia con datos y preguntar cuál es la realidad. La app tampoco «corrige» lo que no puede saber: un Resto negativo se muestra y se avisa, no se recorta a cero.</p>
+    </section>
+
+    <section class="only-pm">
+        <h2>El tiempo es la parte difícil</h2>
+        <p class="sub">En una aplicación de series temporales, lo delicado no es la gráfica, sino decidir qué significa cada instante.</p>
+        <div class="layers">
+            <div class="layer"><span class="num">1</span><h3>Identidad sobre una rejilla fija</h3><p>Cada lectura se identifica por <code>(contador, instante UTC)</code> y se normaliza a un múltiplo exacto de 15 minutos. La misma lectura descargada dos veces es la misma fila, y el UPSERT se encarga del resto.</p></div>
+            <div class="layer"><span class="num">2</span><h3>UTC dentro, hora local fuera</h3><p>La hora de Madrid solo aparece en la presentación: cabecera, ejes de las gráficas, grupos de calendario y Excel exportado.</p></div>
+            <div class="layer"><span class="num">3</span><h3>El instante marca el fin del intervalo</h3><p>Los rangos son <code>(inicio, fin]</code>. Parece un detalle, pero decide a qué día pertenece la lectura de las 00:00.</p></div>
+            <div class="layer"><span class="num">4</span><h3>Los cambios de hora no tienen 96 lecturas</h3><p>El día de marzo tiene 92 y el de octubre, 100. Los agregados se forman en hora local pero se identifican en UTC, así que la 02:00 repetida de octubre son dos grupos, no uno con el doble de consumo. Cada grupo sabe cuántas lecturas tiene y cuántas debería tener.</p></div>
+            <div class="layer"><span class="num">5</span><h3>Índice acumulado, no consumo</h3><p>El consumo de cada tramo es la diferencia de índices. Los tramos sin registro se estiman y se marcan como estimados, para que nunca se confundan con lo medido.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Medir lo que no tiene contador</h2>
+        <p class="sub">Del General cuelgan la Línea Auxiliar (con su propio contador), la prensa (sin contador) y el consumo base de la planta. La app calcula <b>Resto = General − Línea Auxiliar = prensa + consumo base</b>.</p>
+        <div class="cards">
+            <div class="card decision"><span class="why">Especificar antes de programar</span><h3>Una curva cancelada sin coste</h3><p>Mi propuesta inicial era separar la prensa del Resto con una curva estimada. La escribí primero como especificación, y en la visita el cliente aclaró que la serie que quiere ver es justo el Resto. Se canceló sin haber escrito una línea.</p></div>
+            <div class="card decision"><span class="why">Umbral robusto</span><h3>La franja de la prensa</h3><p>Se enciende cuando <code>Resto &gt; base + salto / 2</code>. La base es el percentil 20 del Resto del mes, y el salto de la línea es un número fijo del mes, no su lectura de ese cuarto de hora: con la línea parada el umbral valdría 0 y la luz encendería la franja todo el turno.</p></div>
+            <div class="card decision"><span class="why">Honestidad del dato</span><h3>Lo estimado se ve como estimado</h3><p>La franja lleva la etiqueta «(umbral provisional)» hasta calibrarla con datos válidos, y el tiempo de funcionamiento diario se da con su margen máximo: ±7,5 min por cada arranque o parada.</p></div>
+            <div class="card decision"><span class="why">Sin inventar</span><h3>El Resto, con un <code>INNER JOIN</code></h3><p>Se calcula en SQL emparejando los dos contadores por instante. Si falta la lectura de uno, ese punto se omite en lugar de inventarlo.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Decisiones técnicas y su porqué</h2>
+        <div class="cards">
+            <div class="card decision"><span class="why">Riesgo primero</span><h3>Spike de empaquetado en la semana 1</h3><p>Antes de escribir la app, un prototipo con todo el stack empaquetado en <code>.exe</code> y probado en un PC sin Python. Destapó que Windows SmartScreen bloquea el ejecutable recibido por red (<i>Mark of the Web</i>): la instalación usa <code>Unblock-File</code>, verificado en un segundo PC. Descubrirlo en la semana 1 cuesta una hora; el día de la entrega, la entrega.</p></div>
+            <div class="card decision"><span class="why">Persistencia</span><h3>SQLite ajustado al caso real</h3><p>Modo WAL con <code>busy_timeout</code> y una conexión por hilo; tabla de lecturas <code>WITHOUT ROWID</code>, que ocupa la mitad; migraciones con <code>PRAGMA user_version</code>; y copia de seguridad con la API <code>backup()</code>, porque copiar el fichero con la app abierta deja fuera lo que aún está en el <code>-wal</code>.</p></div>
+            <div class="card decision"><span class="why">SOLID sin sobreingeniería</span><h3>Una sola interfaz, y con motivo</h3><p><code>Protocol MeterSource</code> es la única abstracción, porque es el único punto con dos implementaciones reales: el adaptador Modbus y el lector de exportaciones CSV. No hay clases abstractas con una sola implementación.</p></div>
+            <div class="card decision"><span class="why">Simplicidad</span><h3>Quitar también es diseñar</h3><p>Cuando se confirmó que la lectura por la red local no necesita credenciales, eliminé <code>keyring</code>, el diálogo de credenciales y su validación: seis componentes menos en el ejecutable y en las licencias de terceros.</p></div>
+            <div class="card decision"><span class="why">Rendimiento</span><h3>Gráficas que se redibujan, no que se recrean</h3><p><code>Figure</code> de matplotlib en lugar de <code>pyplot</code>, que retiene cada figura en un registro global; un test comprueba que no quedan figuras vivas. La ventana desplazable carga el rango una vez y solo mueve los límites del eje.</p></div>
+            <div class="card decision"><span class="why">Usabilidad</span><h3>Excel con tipos reales</h3><p>La exportación usa <code>openpyxl</code> con números y fechas de verdad, en hora local y con la zona horaria indicada. Los tests leen el fichero generado y cubren huecos, intervalos incompletos y la hora repetida de octubre.</p></div>
+            <div class="card decision"><span class="why">Robustez</span><h3>Errores visibles, sin bloquear la app</h3><p>Log rotativo, un <code>excepthook</code> independiente de Qt con acceso a la carpeta de logs, y errores de lectura que viajan del hilo de sincronización a la UI por señal. Cada anomalía lleva un código estable que se busca en el log sin interpretar un traceback.</p></div>
+            <div class="card decision"><span class="why">Detalle</span><h3>Tema claro forzado, verificado píxel a píxel</h3><p>Con Windows en modo oscuro se colaban colores oscuros, porque el estilo <code>windows11</code> de Qt sigue al sistema. Solución en tres capas: estilo Fusion, esquema claro pedido a Qt y hoja de estilos con texto y fondo explícitos.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <div class="callout">
+            <span class="why">Lección de método</span>
+            <h3>Un test no vale hasta que lo has visto fallar</h3>
+            <p>Para que el indicador de la cabecera cambie de color no basta con cambiar su propiedad: Qt no vuelve a aplicar la hoja de estilos hasta que se le pide de forma explícita. Escribí el test que mira el <b>píxel realmente pintado</b> y después <b>quité esa llamada a propósito</b>: el punto se quedaba verde aunque el estado fuera «error». Es el tipo de fallo que no da error en ningún sitio y que solo ve quien abre la app justo el día que falla la lectura.</p>
+            <ol>
+                <li><span class="lesson">Mutantes a mano.</span> En las piezas críticas introduzco el fallo que el test debería cazar y compruebo que lo caza. En el simulador y el mapa de registros, 17 de 17, después de corregir un test que pasaba por casualidad.</li>
+                <li><span class="lesson">Los fallos conocidos se documentan como tests.</span> Una lectura errónea aislada del contador puede falsear el total del mes: está registrada con 2 tests <code>xfail(strict=True)</code>. El día que se arregle, pytest obligará a quitar la marca. Un fallo conocido no se olvida en un fichero de notas.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Calidad de ingeniería</h2>
+        <div class="cards">
+            <div class="card"><span class="ico"><svg class="icon" data-icon="flask-conical" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span><h3>798 tests, sin mocks del protocolo</h3><p>Incluidos los del simulador, que hablan Modbus TCP de verdad por loopback. Los dos cambios de hora de 2026 están cubiertos expresamente, y gracias a ellos apareció un fallo de calendario antes de llegar a ninguna pantalla.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="shield-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Cobertura y análisis estático</h3><p>99,5 % de cobertura de líneas, <code>bandit</code> sin avisos, <code>pip-audit</code> para las dependencias y complejidad medida con <code>radon</code>.</p></div>
+            <div class="card"><span class="ico"><svg class="icon" data-icon="timer" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span><h3>Entregas trazables</h3><p>Cada ejecutable queda registrado con su commit, el PC donde se probó, el resultado y las incidencias. El fallo de la excepción 11 pasó de detectarse a quedar corregido e instalado en planta en algo más de una hora.</p></div>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Stack tecnológico</h2>
+        <div class="chips">
+            <span class="chip"><b>Python 3.12</b></span>
+            <span class="chip"><b>PySide6 · Qt</b> · interfaz de escritorio</span>
+            <span class="chip"><b>pymodbus</b> · Modbus TCP</span>
+            <span class="chip"><b>SQLite</b> · WAL, UPSERT y migraciones</span>
+            <span class="chip"><b>matplotlib</b> · gráficas embebidas</span>
+            <span class="chip"><b>openpyxl</b> · exportación .xlsx</span>
+            <span class="chip"><b>pytest</b> · 798 tests</span>
+            <span class="chip"><b>bandit · pip-audit · radon</b> · análisis estático</span>
+            <span class="chip"><b>PyInstaller</b> · app y diagnóstico en .exe</span>
+        </div>
+    </section>
+
+    <section class="only-pm">
+        <h2>Estado del proyecto</h2>
+        <div class="estado">
+            <h3>Validado en planta · pendiente de puesta en producción</h3>
+            <p>Interfaz completa (cinco pantallas, gráficas con desplazamiento y franjas, KPIs con comparación mensual y anual, tablas y exportación a Excel), sincronización en segundo plano y lectura por Modbus TCP <b>validada con los contadores reales</b>: diagnóstico correcto, carga de 40 días completa y reintento de las excepciones pasajeras instalado y comprobado en la planta.</p>
+            <p>Empaquetado e instalación cerrados: ejecutable de la app y de diagnóstico, procedimiento sin bloqueos de SmartScreen, inicio automático al iniciar sesión y <b>manual de usuario en PDF</b> de 32 páginas con capturas reales.</p>
+            <h4>Siguientes pasos</h4>
+            <ul>
+                <li>Calibrar con datos válidos el umbral de funcionamiento de la prensa y de la línea.</li>
+                <li>Cerrar con el cliente la prueba de aceptación del contador General.</li>
+                <li>Impedir que se abran dos instancias a la vez (la tarea de inicio y el acceso directo pueden coincidir).</li>
+                <li>Decidir el reparto del salto nocturno del índice, con la planta funcionando con generador.</li>
+                <li>Corregir las lecturas erróneas aisladas (los 2 <code>xfail</code>) y probar dos PCs a la vez antes de la entrega final.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ══════════ LLAMADA FINAL (ambas vistas) ══════════ -->
+    <section class="cta-final" aria-labelledby="cta-title">
+        <div class="cta-box theme-dark">
+            <h2 id="cta-title">¿Tu equipo tiene un proceso parecido?</h2>
+            <p>En un diagnóstico gratuito de 15 minutos te digo con honestidad si se puede automatizar, cuánto tiempo liberarías y si de verdad hace falta IA.</p>
+            <div class="cta-actions">
+                <a href="../index.html#contacto" data-booking class="btn btn-primary" data-track="Reservar" data-track-location="showcase-final"><svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Reservar diagnóstico gratis</a>
+                <a href="../index.html#proyectos" class="btn btn-secondary">Ver otros casos</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <nav class="case-nav" id="caseNav" aria-label="Otros casos"></nav>
+        <div class="footer-grid">
+            <div>
+                <div class="sig">Iván Herrero Galván</div>
+                <div class="role">Applied AI Engineer</div>
+            </div>
+            <nav aria-label="Legal">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../legal/aviso-legal.html">Aviso legal</a></li>
+                    <li><a href="../legal/privacidad.html">Privacidad</a></li>
+                    <li><a href="../legal/cookies.html">Cookies</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</footer>
+
+<a href="../index.html#contacto" data-booking class="btn btn-primary sticky-cta" data-track="Reservar" data-track-location="showcase-movil" aria-hidden="true" tabindex="-1"><svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Reservar diagnóstico gratis</a>
+
+<script>
+/* Datos del caso: el comportamiento está en assets/js/showcase.js */
+window.SHOWCASE = {
+    steps: [
+        {
+            t: 'Se abre y sincroniza',
+            hr: 'Al iniciar sesión en Windows, la aplicación se abre sola y empieza a leer los contadores en segundo plano: se puede usar mientras tanto. También hay un botón «Actualizar ahora» para forzar una lectura.',
+            pm: 'Una tarea programada de Windows abre la app al iniciar sesión. La sincronización corre en un QThread y los errores llegan a la UI por señal, como popup. app.py es la única raíz de composición: crea y conecta todas las piezas, y su montaje se prueba sin abrir la ventana.'
+        },
+        {
+            t: 'Lee los contadores',
+            hr: 'Se conecta a cada contador por la red local de la planta y pide solo lo que falta desde la última lectura guardada, con un máximo de 40 días, que es lo que recuerda el contador. No necesita internet ni servidor.',
+            pm: 'Modbus TCP con pymodbus, un contador cada vez. Por registro: escribir el rango de fechas → leer el conteo → leer el registro, según el manual del fabricante y con un único mapa de registros compartido. Ante las excepciones 6 y 11 se repite la secuencia completa, hasta 3 intentos con 0,5 s de pausa.'
+        },
+        {
+            t: 'Comprueba cada dato',
+            hr: 'Antes de guardar, revisa que cada lectura tenga sentido: la fecha, la hora del contador y el signo de la energía. Si algo no cuadra, lo avisa en pantalla y lo deja anotado para diagnosticarlo, en lugar de esconderlo.',
+            pm: 'Validación de rejilla, reloj (tolerancia de 120 s), fechas dentro del rango pedido y polaridad. Cada anomalía se registra con un código estable: SIN_CONEXION, RELOJ_DESFASADO, FECHA_FUERA_RANGO, FUERA_DE_REJILLA, ENERGIA_INVERTIDA, RESTO_NEGATIVO.'
+        },
+        {
+            t: 'Guarda el histórico',
+            hr: 'Cada lectura de 15 minutos se guarda en una base de datos en el propio PC. Repetir la descarga nunca duplica nada, y el histórico sigue creciendo aunque el contador ya haya olvidado esos días.',
+            pm: 'Del índice acumulado al consumo por tramo, normalizado a una rejilla fija de 15 min en UTC. SQLite en modo WAL, tabla WITHOUT ROWID y UPSERT por (contador, instante): un reintento, «Actualizar ahora» u otro PC leyendo lo mismo nunca duplican lecturas.'
+        },
+        {
+            t: 'Gráficas, tablas y Excel',
+            hr: 'Cinco pantallas: el resumen del mes con sus comparativas, gráficas de 15 minutos con las franjas en que funciona cada línea, tablas, exportación a Excel de ambos contadores a la vez y ajustes. Lo que antes era montar gráficas en Excel ahora es abrir la app.',
+            pm: 'UI en PySide6 que recibe los datos ya agregados del repositorio. Resto = General − Línea Auxiliar con un INNER JOIN por instante. matplotlib con Figure (no pyplot) y una ventana desplazable que solo mueve los límites del eje. Exportación con openpyxl, tipos reales y zona horaria.'
+        }
+    ],
+    modules: [
+        { c: 'app.py', s: 'Raíz de composición', d: 'El único sitio donde se crean y conectan las piezas. El montaje está separado en una función que se puede probar sin abrir la ventana; la ventana principal recibe las páginas ya construidas y no sabe qué llevan dentro.' },
+        { c: 'ui/', s: 'Ventana, páginas y gráficas', d: 'MainWindow con la navegación y la cabecera, las cinco páginas, las gráficas matplotlib y el worker de sincronización en un QThread. La UI es tonta: muestra lo que recibe y no conoce ni SQLite ni Modbus.' },
+        { c: 'services/', s: 'Casos de uso', d: 'Sincronización de los contadores, resumen mensual con sus KPIs y exportación a Excel. Orquestan las fuentes y el repositorio sin saber cómo se pinta nada.' },
+        { c: 'data/', s: 'Persistencia', d: 'Conexión SQLite (WAL, busy_timeout, una por hilo), migraciones con PRAGMA user_version y repositorios: lecturas, agregados, Resto y periodos de funcionamiento, con UPSERT por contador e instante.' },
+        { c: 'sources/', s: 'Fuentes de datos', d: 'Protocol MeterSource, la única interfaz del proyecto, con dos implementaciones reales: el adaptador Modbus TCP y el lector de exportaciones CSV del contador. El mapa de registros traduce registros ↔ valores y lo comparten adaptador, simulador y diagnóstico.' },
+        { c: 'domain/', s: 'Reglas, sin Qt', d: 'Modelos, rejilla de 15 minutos, cálculo del consumo desde el índice acumulado, agregación por hora, día y mes (con los cambios de hora) y detección de periodos de funcionamiento. Python puro, probado sin interfaz.' },
+        { c: 'tools/', s: 'Fuera de la app', d: 'El simulador Modbus, que levanta un servidor por contador en loopback con 40 días de memoria, y el ejecutable de diagnóstico por capas (TCP, servidor web, lectura Modbus y reloj) que se usa en la planta antes de instalar nada.' }
+    ]
+};
+</script>
+<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/showcase.js?v=4"></script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   showcase.js · Comportamiento común a los seis casos.
+   showcase.js · Comportamiento común a todos los casos.
    Cada página define antes sus datos en window.SHOWCASE:
      steps:       [{ t, hr, pm }]       pasos del pipeline (doble lectura)
      modules:     [{ c, s, d }]         módulos de la vista técnica (opcional)
@@ -19,6 +19,7 @@
         { file: 'Showcase_Offer_Subscriber.html', name: 'Offer Subscriber' },
         { file: 'Showcase_Licitaciones_Agents.html', name: 'Analizador de pliegos con IA' },
         { file: 'Showcase_CV_Auto.html', name: 'CV Auto Processor' },
+        { file: 'Showcase_Consumo_Energetico.html', name: 'Monitor de Consumo Energético' },
         { file: 'Showcase_Email_Auto.html', name: 'Email Auto' },
         { file: 'Showcase_Annotations_App.html', name: 'Annotations App' }
     ];

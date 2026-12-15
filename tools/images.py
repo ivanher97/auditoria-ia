@@ -44,6 +44,8 @@ OG = [
      "Comunicaciones de RRHH personalizadas y sin duplicados", "25 h al año liberadas"),
     ("og-cv-auto.png", "Caso real · Recursos Humanos",
      "De un CV en PDF a un Word corporativo en segundos", "75–100 h al año liberadas"),
+    ("og-consumo-energetico.png", "Caso real · Energía",
+     "El consumo de la planta, en gráficas y sin perder ni un día", "70–105 h al año liberadas"),
     ("og-annotations-app.png", "Caso real · Visión por computador",
      "Datos limpios para entrenar modelos de visión", "3.000 imágenes por dataset, sin duplicados"),
 ]
