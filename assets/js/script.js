@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 var body = 'Nombre: ' + data.nombre + '\nEmpresa: ' + (data.empresa || '-') +
                     '\nCorreo: ' + data.email + '\n\nTarea que quiero automatizar:\n' + data.tarea;
                 window.location.href = 'mailto:' + cfg.contactEmail +
-                    '?subject=' + encodeURIComponent('Diagnóstico gratuito: ' + (data.empresa || data.nombre)) +
+                    '?subject=' + encodeURIComponent('Auditoría: ' + (data.empresa || data.nombre)) +
                     '&body=' + encodeURIComponent(body);
                 setStatus('Se ha abierto tu programa de correo con el mensaje preparado. Si no se abre, escríbeme a ' +
                     cfg.contactEmail + '.', 'ok');

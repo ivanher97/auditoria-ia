@@ -1,6 +1,6 @@
 # Ethic AI · Automatización de procesos e IA para pymes
 
-Web profesional de Iván Herrero Galván: una landing orientada a que una pyme reserve el diagnóstico gratuito de 15 minutos, seis casos reales con vista general y vista técnica, y los textos legales.
+Web profesional de Iván Herrero Galván: una landing orientada a que una pyme reserve una auditoría (25 €/hora), siete casos reales con vista general y vista técnica, y los textos legales.
 
 ## Tecnologías
 
@@ -14,7 +14,7 @@ Web profesional de Iván Herrero Galván: una landing orientada a que una pyme r
 ├── index.html                  # Landing (11 bloques)
 ├── favicon.ico, robots.txt, sitemap.xml
 ├── legal/                      # Aviso legal, privacidad y cookies
-├── projects/                   # Los seis casos: solo contenido y datos (window.SHOWCASE)
+├── projects/                   # Los siete casos: solo contenido y datos (window.SHOWCASE)
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css          # Sistema de diseño: color, tipografía, espaciado, botones, iconos

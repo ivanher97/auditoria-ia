@@ -6,7 +6,7 @@
    alternativa indicada.
    ========================================================================== */
 window.SITE_CONFIG = {
-    /* Agenda del diagnóstico: enlace público de una "Agenda de citas" de
+    /* Agenda de la auditoría: enlace público de una "Agenda de citas" de
        Google Calendar (Crear > Agenda de citas > Compartir > Página de
        reservas), p. ej. 'https://calendar.app.google/XXXXXXXX'.
        También vale un enlace de Cal.com o Calendly.
@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
 
     /* WhatsApp: número en formato internacional sin "+" y mensaje predefinido. */
     whatsappNumber: '34624124889',
-    whatsappText: 'Hola Iván, me gustaría reservar mi sesión de diagnóstico gratuita de 15 min.',
+    whatsappText: 'Hola Iván, me gustaría reservar una auditoría (25 €/hora).',
 
     /* Formulario de contacto (Formspree o similar), p. ej.
        'https://formspree.io/f/abcdwxyz'.

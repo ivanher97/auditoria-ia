@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Automatización de procesos e IA para pymes — Iván Herrero</title>
     <meta name="description"
-        content="Automatizo las tareas repetitivas de tu equipo con las herramientas que ya usas (Excel, Outlook, Word), sin licencias nuevas. Diagnóstico gratuito de 15 minutos: te digo con honestidad si necesitas IA.">
+        content="Automatizo las tareas repetitivas de tu equipo con las herramientas que ya usas (Excel, Outlook, Word), sin licencias nuevas. Auditoría a 25 €/hora: te digo con honestidad si necesitas IA.">
     <link rel="canonical" href="https://ivanher97.github.io/auditoria-ia/">
     <meta name="theme-color" content="#0b1020">
 
@@ -15,7 +15,7 @@
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Ethic AI · Iván Herrero">
     <meta property="og:title" content="Automatización de procesos e IA para pymes — Iván Herrero">
-    <meta property="og:description" content="Automatizo las tareas repetitivas de tu equipo con las herramientas que ya usas, sin licencias nuevas. Diagnóstico gratuito de 15 minutos.">
+    <meta property="og:description" content="Automatizo las tareas repetitivas de tu equipo con las herramientas que ya usas, sin licencias nuevas. Auditoría a 25 €/hora.">
     <meta property="og:url" content="https://ivanher97.github.io/auditoria-ia/">
     <meta property="og:image" content="https://ivanher97.github.io/auditoria-ia/assets/img/og/og-home.png">
     <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
     <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/tokens.css?v=4">
-    <link rel="stylesheet" href="assets/css/styles.css?v=4">
+    <link rel="stylesheet" href="assets/css/styles.css?v=6">
 
     <!-- Datos estructurados -->
     <script type="application/ld+json">
@@ -41,7 +41,7 @@
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "Ethic AI · Iván Herrero Galván",
-        "description": "Automatización de procesos e inteligencia artificial aplicada para pymes. Diagnóstico gratuito de 15 minutos.",
+        "description": "Automatización de procesos e inteligencia artificial aplicada para pymes. Auditoría a 25 €/hora.",
         "url": "https://ivanher97.github.io/auditoria-ia/",
         "image": "https://ivanher97.github.io/auditoria-ia/assets/img/og/og-home.png",
         "logo": "https://ivanher97.github.io/auditoria-ia/assets/img/isotipo.png",
@@ -56,15 +56,13 @@
         "makesOffer": [
             {
                 "@type": "Offer",
-                "name": "Diagnóstico (15 min)",
-                "price": "0",
-                "priceCurrency": "EUR"
-            },
-            {
-                "@type": "Offer",
-                "name": "Auditoría en profundidad (60 min)",
-                "price": "25",
-                "priceCurrency": "EUR"
+                "name": "Auditoría de automatización e IA",
+                "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "25",
+                    "priceCurrency": "EUR",
+                    "unitText": "hora"
+                }
             }
         ]
     }
@@ -94,7 +92,7 @@
                     <li><a href="#sobre-mi">Sobre mí</a></li>
                 </ul>
                 <a href="#contacto" data-booking class="btn btn-primary btn-sm nav-cta" data-track="Reservar"
-                    data-track-location="navegacion">Reservar diagnóstico</a>
+                    data-track-location="navegacion">Reservar auditoría</a>
             </nav>
         </div>
     </header>
@@ -106,17 +104,17 @@
                 <h1 id="hero-title" class="hero-title">Automatizo las tareas repetitivas de tu equipo.<br>
                     <span class="text-gradient">Con las herramientas que ya usas.</span></h1>
                 <p class="hero-subtitle">Te digo con honestidad si necesitas IA o basta con una automatización
-                    sencilla, y lo programo yo mismo sobre tu Excel, tu Outlook y tu Word, sin licencias nuevas.</p>
+                    sencilla, y programo yo mismo herramientas a medida que trabajan con tu Excel, tu Outlook y tu Word.</p>
                 <div class="hero-buttons">
                     <a href="#contacto" data-booking class="btn btn-primary" data-track="Reservar"
                         data-track-location="hero">
                         <svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
-                        Reservar diagnóstico gratis (15 min)
+                        Reservar auditoría
                     </a>
                     <a href="#proyectos" class="btn btn-secondary">Ver casos reales</a>
                 </div>
                 <ul class="hero-stats" aria-label="Resultados">
-                    <li><strong>6</strong><span>aplicaciones en uso real</span></li>
+                    <li><strong>7</strong><span>aplicaciones en uso real</span></li>
                     <li><strong>hasta 550 h</strong><span>al año liberadas en un solo caso</span></li>
                     <li><strong>0 €</strong><span>en licencias nuevas</span></li>
                 </ul>
@@ -157,10 +155,10 @@
                     <article class="card problem-card">
                         <span class="icon-badge"><svg class="icon" data-icon="circle-help" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
                         <h3>No sabes si necesitas IA</h3>
-                        <p>Muchas veces basta con una automatización sencilla, más barata y predecible. En 15 minutos
+                        <p>Muchas veces basta con una automatización sencilla, más barata y predecible. En la auditoría
                             te digo qué tiene sentido.</p>
                         <a href="#contacto" data-booking class="card-link" data-track="Reservar"
-                            data-track-location="para-ti">Reservar diagnóstico <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                            data-track-location="para-ti">Reservar auditoría <svg class="icon" data-icon="arrow-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                     </article>
                 </div>
             </div>
@@ -264,7 +262,7 @@
             <div class="container mid-cta-content">
                 <p>¿Tienes un proyecto parecido en mente?</p>
                 <a href="#contacto" data-booking class="btn btn-primary" data-track="Reservar"
-                    data-track-location="llamada-intermedia">Reservar diagnóstico gratis</a>
+                    data-track-location="llamada-intermedia">Reservar auditoría</a>
             </div>
         </section>
 
@@ -279,22 +277,22 @@
                 <ol class="timeline">
                     <li class="timeline-step">
                         <span class="timeline-num">1</span>
-                        <h3>Diagnóstico</h3>
-                        <p class="timeline-meta">Gratis · 15 min</p>
-                        <p>Me cuentas el problema por llamada o videollamada y te digo con honestidad si tiene sentido
+                        <h3>Auditoría</h3>
+                        <p class="timeline-meta">25 €/hora · videollamada</p>
+                        <p>Analizamos tu proceso con quien lo hace a diario y te digo con honestidad si tiene sentido
                             automatizarlo, usar IA o ninguna de las dos.</p>
                     </li>
                     <li class="timeline-step">
                         <span class="timeline-num">2</span>
-                        <h3>Auditoría</h3>
-                        <p class="timeline-meta">Opcional · 25 € · 60 min</p>
-                        <p>Si el caso es complejo, en una sesión técnica desgloso la arquitectura o el script que
-                            necesitas. Sales con un plan concreto.</p>
+                        <h3>Presupuesto</h3>
+                        <p class="timeline-meta">Tras la auditoría</p>
+                        <p>Con lo analizado, te envío por escrito la solución propuesta, el plazo y el precio del
+                            desarrollo.</p>
                     </li>
                     <li class="timeline-step">
                         <span class="timeline-num">3</span>
                         <h3>Desarrollo y puesta en marcha</h3>
-                        <p class="timeline-meta">Opcional · presupuesto previo</p>
+                        <p class="timeline-meta">Si apruebas el presupuesto</p>
                         <p>Programo la solución, la instalo con tu equipo y la ajusto con el uso real hasta que
                             funciona sola.</p>
                     </li>
@@ -309,8 +307,8 @@
                     </li>
                     <li>
                         <span class="icon-badge"><svg class="icon" data-icon="package" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>
-                        <h4>Listo para usar</h4>
-                        <p>Un programa de doble clic: no hace falta instalar nada ni pedir permisos a IT.</p>
+                        <h4>Instalado y funcionando</h4>
+                        <p>Te lo dejo instalado en vuestros equipos y probado con vuestro trabajo real.</p>
                     </li>
                     <li>
                         <span class="icon-badge"><svg class="icon" data-icon="graduation-cap" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
@@ -333,40 +331,31 @@
                     <h2 id="precios-title">Precios orientativos</h2>
                     <p>Sin sorpresas: sabes lo que cuesta cada paso antes de darlo, y puedes parar en cualquiera.</p>
                 </div>
-                <div class="grid-3 pricing">
-                    <article class="card price-card">
-                        <h3>Diagnóstico</h3>
-                        <p class="price"><strong>Gratis</strong></p>
-                        <p class="price-meta">15 min · llamada o videollamada</p>
-                        <ul class="check-list">
-                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Me cuentas el proceso que te quita tiempo</li>
-                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Te digo si conviene automatizar, usar IA o nada</li>
-                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Sin compromiso</li>
-                        </ul>
-                        <a href="#contacto" data-booking class="btn btn-primary" data-track="Reservar"
-                            data-track-location="precios">Reservar diagnóstico</a>
-                    </article>
+                <div class="grid-2 pricing">
                     <article class="card price-card">
                         <h3>Auditoría</h3>
-                        <p class="price"><strong>25 €</strong></p>
-                        <p class="price-meta">60 min · sesión técnica</p>
+                        <p class="price"><strong>25 €</strong> <span class="price-unit">/ hora</span></p>
+                        <p class="price-meta">Por videollamada</p>
                         <ul class="check-list">
                             <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Análisis del proceso con quien lo hace a diario</li>
-                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Arquitectura o script propuesto</li>
-                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Plazo y coste del desarrollo, por escrito</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Recomendación honesta: automatizar, usar IA o nada</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Después, presupuesto del desarrollo por escrito</li>
                         </ul>
-                        <a href="#contacto" class="btn btn-secondary">Consultar</a>
+                        <a href="#contacto" data-booking class="btn btn-primary" data-track="Reservar"
+                            data-track-location="precios">Reservar auditoría</a>
                     </article>
                     <article class="card price-card">
                         <h3>Desarrollo</h3>
                         <p class="price"><strong>A medida</strong></p>
                         <p class="price-meta">Precio y plazo según la solución</p>
                         <ul class="check-list">
-                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Presupuesto personalizado antes de empezar</li>
-                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ejecutable, formación y primer mes de ajustes incluidos</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Presupuesto tras la auditoría</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Empezamos solo si lo apruebas</li>
+                            <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Instalación, formación y primer mes de ajustes incluidos</li>
                             <li><svg class="icon" data-icon="check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Cambios posteriores, con presupuesto previo</li>
                         </ul>
-                        <a href="#contacto" class="btn btn-secondary">Pedir presupuesto</a>
+                        <a href="#contacto" data-booking class="btn btn-secondary" data-track="Reservar"
+                            data-track-location="precios-desarrollo">Empezar por la auditoría</a>
                     </article>
                 </div>
             </div>
@@ -474,9 +463,16 @@
                     </details>
                     <details>
                         <summary>¿Cuánto cuesta?</summary>
-                        <p>El diagnóstico de 15 minutos es gratis y la auditoría de 60 minutos cuesta 25 €. El
-                            desarrollo se presupuesta a medida, según la solución, y conoces el precio antes de
-                            empezar. Tienes el detalle en <a href="#precios">precios</a>.</p>
+                        <p>La auditoría cuesta 25 € la hora. Antes de
+                            presupuestar un desarrollo siempre hago la auditoría, porque sin analizar el problema no
+                            se puede estimar bien. El desarrollo es un servicio aparte: después te envío su presupuesto y
+                            solo empezamos si lo apruebas. Tienes el detalle en <a href="#precios">precios</a>.</p>
+                    </details>
+                    <details>
+                        <summary>¿Me entregas el código fuente?</summary>
+                        <p>Por defecto, no: el código sigue siendo mío y tú recibes el programa instalado, funcionando y
+                            con formación para tu equipo, y yo me encargo del mantenimiento. Si tu caso necesita la entrega del código, lo hablamos y queda
+                            reflejado en el presupuesto.</p>
                     </details>
                     <details>
                         <summary>¿Quién se encarga del mantenimiento?</summary>
@@ -493,8 +489,8 @@
                     </details>
                     <details>
                         <summary>¿Necesito un departamento de IT?</summary>
-                        <p>No. Las herramientas se entregan como un programa de doble clic que trabaja con tu Outlook y
-                            tu Excel. Si tu empresa tiene IT, les explico la arquitectura y los permisos que usa.</p>
+                        <p>No. Te dejo el programa instalado y funcionando con tu Outlook y tu Excel. Si tu empresa
+                            tiene IT, les explico la arquitectura y los permisos que usa.</p>
                     </details>
                     <details>
                         <summary>¿Qué pasa con mis datos?</summary>
@@ -511,14 +507,14 @@
                 <div class="contact-info">
                     <img class="contact-photo" src="assets/img/ivan-192.webp" width="96" height="96" loading="lazy"
                         alt="Iván Herrero Galván">
-                    <h2 id="contacto-title">Reserva tu diagnóstico gratuito de 15 minutos</h2>
-                    <p>Cuéntame qué tarea quieres automatizar y te digo con honestidad si merece la pena.
+                    <h2 id="contacto-title">Reserva tu auditoría</h2>
+                    <p>Cuéntame qué tarea quieres automatizar y buscamos fecha para la auditoría (25 €/hora, por videollamada).
                         <strong>Respondo en menos de 24 h laborables.</strong></p>
                     <div class="contact-actions">
                         <a href="#contacto" data-booking class="btn btn-primary" data-track="Reservar"
                             data-track-location="contacto">
                             <svg class="icon" data-icon="calendar-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
-                            Reservar diagnóstico (15 min)
+                            Reservar auditoría
                         </a>
                         <a href="#contacto" data-booking="whatsapp" data-booking-only hidden class="btn btn-secondary"
                             data-track="Reservar" data-track-location="contacto-whatsapp">

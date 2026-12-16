@@ -123,7 +123,7 @@ def og_images() -> None:
         d.text((72, y + 18), result, font=result_f, fill=ACCENT)
         d.line([72, 540, 1128, 540], fill=LINE, width=2)
         d.text((72, 562), "Iván Herrero · Applied AI Engineer", font=foot_f, fill=INK_2)
-        cta = "Diagnóstico gratuito de 15 min"
+        cta = "Auditoría · 25 €/hora"
         d.text((1128 - d.textlength(cta, font=foot_f), 562), cta, font=foot_f, fill=INK_2)
         im.save(out / filename, optimize=True)
         print(f"og/{filename}")
